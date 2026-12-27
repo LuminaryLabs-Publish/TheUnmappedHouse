@@ -1,5 +1,9 @@
 // No music or network assets. Filtered noise and transient resonators share an audio context.
 export class Sound {
+ level(amount){
+  this.volume=amount
+  if(this.ctx)this.bus.gain.setTargetAtTime(this.on&&!document.hidden?.52*amount:0,this.ctx.currentTime,.045)
+ }
  start(){
   if(this.ctx)return
   let a=this.ctx=new AudioContext(),f=a.createBiquadFilter(),n=a.createBuffer(1,a.sampleRate*4,a.sampleRate)
@@ -10,11 +14,12 @@ export class Sound {
   this.filter=f;let g=a.createGain();g.gain.value=.18;source.connect(f).connect(g).connect(this.bus)
   source.start()
  }
- toggle(on){if(on){this.start();this.ctx.resume()}this.on=on;if(this.ctx)this.bus.gain.setTargetAtTime(on?.52:0,this.ctx.currentTime,.045)}
+ toggle(on){if(on){this.start();this.ctx.resume()}this.on=on;this.level(this.volume??.75)}
  room(r){
   clearInterval(this.rain)
   if(!this.on)return
   this.filter.frequency.setTargetAtTime(r.audio.wind,this.ctx.currentTime,.5)
+  this.hit(182,.45,r.audio.pan,.065)
   this.rain=setInterval(()=>this.hit(360+Math.random()*420,.16,Math.random()*1.6-.8,.018),r.audio.drip*1000)
  }
  hit(freq,len,pan=0,amp=.14){

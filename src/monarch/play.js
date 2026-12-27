@@ -17,6 +17,11 @@ function validState(st,r){
 let data=read(key)
 if(data?.version!==2||!Number.isSafeInteger(data.depth)||data.depth<0||data.depth>=Number.MAX_SAFE_INTEGER||typeof data.seed!=='string'||!data.seed.trim()||data.seed.length>48||!Array.isArray(data.memo)||!data.memo.every(x=>typeof x==='string'))data=blank('rain-'+Math.random().toString(36).slice(2,8))
 archive=read(oldKey)?.clues?.length||0
+if(!Number.isFinite(data.volume)||data.volume<0||data.volume>1)data.volume=.75
+audio.level(data.volume)
+$('volume').value=Math.round(data.volume*100)
+$('volume').oninput=()=>{data.volume=Number($('volume').value)/100;audio.level(data.volume);save()}
+document.addEventListener('visibilitychange',()=>audio.level(data.volume))
 let stage,r,display,busy=true,stop=()=>{},moving=false,deck,cycle=-1
 const spans=[[10,42],[15,37],[11.5,28],[19,22],[27,34]]
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{store=false;if(!$('number').textContent.endsWith(' / unsaved'))$('number').textContent+=' / unsaved'}}
@@ -116,7 +121,9 @@ $('hint').onclick=()=>{
  if(!r||busy)return
  line(data.state.open?'The mirror is open. Step through.':data.state.step?r.instruction+' Find the '+r.labels[r.destination]+'.':r.clue[2]+' Check the '+r.labels[r.source]+'.')
 }
-$('sound').onclick=()=>{audio.toggle(!audio.on);$('sound').setAttribute('aria-pressed',String(audio.on));if(r)audio.room(r);audio.hit(389,.39)}
+$('sound').onclick=()=>{
+ if(!globalThis.AudioContext){line('Sound is unavailable. Every clue has a visual cue.');return}
+ audio.toggle(!audio.on);$('sound').setAttribute('aria-pressed',String(audio.on));if(r)audio.room(r);audio.hit(389,.39)}
 $('book').onclick=()=>{
  if(!r||busy)return
  $('history').textContent=data.depth+' rooms mapped. '+(archive?archive+' clues kept from the school notebook.':'')
@@ -134,7 +141,7 @@ $('motion').onchange=()=>{data.motion=$('motion').checked;save();render();$('len
 $('travel').onsubmit=e=>{
  e.preventDefault()
  if(!$('seed').value.trim()||!confirm('Replace the current map and start at the bedroom?'))return
- const next=blank($('seed').value.trim());next.motion=data.motion
+ const next=blank($('seed').value.trim());next.motion=data.motion;next.volume=data.volume
  data=next;cycle=-1;$('notes').close();load()
 }
 document.addEventListener('keydown',e=>{
@@ -150,4 +157,12 @@ $('view').onpointermove=e=>{
  $('lens').style.setProperty('--dy',(.5-e.clientY/innerHeight)*1.3+'%')
  })
 }
+$('world').addEventListener('webglcontextlost',()=>{
+ stop();$('view').inert=true;$('pass').disabled=true
+ line('The image faded. Restoring your room…')
+})
+$('world').addEventListener('repaint',()=>{
+ $('view').inert=false;$('pass').disabled=false
+ if(display&&data.state)render()
+})
 try{stage=studio($('world'),innerWidth<850?960:1920);await load()}catch(e){fail(e)}

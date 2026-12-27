@@ -2,7 +2,7 @@ import {createSeededRandom} from '../vendor/monarch.js'
 const tau=Math.PI*2
 export function haunt(r,stage,state,still){
  let bed=document.querySelector('#light'),air=document.querySelector('#air')
- let c=bed.getContext('2d'),rnd=createSeededRandom(r.grain),next=()=>rnd.next()
+ let c=bed.getContext('2d',{willReadFrequently:true}),rnd=createSeededRandom(r.grain),next=()=>rnd.next()
  function arc(x,y,a,fill,stroke){
   c.beginPath();c.arc(x,y,a,0,tau);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}
  }
@@ -14,6 +14,7 @@ export function haunt(r,stage,state,still){
  function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
  function line(x,y,u,v,col,width=1){c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
  let [wx,wy]=stage.window,[gx,gy]=stage.portal
+ function paint(){
  c.clearRect(0,0,1600,900)
  c.save();c.globalCompositeOperation='screen'
  let beam=c.createLinearGradient(wx,wy-140,wx+80,848);beam.addColorStop(0,'#95eaff25');beam.addColorStop(1,'#71bef102')
@@ -24,6 +25,7 @@ export function haunt(r,stage,state,still){
  c.restore()
  for(let p of stage.lights)glow(...p.at,p.size*1.26,p.color,.65)
  // Receding passage inside the mirror. It exists only as a reflection.
+ }
  function passage(x,y,width,height,open){
   c.save();c.translate(x,y);c.scale(width/146,height/337)
   rect(-73,-168,146,337,'#16182b')
@@ -43,6 +45,9 @@ export function haunt(r,stage,state,still){
   c.restore()
  }
  let open=state.open
+ if(stage.painted!==open){
+ stage.painted=open
+ paint()
  if(open||r.sign===0&&r.source===0){
   passage(gx,gy,146,343,open)
   glow(gx,gy+152,181,open?'#ffcf74':'#fc362d',open?.69:.31)
@@ -54,7 +59,20 @@ export function haunt(r,stage,state,still){
  const m=c.createRadialGradient(810,422,197,803,426,882)
  m.addColorStop(0,'#060b1800');m.addColorStop(.72,'#04051c2c');m.addColorStop(1,'#030410b5');rect(0,0,1600,900,m)
  // Retain the textured layer. Only small moving clues and motes redraw.
- for(let j=0;j<33000;j++){rect(next()*1600,next()*900,next()*2,1,next()>.5?'#f2c98110':'#00001022')}
+ if(!stage.grain){
+  const film=document.createElement('canvas')
+  film.width=1600;film.height=900
+  const buffer=film.getContext('2d'),pixels=buffer.createImageData(1600,900)
+  for(let j=0;j<33000;j++){
+   let i=4*Math.floor(next()*1600*900)
+   pixels.data.set(next()>.5?[242,201,129,16]:[0,0,16,34],i)
+  }
+  buffer.putImageData(pixels,0,0)
+  stage.grain=film
+ }
+ c.drawImage(stage.grain,0,0)
+ }
+ rnd=createSeededRandom(r.grain+'/dust')
  const dust=Array.from({length:64},()=>[next()*1600,next()*900,next()])
  const [ax,ay]=stage.anchors[r.source],gold='#ffe3ab',ember='#ff8460'
  let request,last=-1
@@ -62,7 +80,7 @@ export function haunt(r,stage,state,still){
   if(!still)request=requestAnimationFrame(draw)
   if(time-last<41)return
   last=time;let t=still?1.55:time*.001
-  c=air.getContext('2d');c.clearRect(0,0,1600,900)
+  c=air.getContext('2d',{willReadFrequently:true});c.clearRect(0,0,1600,900)
   for(let [x,y,a] of dust){
    c.globalAlpha=.29+.29*Math.sin(t+y)
    arc(x+Math.cos(t*.34+y)*23,(y+900-(t*9*(1+a))%900)%900,.35+a*1.3,gold)

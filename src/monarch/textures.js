@@ -12,7 +12,7 @@ export const schemes=[
 ]
 export function surface(w,h,paint){
  const c=document.createElement('canvas');c.width=w;c.height=h
- paint(c.getContext('2d'),w,h)
+ paint(c.getContext('2d',{willReadFrequently:true}),w,h)
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  return tex
 }

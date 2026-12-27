@@ -15,7 +15,7 @@ export function studio(canvas,width=1920){
    present(){ready=true},recover(){renderer.resetState()}
  })
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();frames.lose()})
- canvas.addEventListener('webglcontextrestored',async()=>{await frames.recover();await present()})
+ canvas.addEventListener('webglcontextrestored',async()=>{await frames.recover();await present();canvas.dispatchEvent(new Event('repaint'))})
  async function present(){
   ready=false;const n=++count
   await frames.run({frameId:'stage'+n,sequence:n,passIds:['diorama']},[{passId:'diorama'}])
