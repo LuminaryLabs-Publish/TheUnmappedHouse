@@ -24,7 +24,8 @@ const plans=['books','vase','globe','candle','flowers']
 const side=['shelf','cabinet','locker','clock','rack','bottles']
 export function models(id) {
  const r=index[id]
- return [r.plan%4===0?r.left:choose(side,id+Math.floor(r.plan/4)),plans[r.plan%5],r.type].map((kind,j)=>({
+ const secondary=side.filter(k=>k!==r.type)
+ return [r.plan%4===0?r.left:choose(secondary,id+Math.floor(r.plan/4)),plans[r.plan%5],r.type].map((kind,j)=>({
     kind,serial:id*3+j,variant:(id+j*7)%11,panels:2+((r.plan+j)%4),scale:0.9+word(id,j)*.17,trim:word(id,10+j),feet:word(id,20+j)
  }))
 }
@@ -43,11 +44,11 @@ const operations={
   // Ground and wall anchor, nonoverlapping footprint, then viewpoint for inspection.
   const loc=(kind,x,z,width,depth,y,front)=>({kind,name:names[kind],x:x*s,z,width,depth,at:[x*s,y,front]})
   return {...d,items:[
-   loc('glass',o,w+.15,1.53,.25,1.92,w+.4),
-   loc('window',-2.07+o,w+.12,1.94,.21,2.6,w+.27),
+   loc('glass',o,w+.29,1.67,.54,1.92,w+.4),
+   loc('window',-2.07+o,w+.19,2.16,.36,2.6,w+.27),
    loc(l.kind,-4.08,w+.58,1.51,.96,1.62,w+1.08),
-   loc(t.kind,-2.43+drift,.58+.12*(d.plan%3),1.63,1.09,1.24,.91),
-   loc(r.kind,2.57+o,w+1.93,2.57,3.53,1.38,.48)
+   loc(t.kind,-2.43+drift,.58+.12*(d.plan%3),1.68,1.09,1.24,.91),
+   loc(r.kind,2.57+o,-.69,2.76,3.26,['bed','cot','bath','bench','sofa','chair','table','altar'].includes(r.kind)?.92:1.48,.48)
   ]}
  },
  materials(d){return {...d,palette:d.id===0&&!d.tune.paint?0:(code(d,'paint')+d.family)%8,pattern:code(d,'pattern')%6,grain:code(d,'surface')}},
@@ -61,12 +62,14 @@ const operations={
  interaction(d){
   // Five possible sources and five destinations per sign. A self-loop asks for a second look.
   const same=d.source===d.destination, target=d.items[d.destination].name
-  const instruction=same?'Look again at the '+target+'.': 'The '+target+' is answering. Touch it.'
+  const hidden=d.depth>=100&&!same
+  const clues=['Look into your own eyes.','Follow the rain to its source.','A tall shadow beside the curtains.','Find the ink under the lamp.','Search below the portraits, across from the window.']
+  const instruction=hidden?clues[d.destination]:same?'Look again at the '+target+'.': 'The '+target+' is answering. Touch it.'
   const path=d.intro?[0]:[d.source,d.destination]
-  return {...d,path,instruction,labels:d.items.map(i=>i.name)}
+  return {...d,path,instruction,hidden,labels:d.items.map(i=>i.name)}
  },
  audio(d){return {...d,audio:{pan:d.items[d.source].x/5,drip:0.4+streams(d,'sound').next()*1.5,wind:125+code(d,'sound')%255}}},
- integration(d){return {...d,key:[1,d.seed,d.id,d.rule].join('.'),entry:d.title,exit:'glass'}},
+ integration(d){return {...d,key:[1,d.seed,d.id,d.rule,Number(d.intro)].join('.'),entry:d.title,exit:'glass'}},
  validate(d){const errors=validate(d);if(errors.length)throw Error(errors.join('; '));return d},
  inspect({room:r,state:s,slot:k}){
   if(!Number.isInteger(k)||!r.items[k]||s.key!==r.key||s.open)return {room:r,state:s,event:'ignored'}
@@ -101,12 +104,26 @@ export const runtime=createSequence({resolve:id=>{
 }})
 export const roomFactory=runtime.prepare(await documentSource('room'))
 const inspection=runtime.prepare(await documentSource('inspect'))
-export const params=(id,seed,opts={})=>({data:{id,seed:String(seed),tune:{},intro:false,...opts}})
+export const params=(id,seed,opts={})=>({data:{id,seed:String(seed),depth:0,tune:{},intro:false,...opts}})
 export async function make(id,seed,opts){return (await roomFactory.run(params(id,seed,opts))).data}
 export async function act(room,state,slot){return (await inspection.run({data:{room,state,slot}})).data}
 export function itinerary(seed,cycle=0){
- let deck=shuffleSeeded(createSeededRandom(seed+'/route/'+cycle),index.map((_,i)=>i))
- if(!cycle)deck=[0,...deck.filter(x=>x!==0)]
+ const rng=createSeededRandom(seed+'/route/'+cycle)
+ // Each 25-room gallery uses each family once. Bookends anchor the story and
+ // keep the last family of a map distinct from the first family of the next.
+ const order=families.map((f,i)=>{
+  const ids=f.rooms.map((_,j)=>i*20+j)
+  if(i<4)return [ids[0],...shuffleSeeded(rng,ids.slice(1))]
+  if(i===24)return [...shuffleSeeded(rng,ids.slice(0,-1)),ids.at(-1)]
+  return shuffleSeeded(rng,ids)
+ })
+ const deck=[]
+ for(let k=0;k<20;k++){
+  const first=k===0?[0,2,1,3]:[],last=k===19?[24]:[]
+  let middle=shuffleSeeded(rng,order.map((_,i)=>i).filter(i=>!first.includes(i)&&!last.includes(i)))
+  if(!first.length&&middle[0]===Math.floor(deck.at(-1)/20))middle.push(middle.shift())
+  for(const family of [...first,...middle,...last])deck.push(order[family][k])
+ }
  return deck
 }
 export {slots}
