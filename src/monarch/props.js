@@ -13,7 +13,7 @@ export function furnish(room,{f,w,box:B,board:W,pole:P,ball:O,ring:R,lamp,pictur
  }
  function table(x,z,b,d,h,m){
   for(let i of [-1,1])for(let j of [-1,1]){
-    P(x+i*(b/2-.105),h/2,z+j*(d/2-.105),.056,.038,h,oak)
+    P(x+i*(b/2-.105),h/2,z+j*(d/2-.105),.046+m.feet*.015,.038,h,oak)
     O(x+i*(b/2-.105),h*.25,z+j*(d/2-.105),.068,.087,.068,g)
   }
   W(x,h-.12,z,b*.97,.17,d*.94,stain(m));W(x,h,z,b,.1,d);W(x,h-.065,z,b,.018,d,g)
@@ -34,7 +34,7 @@ export function furnish(room,{f,w,box:B,board:W,pole:P,ball:O,ring:R,lamp,pictur
    }halo(x,y+.27,z,53,'#ffad45')
  }
  function cabinet(x,z,b,h,m,type){
-   const d=.72,back=z-d/2
+   const d=.67+.07*m.trim,back=z-d/2
    W(x,h*.5,back,b,h,.12,k)
    for(let i of [-1,1])W(x+i*(b/2-.04),h*.5,z,.085,h,d)
    for(let j of [0,h]){W(x,j+.09,z,b+.14,.16,d+.07);W(x,j+.155,z,b+.16,.033,d+.086,g)}
@@ -76,7 +76,11 @@ export function furnish(room,{f,w,box:B,board:W,pole:P,ball:O,ring:R,lamp,pictur
  else if(t.kind==='candle')candles(u+.04,.96,z-.1,4)
  else if(t.kind==='books')for(let i=0;i<3;i++){B(u+.28,1.015+.075*i,z-.16,.45,.074,.31,colors[i],null,0,.28*i);B(u+.28,1.019+.075*i,z-.152,.408,.05,.318,tea,null,0,.28*i)}
  else flora(u+.18,.94,z-.14,.66+t.trim*.18,t.kind==='flowers')
- const x=2.57+room.shell.offset,h=r.scale,b=2.25*h
+ const x=2.57+room.shell.offset,h=r.scale,b=2.19*h
+ // Fitted runner and brass inlays belong to the main furnishing.
+ B(x,.029,-.67,2.18*h,.015,3.35,stain(r))
+ for(let j of [-1,1])for(let i=0;i<r.panels;i++)B(x+j*(.97*h-.042*i),.039,-.67,.012+r.trim*.01,.006,3.17,g)
+ for(let i=-1;i<=1;i++)O(x+i*.15,.047,.91,.054,.009,.028+r.feet*.038,g)
  function bed(plain){
   let m=plain?1.5:b,top=.72*h
   W(x,.44,-.69,m,.3,3.04,stain(r))
@@ -124,7 +128,7 @@ export function furnish(room,{f,w,box:B,board:W,pole:P,ball:O,ring:R,lamp,pictur
     if(r.kind==='counter')books(x-.68,2.05,-.61,9,1.35)
     break
   case 'bath':
-    O(x,.68,-.55,1.35,.6,.87,linen);O(x,1.014,-.55,1.19,.291,.71,'#375367')
+    O(x,.68,-.55,1.23*h,.6,.87,linen);O(x,1.014,-.55,1.19,.291,.71,'#375367')
     for(let j of [-1,1])P(x+j*.75,.18,-.165,.094,.13,.34,g);P(x+.84,1.27,-.83,.036,.045,.91,g);break
   case 'canvas':case 'loom':
     for(let j of [-1,1])B(x+j*.5,1.46,-.6,.084,3,.12,oak,wood,0,0,j*.29)
@@ -146,7 +150,7 @@ export function furnish(room,{f,w,box:B,board:W,pole:P,ball:O,ring:R,lamp,pictur
     B(x,2.26,-.213,.698,.134,.179,v);break
   default:cabinet(x,-.66,b,2.27*h,r,r.kind)
  }
- table(4.12,-1.01,.69,.73,.75,l);lamp(4.12,.8,-1.01)
- flora(-3.41,.04,.91,1.2,false)
+ table(4.42,-1.01,.69,.73,.75,l);lamp(4.42,.8,-1.01)
+ flora(-3.84,.04,1.18,1.16,false)
  for(let j=0;j<4;j++)B(-1.04+j*.188,.045,1.46+rnd()*.337,.31,.046,.23,j===0?g:tea,null,0,rnd()*.8)
 }

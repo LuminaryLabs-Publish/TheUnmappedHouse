@@ -1,12 +1,13 @@
 {
   "name": "the-unmapped-house",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "A fixed-camera anime point-and-click horror story prototype.",
+  "description": "An endless, seeded room mystery with a 500-room campaign.",
   "scripts": {
     "serve": "python3 -m http.server 8080",
-    "check": "node --check src/aspect-frame.js && node --check src/game.js && node --check src/stage-kit.js && node --check src/story-data.js"
+    "check": "node --check src/aspect-frame.js && node --check src/game.js && node --check src/stage-kit.js && node --check src/story-data.js && for file in src/monarch/*.js; do node --check \"$file\" || exit 1; done",
+    "test": "npm run check && node test/room.mjs && node test/verify.mjs"
   },
   "license": "UNLICENSED"
 }

@@ -4,9 +4,9 @@ import {finishes} from './textures.js'
 import {furnish} from './props.js'
 
 const pi=Math.PI, dark='#211925',oak='#91604a',cream='#e6c69f'
-export function studio(canvas){
+export function studio(canvas,width=1920){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,alpha:false})
- renderer.setSize(1920,1080,false)
+ renderer.setSize(width,width*9/16,false)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
  const camera=new T.PerspectiveCamera(35,16/9,.1,35)
  camera.position.set(0,2.5,7.72);camera.lookAt(0,1.8,-.8);camera.updateMatrixWorld()
@@ -38,7 +38,7 @@ export function studio(canvas){
    }
    if(!base.has(key))base.set(key,geo().toNonIndexed())
    let mesh=base.get(key).clone()
-   if(a*b*c<0)throw Error('negative scale')
+   if(!(a*b*c>0))throw Error('negative scale')
    mesh.scale(a,b,c);if(rx)mesh.rotateX(rx);if(ry)mesh.rotateY(ry);if(rz)mesh.rotateZ(rz)
    mesh.translate(x*s,y,z)
    const clr=new T.Color(col),pos=mesh.attributes.position,arr=new Float32Array(pos.count*3)
@@ -114,8 +114,64 @@ export function studio(canvas){
   ball(cx,3.63,w+.46,.19,.25,.065,g);ring(cx,3.65,w+.56,.144,.029,ink)
   for(let i=0;i<7;i++)box(cx+(i-3)*.112,3.76,w+.55,.022,.54-Math.abs(i-3)*.088,.02,g,null,0,0,-.2*(i-3))
   board(cx,.1,w+.44,1.83,.2,.48)
-  picture(2.99,3.04,w+.17,1.25,1.51)
-  picture(4.25,2.71,w+.17,.76,1.02)
+  // Five wall constructions and four portal profiles share the same clear passage.
+  const wing=[0,1,2,3,4,4,0,1,1,3,0,4,2,0,3,4,1,2,4,0,2,3,1,3,2][room.family]
+  const top=3.92-.09*S.vault
+  if(wing===0){
+   picture(2.99,3.04,w+.17,1.25,1.51)
+   picture(4.25,2.71,w+.17,.76,1.02)
+  }else if(wing===1){
+   // Wainscot tiling, notice board and hand-pinned scraps.
+   for(let j=0;j<6;j++)for(let i=0;i<9;i++)box(1.19+i*.444,1.46+.416*j,w+.04,.432,.401,.055,j%2?wall:ink)
+   board(3.31,top-.78,w+.13,2.52,1.49,.09,oak)
+   box(3.31,top-.78,w+.19,2.39,1.36,.055,ink)
+   for(let j=0;j<7;j++){
+    let dx=2.45+j%4*.547,dy=top-.47-Math.floor(j/4)*.626
+    box(dx,dy,w+.24,.39,.5,.014,j%2?cream:'#dca376',null,0,0,rnd()*.2-.1)
+    for(let q=0;q<4;q++)box(dx,dy+.05-q*.059,w+.254,.28-rnd()*.093,.019,.009,oak)
+    ball(dx,dy+.19,w+.259,.024,.024,.026,v)
+   }
+  }else if(wing===2){
+   for(let i=0;i<4;i++){
+    let h=1.57+i*.694
+    board(3.05,h,w+.24,3.81,.11,.45)
+    for(let j=0;j<24;j++){
+     let b=1.33+j*.148,a=.28+.26*rnd()
+     board(b,h+.057+a/2,w+.19,.136,a,.285,[v,ink,g,wall,oak][Math.floor(rnd()*5)])
+     box(b,h+.14,w+.344,.13,.019,.019,g)
+    }
+   }
+   for(let a of [1.14,3.05,4.96])board(a,2.53,w+.26,.11,2.89,.52)
+  }else if(wing===3){
+   // Exposed service pipes, shutoff wheels and brass clamps.
+   for(let i=0;i<5;i++){
+    let u=2.16+i*.56
+    pole(u,H/2,w+.19,.104,.104,H,i%2?g:ink)
+    for(let j of [.9,2.51,3.84])pole(u,j,w+.19,.14,.14,.13,oak)
+    if(i%2){ring(u,2.93,w+.408,.31,.036,g);for(let j=0;j<3;j++)box(u,2.93,w+.411,.037,.61,.049,g,null,0,0,j*pi/3)}
+   }
+   for(let i=0;i<3;i++)pole(3.11,1.75+i*.194,w+.375,.072,.072,4.02,g,pi/2)
+  }else{
+   for(let i=0;i<3;i++){
+    const u=1.93+i*1.22
+    box(u,2.36,w+.08,1.18,3.45,.09,'#bedbed',f.sky,0,0,0,true)
+    for(let j of [-1,0,1])board(u+j*.54,2.37,w+.21,.073,3.48,.11,ink)
+    for(let j=0;j<5;j++)board(u,1.17+j*.61,w+.21,1.2,.053,.14,ink)
+    ring(u,3.51,w+.3,.44,.045,g)
+   }
+   board(3.14,1.09,w+.23,3.86,.23,.5)
+  }
+  if(S.arch===1){
+    for(let i=-8;i<=8;i++)box(cx+.93*Math.sin(i*pi/16),3.22+.93*Math.cos(i*pi/16),w+.57,.18,.16,.18,i%2?g:oak,wood,0,0,-i*pi/16)
+  }else if(S.arch===2){
+    for(let j of [-1,1])for(let i=0;i<3;i++)box(cx+j*.49,3.71+i*.1,w+.56,.11,1.41,.14,i%2?g:oak,wood,0,0,j*pi/4)
+  }else if(S.arch===3){
+    for(let j of [-1,1]){
+     pole(cx+j*.89,1.87,w+.62,.085,.12,3.74,ink)
+     for(let i of [.29,2.99,3.67])pole(cx+j*.89,i,w+.62,.134,.134,.087,g)
+    }
+    for(let i=0;i<3;i++)board(cx,3.76+i*.1,w+.55,2.31-.22*i,.104,.3,i%2?g:ink)
+  }
   // Hanging pendants mark depth in the fixed view.
   function pendant(px,py,pz){
     pole(px,(H+py)/2,pz,.015,.015,H-py,dark)
@@ -124,10 +180,12 @@ export function studio(canvas){
   }
   pendant(1.33,3.26,.45)
   if(S.vault>0)pendant(-3.62,3.28,.76)
+  if(S.vault===2)for(let j of [-1,1])box(2.76+j*.97,3.82,w+.69,.13,3.04,.22,oak,wood,0,0,j*.89)
+  if(S.vault===3)for(let i=0;i<12;i++)board(3.08,2+i*.184,w+.61,3.91,.065,.14,ink)
   furnish(room,{f,w,box,board,pole,ball,ring,lamp,picture,halo,rnd})
   scene.add(new T.HemisphereLight(0xc0d8ff,0xcd9fa2,.88))
   let moon=new T.DirectionalLight(0xb3dbff,1.34)
-  moon.position.set(-4*s,6,1);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024)
+  moon.position.set(-4*s,6,1);moon.castShadow=true;moon.shadow.mapSize.setScalar(width>=1280?1024:512)
   Object.assign(moon.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.1,far:21});moon.shadow.normalBias=.018;scene.add(moon)
   for(let [px,py,pz,color,intensity] of [[x,2.65,w+.96,0x82ceff,7],[1.35,2.9,.5,0xffb05c,6],[-1.94,1.84,1.05,0xffb667,4],[3.7,1.6,-.5,0xff9456,3.5]]){
     let l=new T.PointLight(color,intensity*room.light,6,1.7);l.position.set(px*s,py,pz);scene.add(l)

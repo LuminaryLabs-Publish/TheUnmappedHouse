@@ -100,8 +100,7 @@ function nextScene() {
   const index = scenes.findIndex((scene) => scene.id === currentScene.id);
   const next = scenes[index + 1];
   if (!next) {
-    interludeTitle.textContent = "Prototype complete";
-    interludeText.textContent = "The stage kit slice has proven fixed camera, hotspots, clues, state, shaders, and post-processing. The house is only partly mapped.";
+    location.assign('./index.html');
     return;
   }
 

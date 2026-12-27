@@ -74,6 +74,7 @@ export function haunt(r,stage,state,still){
   }
   if(open){glow(gx,gy,193,'#ffae63',.44+Math.sin(t*2)*.095);return}
   if(state.step){
+    if(r.hidden){glow(ax,ay,74,ember,.55);return}
     let [dx,dy]=stage.anchors[r.destination]
     c.save();c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(800,183,dx,dy);c.setLineDash([3,11]);c.lineDashOffset=-20*t;c.lineWidth=2;c.strokeStyle='#ffcf9588';c.stroke();c.restore()
     glow(dx,dy,70,ember,.76);arc(dx,dy,24+4*Math.sin(4*t),null,gold);return
