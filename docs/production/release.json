@@ -1,0 +1,29 @@
+{
+  "source": "57c516aaadee71888d711248be37141b4023acf8",
+  "portable": "be7e6fa198d4e26caf0d321c6fa7dfbfd8421b66dbfcbe34219a1e403d3fb5c0",
+  "files": {
+    ".github/workflows/deploy.yml": "b59658bc81fdebc5deea1b84087fe92c9ef4112377984cfcbfe560991f1ccb6d",
+    "factories/inspect.nexus": "736654338f11424a49d2bbafac5d903635b626118e6e1a765bcc9c8cbaadb8f7",
+    "factories/room.nexus": "8be76437aae59d0d4c3857504fcc581b26e247e8a62e1bb16e7b28658707096e",
+    "index.html": "37862999ddfd70a451e44767b453ff116f88e4d194dc37d74b9d42fde8d83341",
+    "prologue.html": "bfd8fd42fe41663c4491bedbb95cde78e22e50bfecc84b28071fbcc4b8e6115b",
+    "src/aspect-frame.js": "ba0c8221faa6324dd0310bcbd7b25b8627f0dd22f2af42349d496412e524de90",
+    "src/game.js": "0fbe4f27857e00c1e5a52b9e7004b4c0c4a8f317ba92d12a71543332a6ed7bcf",
+    "src/monarch/audio.js": "69bd7e2ab37988655697e853d7c927de74afd699f0886a767f38e8e49dc20a50",
+    "src/monarch/catalog.js": "c4172872cce6d968bd3c9eced137678b33e3b1e6edd16b67ffea534abd37b8bd",
+    "src/monarch/haunt.js": "a13287c581de776e872bfd0fe6aad854f1260eb8341510beb83d5b0d45cd7bf5",
+    "src/monarch/house.js": "77005315b1804380d44b3bce33e62f8be896ca5a8fab6ed3cebd0d8142849fe3",
+    "src/monarch/night.css": "0a8be3b10465475e999e0f3bb66872424a8994c2b7167bc14a5a062ae31b417d",
+    "src/monarch/play.js": "ecd28e4b1ff5e2c78e64a9b8756ee97d55c7b3697864748e3e6fd0a24dc30821",
+    "src/monarch/props.js": "ba33824104b298e3add3942cbc5655e9252e13da53794238b07064027372adb2",
+    "src/monarch/stage.js": "0a02a1c04cf67363c2568339dc97c97eadd4a5dac3e8bb4171003b59dc46b519",
+    "src/monarch/textures.js": "4ba66328e758bf02acf4f2654b2a5b313a8675d4dd141a2875ee33c15dce27d9",
+    "src/stage-kit.js": "7e08f4a8b2cf16dac87afc23f0289ffedfa3c147a68184c7321e3e371eb951b1",
+    "src/story-data.js": "ff2ac08e962b1da07a5b34cc6d230d3025261631f0d7fe65d080531009aa139c",
+    "src/styles.css": "c3fc4e120650f33aef83189151edb6369fb842026239ee3f2a2e7b2c323340e3",
+    "src/vendor/NEXUS-LICENSE.txt": "4a0ae6ed06f277f289a4b0c20b6949640aa02bc491f0cb46b2be24d843256ca7",
+    "src/vendor/THREE-LICENSE.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "src/vendor/monarch.js": "b9f5f6cc933464aaf8d94175de03663855d63158860c735dda16c9b82b82f0e3",
+    "src/vendor/webgl.js": "a2ab9a8a12b7dd91e796df066d6be818af7a741a521c8d455cc8e07ae1d2bb2c"
+  }
+}
