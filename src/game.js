@@ -42,7 +42,8 @@ function loadState() {
 }
 
 function saveState() {
-  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch { debug.textContent += "\nThis browser cannot save the school notebook."; }
 }
 
 function hasClue(clue) {
@@ -105,6 +106,7 @@ function nextScene() {
   }
 
   currentScene = next;
+  text.textContent = currentScene.openingText;
   state.sceneId = currentScene.id;
   if (!state.route.includes(currentScene.id)) state.route.push(currentScene.id);
   writeLog(`Entered ${currentScene.title}.`);
@@ -149,5 +151,7 @@ addEventListener("keydown", (event) => {
 });
 
 stage.loadScene(currentScene);
+text.textContent = currentScene.openingText;
 renderUi();
+if (sceneComplete(currentScene)) showInterlude(currentScene);
 saveState();

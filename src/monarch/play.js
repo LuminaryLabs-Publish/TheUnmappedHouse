@@ -9,12 +9,17 @@ const input=createEventSurface({kind:'event',name:'inspect'})
 let store=true,archive=0
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 function blank(seed){return {version:2,seed,depth:0,state:null,motion:matchMedia('(prefers-reduced-motion: reduce)').matches,memo:[]}}
+function validState(st,r){
+ if(!st||st.key!==r.key||!Number.isInteger(st.step)||st.step<0||st.step>r.path.length||st.open!==(st.step===r.path.length))return false
+ if(typeof st.line!=='string'||!Array.isArray(st.log)||!st.log.every(x=>typeof x==='string')||!Array.isArray(st.seen))return false
+ return st.seen.length<=5&&st.seen.every(x=>Number.isInteger(x)&&r.items[x])&&r.path.slice(0,st.step).every(i=>st.seen.includes(i))
+}
 let data=read(key)
-if(data?.version!==2||!Number.isSafeInteger(data.depth)||data.depth<0||typeof data.seed!=='string'||!Array.isArray(data.memo))data=blank('rain-'+Math.random().toString(36).slice(2,8))
+if(data?.version!==2||!Number.isSafeInteger(data.depth)||data.depth<0||data.depth>=Number.MAX_SAFE_INTEGER||typeof data.seed!=='string'||!data.seed.trim()||data.seed.length>48||!Array.isArray(data.memo)||!data.memo.every(x=>typeof x==='string'))data=blank('rain-'+Math.random().toString(36).slice(2,8))
 archive=read(oldKey)?.clues?.length||0
 let stage,r,display,busy=true,stop=()=>{},moving=false,deck,cycle=-1
 const spans=[[10,42],[15,37],[11.5,28],[19,22],[27,34]]
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{store=false;$('number').textContent+=' / unsaved'}}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{store=false;if(!$('number').textContent.endsWith(' / unsaved'))$('number').textContent+=' / unsaved'}}
 function line(str){$('line').textContent=str}
 function render(){
  stop();stop=haunt(r,display,data.state,data.motion)
@@ -57,9 +62,9 @@ async function load(){
   if(cycle!==seq){deck=itinerary(data.seed,seq);cycle=seq}
   const id=deck[data.depth%index.length]
   r=await make(id,data.seed+'/'+data.depth,{intro:data.depth===0,depth:data.depth})
-  let st=data.state
-  if(st?.key!==r.key||!Number.isInteger(st.step)||st.step<0||st.step>r.path.length||st.open!==(st.step===r.path.length)||!Array.isArray(st.seen)||!Array.isArray(st.log))data.state=initial(r)
+  if(!validState(data.state,r))data.state=initial(r)
   display=await stage.load(r)
+  $('lens').style.transform=data.motion?'none':''
   $('name').textContent=r.title
   $('number').textContent='Room '+String(data.depth+1).padStart(3,'0')+'  /  '+r.house
   $('targets').replaceChildren(...display.anchors.map(([x,y],i)=>{
@@ -70,6 +75,7 @@ async function load(){
   }))
   save();render();$('lens').style.opacity=1;audio.room(r)
   $('house').dataset.room=id;busy=false
+  if(data.state.open)$('pass').focus({preventScroll:true})
  }catch(e){fail(e)}
 }
 input.subscribe(async i=>{
@@ -87,7 +93,7 @@ input.subscribe(async i=>{
 })
 $('pass').onclick=async()=>{
  if(busy||!data.state?.open)return
- busy=true;audio.hit(94,1.2)
+ busy=true;stop();audio.hit(94,1.2)
  $('lens').style.opacity=.1;$('pass').hidden=true
  data.depth++
  let n=data.depth%index.length
