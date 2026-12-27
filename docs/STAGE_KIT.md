@@ -1,6 +1,6 @@
 # Stage Kit Design
 
-The Stage Kit is the reusable renderer/runtime boundary for **The Unmapped House**.
+This document describes the preserved school prologue in `prologue.html`. See the [campaign overview](../README.md) and [production spine](production/spine.jsonl) for the 500-room game now served at the root.
 
 ## Purpose
 
