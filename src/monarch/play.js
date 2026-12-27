@@ -1,0 +1,122 @@
+import {make,act,initial,itinerary,index} from './house.js'
+import {studio} from './stage.js'
+import {haunt} from './haunt.js'
+import {createEventSurface,hashSeed} from '../vendor/monarch.js'
+import {Sound} from './audio.js'
+import {scenes} from '../story-data.js'
+const $=id=>document.getElementById(id), audio=new Sound(),key='unmapped-house.v2',oldKey='the-unmapped-house.stage-prototype.v1'
+const input=createEventSurface({kind:'event',name:'inspect'})
+let store=true,archive=0
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function blank(seed){return {version:2,seed,depth:0,state:null,motion:matchMedia('(prefers-reduced-motion: reduce)').matches,memo:[]}}
+let data=read(key)
+if(data?.version!==2||!Number.isSafeInteger(data.depth)||data.depth<0||typeof data.seed!=='string'||!Array.isArray(data.memo))data=blank('rain-'+Math.random().toString(36).slice(2,8))
+archive=read(oldKey)?.clues?.length||0
+let stage,r,display,busy=true,stop=()=>{},moving=false,deck,cycle=-1
+const spans=[[10,42],[15,37],[11.5,28],[19,22],[27,34]]
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{store=false;$('number').textContent+=' / unsaved'}}
+function line(str){$('line').textContent=str}
+function render(){
+ stop();stop=haunt(r,display,data.state,data.motion)
+ $('pass').hidden=!data.state.open
+ $('targets').inert=data.state.open
+ for(let [i,x] of [...$('targets').children].entries())x.setAttribute('aria-label',r.labels[i]+(data.state.seen.includes(i)?', inspected':''))
+ line(data.state.line||opening())
+}
+const chapters=['Nara, the library map has a room where our house should be.','The rooms are rearranging themselves behind me.','The walls sound like a school bell.','I remember a house with no front door.','The last page has my name on it.']
+const fragments=['Ink gathers on a blank square.','The line becomes a staircase.','A second hand has been drawing alongside mine.','The address on the map is mine.','I can fold the house back into the paper.']
+function opening(){
+ const n=data.depth%index.length
+ if(!data.depth)return 'There is no door behind me. So why can I see one?'
+ if(!n)return 'The house has turned the page. Something is different.'
+ const named=scenes.find(x=>x.title===r.title)
+ if(named)return named.openingText
+ return n%100===0?chapters[Math.floor(n/100)]:['The map won’t let me leave until I find what’s wrong.','Something in this room is breaking the rules.','Which detail doesn’t belong?','What did the house change this time?'][hashSeed(r.key)%4]
+}
+function fail(error){
+ console.error(error);line('The room could not load. Check WebGL and reload to resume.')
+ $('lens').style.opacity=1;busy=false
+}
+async function load(){
+ busy=true;stop()
+ try{
+  const seq=Math.floor(data.depth/index.length)
+  if(cycle!==seq){deck=itinerary(data.seed,seq);cycle=seq}
+  const id=deck[data.depth%index.length]
+  r=await make(id,data.seed+'/'+data.depth,{intro:data.depth===0})
+  let st=data.state
+  if(st?.key!==r.key||!Number.isInteger(st.step)||st.step<0||st.step>r.path.length||st.open!==(st.step===r.path.length)||!Array.isArray(st.seen)||!Array.isArray(st.log))data.state=initial(r)
+  display=await stage.load(r)
+  $('name').textContent=r.title
+  $('number').textContent='Room '+String(data.depth+1).padStart(3,'0')+'  /  '+r.house
+  $('targets').replaceChildren(...display.anchors.map(([x,y],i)=>{
+    let b=document.createElement('button'),tag=document.createElement('span')
+    b.dataset.slot=i;tag.textContent=r.labels[i];b.append(tag)
+    Object.assign(b.style,{left:x/16+'%',top:y/9+'%',width:spans[i][0]+'%',height:spans[i][1]+'%'})
+    b.onclick=()=>input.publish(i);return b
+  }))
+  save();render();$('lens').style.opacity=1;audio.room(r)
+  $('house').dataset.room=id;busy=false
+ }catch(e){fail(e)}
+}
+input.subscribe(async i=>{
+ if(busy||data.state.open)return
+ busy=true
+ try{
+  let change=await act(r,data.state,i)
+  data.state=change.state
+  let memory=scenes.find(s=>s.title===r.title)?.hotspots[i%3]
+  if(memory&&change.event==='look')data.state.line=data.state.log[data.state.log.length-1]=memory.text
+  audio.hit(change.event==='look'?132:554,.87,r.items[i].x/5)
+  save();render()
+  if(change.event==='open')$('pass').focus({preventScroll:true})
+ }finally{busy=false}
+})
+$('pass').onclick=async()=>{
+ if(busy||!data.state?.open)return
+ busy=true;audio.hit(94,1.2)
+ $('lens').style.opacity=.1;$('pass').hidden=true
+ data.depth++
+ let n=data.depth%index.length
+ data.memo=[...data.memo,r.title+' — '+r.clue[0]].slice(-8)
+ if(n%100===0){data.memo.push(fragments[(n||index.length)/100-1]);line(data.memo.at(-1))}
+ data.state=null;save()
+ if(!data.motion)await new Promise(res=>setTimeout(res,n%100?390:2050))
+ await load()
+}
+$('hint').onclick=()=>{
+ if(!r||busy)return
+ line(data.state.open?'The mirror is open. Step through.':data.state.step?r.instruction:r.clue[2]+' Check the '+r.labels[r.source]+'.')
+}
+$('sound').onclick=()=>{audio.toggle(!audio.on);$('sound').setAttribute('aria-pressed',String(audio.on));if(r)audio.room(r);audio.hit(389,.39)}
+$('book').onclick=()=>{
+ if(!r||busy)return
+ $('history').textContent=data.depth+' rooms mapped. '+(archive?archive+' clues kept from the school notebook.':'')
+ $('log').replaceChildren(...[...data.memo.filter(Boolean).slice(-4),...data.state.log.slice(-3)].map(t=>{let e=document.createElement('li');e.textContent=t;return e}))
+ $('seed').value=data.seed;$('motion').checked=data.motion
+ $('saved').textContent=store?'This map saves automatically. A new map replaces this journey.':'Storage unavailable. This session is temporary.'
+ $('notes').showModal()
+}
+$('credits').onclick=()=>{$('staff').hidden=!$('staff').hidden}
+$('close').onclick=()=>$('notes').close()
+$('motion').onchange=()=>{data.motion=$('motion').checked;save();render();$('lens').style.transform=data.motion?'none':''}
+$('travel').onsubmit=e=>{
+ e.preventDefault()
+ if(!$('seed').value.trim()||!confirm('Replace the current map and start at the bedroom?'))return
+ const next=blank($('seed').value.trim());next.motion=data.motion
+ data=next;cycle=-1;$('notes').close();load()
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return
+ if(e.code==='KeyN')$('notes').open?$('notes').close():$('book').click()
+ else if(!$('notes').open&&e.code==='KeyH')$('hint').click()
+ else if(!$('notes').open&&e.code==='KeyR'){$('book').click();$('seed').focus()}
+})
+$('view').onpointermove=e=>{
+ if(data.motion||e.pointerType==='touch'||moving)return
+ moving=true;requestAnimationFrame(()=>{moving=false
+ $('lens').style.setProperty('--dx',(.5-e.clientX/innerWidth)*1.2+'%')
+ $('lens').style.setProperty('--dy',(.5-e.clientY/innerHeight)*1.3+'%')
+ })
+}
+try{stage=studio($('world'));await load()}catch(e){fail(e)}

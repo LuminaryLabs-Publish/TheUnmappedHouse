@@ -10,3 +10,7 @@ export {createFrameSession} from "$repo/src/core-domains/render/frame/frame.js"
 export {hashSeed,createSeededRandom,shuffleSeeded} from "$repo/src/foundation/seeded-random.js"
 export {createEventSurface} from "$repo/src/core-domains/runtime/realtime/contracts/surfaces.js"
 CODE
+cat <<'CODE' | esbuild --bundle --minify --format=esm --outfile=src/vendor/webgl.js
+export {Clock,FogExp2,OrthographicCamera,PCFSoftShadowMap,Raycaster,ShaderMaterial,Vector2,WebGLRenderTarget,Scene,PerspectiveCamera,WebGLRenderer,Mesh,MeshBasicMaterial,MeshLambertMaterial,DoubleSide,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,PlaneGeometry,BufferAttribute,Float32BufferAttribute,CanvasTexture,Vector3,Color,SRGBColorSpace,PointLight,DirectionalLight,HemisphereLight,PCFShadowMap,Fog,Group,RepeatWrapping,Shape,ExtrudeGeometry} from 'three'
+export {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+CODE
