@@ -1,0 +1,96 @@
+{
+  "id": "house.room",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "data": "object"
+  },
+  "outputs": {
+    "data": "object"
+  },
+  "steps": [
+    {
+      "id": "architecture",
+      "use": "house.architecture",
+      "version": "1",
+      "bind": {
+        "data": "input.data"
+      }
+    },
+    {
+      "id": "objects",
+      "use": "house.objects",
+      "version": "1",
+      "bind": {
+        "data": "architecture.data"
+      }
+    },
+    {
+      "id": "interior",
+      "use": "house.interior",
+      "version": "1",
+      "bind": {
+        "data": "objects.data"
+      }
+    },
+    {
+      "id": "materials",
+      "use": "house.materials",
+      "version": "1",
+      "bind": {
+        "data": "interior.data"
+      }
+    },
+    {
+      "id": "atmosphere",
+      "use": "house.atmosphere",
+      "version": "1",
+      "bind": {
+        "data": "materials.data"
+      }
+    },
+    {
+      "id": "anomaly",
+      "use": "house.anomaly",
+      "version": "1",
+      "bind": {
+        "data": "atmosphere.data"
+      }
+    },
+    {
+      "id": "interaction",
+      "use": "house.interaction",
+      "version": "1",
+      "bind": {
+        "data": "anomaly.data"
+      }
+    },
+    {
+      "id": "audio",
+      "use": "house.audio",
+      "version": "1",
+      "bind": {
+        "data": "interaction.data"
+      }
+    },
+    {
+      "id": "integration",
+      "use": "house.integration",
+      "version": "1",
+      "bind": {
+        "data": "audio.data"
+      }
+    },
+    {
+      "id": "validate",
+      "use": "house.validate",
+      "version": "1",
+      "bind": {
+        "data": "integration.data"
+      }
+    }
+  ],
+  "publish": {
+    "data": "validate.data"
+  }
+}

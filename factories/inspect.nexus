@@ -1,0 +1,32 @@
+{
+  "id": "house.action",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "data": "object"
+  },
+  "outputs": {
+    "data": "object"
+  },
+  "steps": [
+    {
+      "id": "inspect",
+      "use": "house.inspect",
+      "version": "1",
+      "bind": {
+        "data": "input.data"
+      }
+    },
+    {
+      "id": "remember",
+      "use": "house.remember",
+      "version": "1",
+      "bind": {
+        "data": "inspect.data"
+      }
+    }
+  ],
+  "publish": {
+    "data": "remember.data"
+  }
+}
