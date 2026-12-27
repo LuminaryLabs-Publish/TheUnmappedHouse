@@ -26,7 +26,7 @@ function render(){
  $('pass').hidden=!data.state.open
  $('pass').firstChild.textContent=data.depth===499?'Go home ':data.depth===500?'Explore again ':'Step through '
  $('targets').inert=data.state.open
- for(let [i,x] of [...$('targets').children].entries())x.setAttribute('aria-label',r.labels[i]+(data.state.seen.includes(i)?', inspected':''))
+ for(let [i,x] of [...$('targets').children].entries())x.setAttribute('aria-label',r.labels[i]+(i===r.source&&!data.state.step?', '+r.clue[1]:'')+(data.state.seen.includes(i)?', inspected':''))
  line(data.state.line||opening())
 }
 const chapters=['Nara, the library map has a room where our house should be.','The rooms are rearranging themselves behind me.','The walls sound like a school bell.','I remember a house with no front door.','The last page has my name on it.']
@@ -40,7 +40,7 @@ const pages=[
 ]
 function mapEntry(){
  const mapped=Math.min(5,Math.floor(data.depth/100))
- return (mapped===5?'Home again · Endless map '+(cycle+1):'Map fragment '+(mapped+1)+' of 5')+' — '+(pages[mapped-1]||chapters[0])
+ return (mapped===5?'Home again · Endless map '+(cycle+1):mapped+' of 5 map fragments')+' — '+(pages[mapped-1]||chapters[0])
 }
 function opening(){
  const n=data.depth%index.length
@@ -49,7 +49,16 @@ function opening(){
  if(n===499)return 'My address is here. One last mark will put the house back on the map.'
  const named=scenes.find(x=>x.title===r.title)
  if(named)return named.openingText
- return n%100===0?chapters[Math.floor(n/100)]:['The map won’t let me leave until I find what’s wrong.','Something in this room is breaking the rules.','Which detail doesn’t belong?','What did the house change this time?'][hashSeed(r.key)%4]
+ return n%100===0?chapters[Math.floor(n/100)]:[
+   'The map won’t let me leave until I find what’s wrong.',
+   'Something in this room is breaking the rules.',
+   'A line of wet ink leads straight into the '+r.house.toLowerCase()+'.',
+   'I know this place. At least, I thought I did.',
+   'Someone wrote “'+r.title+'” in the margin. The ink is still wet.',
+   'Which detail doesn’t belong?',
+   'The rooms keep changing. The rain sounds exactly the same.',
+   'My pencil has started drawing on its own.'
+  ][hashSeed(r.key)%8]
 }
 function fail(error){
  console.error(error);line('The room could not load. Check WebGL and reload to resume.')
@@ -85,7 +94,7 @@ input.subscribe(async i=>{
   let change=await act(r,data.state,i)
   data.state=change.state
   let memory=scenes.find(s=>s.title===r.title)?.hotspots[[2,1,2,0,1][i]]
-  if(memory&&change.event==='look')data.state.line=data.state.log[data.state.log.length-1]=memory.text
+  if(memory&&change.event==='look'&&!data.state.step)data.state.line=data.state.log[data.state.log.length-1]=memory.text
   audio.hit(change.event==='look'?132:554,.87,r.items[i].x/5)
   save();render()
   if(change.event==='open')$('pass').focus({preventScroll:true})
@@ -112,6 +121,8 @@ $('book').onclick=()=>{
  if(!r||busy)return
  $('history').textContent=data.depth+' rooms mapped. '+(archive?archive+' clues kept from the school notebook.':'')
  $('map').textContent=mapEntry()
+ $('fragments').hidden=data.depth<100
+ $('leaves').replaceChildren(...pages.slice(0,Math.floor(data.depth/100)).map(t=>{let item=document.createElement('li');item.textContent=t;return item}))
  $('log').replaceChildren(...[...data.memo.filter(Boolean).slice(-4),...data.state.log.slice(-3)].map(t=>{let e=document.createElement('li');e.textContent=t;return e}))
  $('seed').value=data.seed;$('motion').checked=data.motion
  $('saved').textContent=store?'This map saves automatically. A new map replaces this journey.':'Storage unavailable. This session is temporary.'

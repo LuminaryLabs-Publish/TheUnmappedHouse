@@ -62,11 +62,19 @@ const operations={
  interaction(d){
   // Five possible sources and five destinations per sign. A self-loop asks for a second look.
   const same=d.source===d.destination, target=d.items[d.destination].name
-  const hidden=d.depth>=100&&!same
-  const clues=['Look into your own eyes.','Follow the rain to its source.','A tall shadow beside the curtains.','Find the ink under the lamp.','Search below the portraits, across from the window.']
-  const instruction=hidden?clues[d.destination]:same?'Look again at the '+target+'.': 'The '+target+' is answering. Touch it.'
+  const chapter=Math.floor((d.depth%500)/100)
+  const hidden=chapter>0&&!same
+  const clues=['Look into your own eyes.','Follow the rain to its source.','A tall shadow beside the curtains.','Find the ink under the lamp.','Go across the mirror from the little desk.']
+  const riddles=[
+   'Where do you find a face that moves when you do?',
+   'What keeps the storm outside without hiding it?',
+   'A tall keeper stands guard beside the rain.',
+   'Leave a note where the lamp warms the page.',
+   'Leave the window behind. Cross the glass to the far side.'
+  ]
+  const instruction=hidden?(chapter>=3?riddles:clues)[d.destination]:same?'Look again at the '+target+'.': 'The '+target+' is answering. Touch it.'
   const path=d.intro?[0]:[d.source,d.destination]
-  return {...d,path,instruction,hidden,labels:d.items.map(i=>i.name)}
+  return {...d,path,instruction,hidden,chapter,labels:d.items.map(i=>i.name)}
  },
  audio(d){return {...d,audio:{pan:d.items[d.source].x/5,drip:0.4+streams(d,'sound').next()*1.5,wind:125+code(d,'sound')%255}}},
  integration(d){return {...d,key:[1,d.seed,d.id,d.rule,Number(d.intro)].join('.'),entry:d.title,exit:'glass'}},
@@ -80,7 +88,8 @@ const operations={
   if(event==='ignored')return {state:s,event}
   const line=event==='open'?r.clue[1]+' The mirror opens.':event==='found'?r.clue[1]+' '+r.instruction:
    ['The glass is cold. My reflection is a moment late.','Rain on the outside. My breath on the inside.','Someone left a mark here, years before I was born.','A faint smell of ink and damp paper.','I almost remember this place.'][slot]
-  return {state:{...s,line,log:[...s.log,line].slice(-6)},event}
+  const response=event==='look'&&s.step?line+' '+r.instruction:line
+  return {state:{...s,line:response,log:[...s.log,response].slice(-6)},event}
  }
 }
 export const initial=r=>({key:r.key,open:false,step:0,log:[],line:'',seen:[]})

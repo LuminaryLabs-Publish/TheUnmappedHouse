@@ -80,7 +80,9 @@ export function haunt(r,stage,state,still){
     glow(dx,dy,70,ember,.76);arc(dx,dy,24+4*Math.sin(4*t),null,gold);return
   }
   c.save();c.translate(ax,ay)
-  if(r.sign||r.source) {glow(0,0,75,'#713435',.58);c.shadowColor='#14050a';c.shadowBlur=5;c.lineWidth=2.8}
+  const size=[1,1,.83,.83,.71][r.chapter]
+  c.scale(size,size)
+  if((r.sign||r.source)&&r.chapter<4) {glow(0,0,75,'#713435',.58);c.shadowColor='#14050a';c.shadowBlur=5;c.lineWidth=2.8}
   switch(r.sign){
    case 0: if(r.source)passage(0,0,62,123,false);glow(0,13,67,ember,.37+.19*Math.cos(t*2));break
    case 1:arc(0,0,41,'#1d1a27',gold);for(let j=0;j<12;j++){c.rotate(tau/12);rect(-1,-37,2,6,gold)}c.rotate(-t*2);line(0,0,0,-29,gold,3);line(0,0,21,10,ember,4);break

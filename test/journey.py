@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 URL=os.environ.get("GAME_URL", "http://127.0.0.1:8128/")
 COUNT=int(sys.argv[1]) if len(sys.argv)>1 else 500
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+ b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox','--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
  page=b.new_page(viewport={'width':800,'height':450}, reduced_motion='reduce')
  errs=[]
  page.on('pageerror',lambda e:errs.append(str(e)))
@@ -38,7 +38,7 @@ with sync_playwright() as p:
  for i in range(COUNT):
   rooms.add(page.evaluate("i=>traverse(i)",i))
   if errs:raise RuntimeError(errs)
-  if i%25==0:print(i+1,'rendered and solved',round(time.monotonic()-t,1),'s',flush=True)
+  if i<5 or (i+1)%25==0:print(i+1,'rendered and solved',round(time.monotonic()-t,1),'s',flush=True)
  assert len(rooms)==COUNT
  if COUNT==500:assert page.get_attribute('#house','data-room')=='0'
  print(json.dumps(dict(rooms=len(rooms),elapsed=round(time.monotonic()-t,1),next=page.locator('#number').inner_text(),errors=errs)))
