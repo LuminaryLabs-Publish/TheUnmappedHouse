@@ -1,0 +1,56 @@
+{
+  "browser": "Chromium with SwiftShader and software canvas",
+  "viewport": [
+    800,
+    450
+  ],
+  "seed": "crossing",
+  "reducedMotion": true,
+  "script": "test/journey.py",
+  "campaign": {
+    "revision": "14fa72c439c23d81b2677e95989e061a5c257f5d",
+    "result": {
+      "rooms": 500,
+      "elapsed": 690.6,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    }
+  },
+  "releaseSmoke": {
+    "revision": "57c516aaadee71888d711248be37141b4023acf8",
+    "evidence": [
+      "School, reload and return passed",
+      "Hints, keyboard, sound, state, phone layout, seed reset and repair passed",
+      "Recovered 100 1 of 5 map fragments \u2014 The",
+      "Recovered 200 2 of 5 map fragments \u2014 Eve",
+      "Recovered 300 3 of 5 map fragments \u2014 The",
+      "Recovered 400 4 of 5 map fragments \u2014 I t",
+      "Recovered 500 Home again \u00b7 Endless map 2",
+      "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
+      "1 rendered and solved 0.7 s",
+      "2 rendered and solved 1.4 s",
+      "3 rendered and solved 2.4 s",
+      "4 rendered and solved 3.1 s",
+      "5 rendered and solved 3.6 s",
+      "{\"rooms\": 8, \"elapsed\": 7.1, \"next\": \"ROOM 009 / DISPENSARY\", \"errors\": []}",
+      "THE RAIN BEDROOM",
+      "There is no door behind me. So why can I see one?",
+      "THE RAIN BEDROOM",
+      "Someone left a mark here, years before I was born.",
+      "THE RAIN BEDROOM",
+      "A red door stands where there is no wall. The mirror opens.",
+      "STEP THROUGH \u2192",
+      "resume OK",
+      "Complete"
+    ]
+  },
+  "stillSignals": {
+    "visible": 250,
+    "linked": 250,
+    "test": "test/anomalies.py"
+  },
+  "standalone": [
+    "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
+    "Standalone prologue and return passed"
+  ]
+}

@@ -22,6 +22,9 @@ Each row supplements [the decision log](spine.jsonl). The resulting source and e
 | P3 | 14fa72c | Preserve unlocked text and graduate from guided selection to spatial clues. Recheck all five boundaries. |
 | P4 | 57c516a | Retain static painting, control levels and recover from WebGL context loss. |
 | P5 distribution work | 35692c4 | Package the same source and both entry points as a standalone HTML file. |
+| P5 reproducibility | 0e77593 | Verify each file against the release fingerprint and check pixels from both cue layers. |
+
+See [browser results](browser.json) for distinct tests and revisions. The full P3 solution walk preceded the P4 graphics and recovery changes. The clean checkout exercise uses the retained P4 runtime. Deployment remains a separate check.
 
 ## Reproduction
 
