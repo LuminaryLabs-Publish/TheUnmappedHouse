@@ -8,8 +8,7 @@ export function studio(canvas,width=1920){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,alpha:false})
  renderer.setSize(width,width*9/16,false)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
- const camera=new T.PerspectiveCamera(35,16/9,.1,35)
- camera.position.set(0,2.5,7.72);camera.lookAt(0,1.8,-.8);camera.updateMatrixWorld()
+ const {camera,project}=viewpoint()
  let scene,dispose=()=>{},count=0,ready=false
  const frames=createFrameSession({
    submit(packet){renderer.render(scene,camera);return packet.fence},
@@ -17,15 +16,28 @@ export function studio(canvas,width=1920){
  })
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();frames.lose()})
  canvas.addEventListener('webglcontextrestored',async()=>{await frames.recover();await present()})
- function project([x,y,z]){let p=new T.Vector3(x,y,z).project(camera);return [(p.x+1)*800,(1-p.y)*450]}
  async function present(){
   ready=false;const n=++count
   await frames.run({frameId:'stage'+n,sequence:n,passIds:['diorama']},[{passId:'diorama'}])
  }
  async function load(room){
-  dispose()
-  scene=new T.Scene();scene.background=new T.Color('#101529')
-  const f=finishes(room),{brass:g,velvet:v,wall,dark:ink,wood,lit}=f
+  // Keep matching GPU programs resident until the replacement scene is drawn.
+  const release=dispose,next=assemble(room,project,width)
+  scene=next.scene;dispose=next.dispose
+  try{await present()}finally{release()}
+  return {...next.display,triangles:renderer.info.render.triangles,ready}
+ }
+ return {load,project}
+}
+export function viewpoint(){
+ const camera=new T.PerspectiveCamera(35,16/9,.1,35)
+ camera.position.set(0,2.5,7.72);camera.lookAt(0,1.8,-.8);camera.updateMatrixWorld()
+ function project([x,y,z]){let p=new T.Vector3(x,y,z).project(camera);return [(p.x+1)*800,(1-p.y)*450]}
+ return {camera,project}
+}
+export function assemble(room,project,width=1920,f=finishes(room)){
+  const scene=new T.Scene();scene.background=new T.Color('#101529')
+  const {brass:g,velvet:v,wall,dark:ink,wood,lit}=f
   const S=room.shell,s=S.side,w=S.wall,H=S.height,X=S.width/2,rand=createSeededRandom(room.detail),rnd=()=>rand.next()
   const groups=new Map(),lights=[],mats=new Map(),base=new Map()
   // Batch static detailed parts into one draw per finish. Primitive topology is shared until baked.
@@ -196,9 +208,6 @@ export function studio(canvas,width=1920){
    for(let p of parts)p.dispose()
   }
   for(let geo of base.values())geo.dispose()
-  dispose=()=>{scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();o.shadow?.dispose()});Object.values(f).forEach(t=>t.dispose?.())}
-  await present()
-  return {anchors:room.items.map(i=>project(i.at)),lights,portal:project([cx*s,1.7,w+.5]),window:project([x*s,y,w+.33]),triangles:renderer.info.render.triangles,ready}
- }
- return {load,project}
+  const dispose=()=>{scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();o.shadow?.dispose()});Object.values(f).forEach(t=>t.dispose?.())}
+  return {scene,dispose,display:{anchors:room.items.map(i=>project(i.at)),lights,portal:project([cx*s,1.7,w+.5]),window:project([x*s,y,w+.33])}}
 }
