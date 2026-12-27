@@ -52,5 +52,18 @@
   "standalone": [
     "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
     "Standalone prologue and return passed"
+  ],
+  "release": {
+    "revision": "57c516aaadee71888d711248be37141b4023acf8",
+    "result": {
+      "rooms": 500,
+      "elapsed": 716.1,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    }
+  },
+  "portableRecheck": [
+    "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
+    "Standalone prologue and return passed"
   ]
 }

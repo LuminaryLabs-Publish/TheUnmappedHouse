@@ -47,3 +47,25 @@ Started with an empty checkout of [6c2ad91](https://github.com/LuminaryLabs-Publ
 | 13 Reviews | Retain. test/release.mjs validated ordered stages, file identities and five unique reviews. No additional review counter was started. |
 | 14 Deployment | Blocked. [Run 52187637829](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187637829) failed before uploading Pages content. The target returned 404. |
 | 15 Audits | Reviewed all 15 decisions. Keep A1 and A2 public verification open. A3 starts at the publication target. |
+
+## A3 · Publication and evidence
+
+Public check against [c693a1c](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/commit/c693a1cf62071d3922a19aeb0e349f7963aebfb4) failed before upload. Opened the delivered standalone file itself in a fresh browser, then exercised return from the school and reload with saved state. All local tests here cover the release fingerprint in release.json.
+
+| Step | Disposition, evidence and recheck |
+|---|---|
+| 01 Framework | Retain. The approval to enable Pages depended on access to settings. The GitHub integration supports main writes but has no Pages control, and the browser was signed out. No destination change. |
+| 02 Kits | Retain. Source identities for all 34 kit entries rechecked against the pinned checkout. The application has no network dependency on the kits. |
+| 03 Engine | Retain. Verified the engine pin, reconstructed bundle and both local licenses. The standalone build embeds both factory documents. |
+| 04 Spine | Retain. Cross-checked the source history and the A1 and A2 entries with the current runtime. Separate release bytes from later evidence commits. |
+| 05 Definition | Retain. On the saved HTML, inspected an innocent object, then the anomalous one, entered the library, read the school route and returned to the same campaign room. |
+| 06 Baseline | Retain. Pulled main and compared it with the local source. No delta to the workflow directory from 7255e27. |
+| 07 Campaign | Retain. Compare the two browser traversals in browser.json to the five explicit chapter recoveries and the 100-cycle route check. |
+| 08 Domains | Retain. Cross-checked the ten-stage order, release file set, both signal layers, footprint and camera tests. Procedural sound remains optional. |
+| 09 Plan | Retain. Matched the counts against seeds.json, geometry.json and browser.json. No extra map or review pass replaces a failed public check. |
+| 10 Execution | Retain. Compare the final main tree and runtime hashes using test/release.mjs. Implementation, tests, generators and production decisions are versioned together. |
+| 11 Integration | Retain for local release. test/recovery.py passed on the saved download after forcing context loss. Reload kept 42% volume, reduced motion and the open passage. |
+| 12 Quality | Retain with limits. The rendering is tested in Chromium software WebGL. No public-device performance guarantee or independent quality rating. |
+| 13 Reviews | Retain. The final release check requires all P1–P5 entries and each A1–A3 row in order, and rejects an incomplete browser walk. |
+| 14 Deployment | Blocked. [Run 52187871891](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187871891) failed at Configure Pages. Repository metadata confirmed Pages disabled. No public version or deployed playthrough can be attested. |
+| 15 Audits | All 45 local decisions recorded. Hold live closure across all three audits. Once the authorized Pages setting is accessible, enable the existing target, verify deployment, compare the public assets with release.json and repeat the public journey and save checks. |
