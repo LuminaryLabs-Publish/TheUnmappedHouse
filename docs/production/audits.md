@@ -25,3 +25,25 @@ Candidate [661c2ed](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/com
 | 13 Reviews | Retain. release.mjs confirms P1–P5 appear exactly once in order. Review changes and evidence are linked above. |
 | 14 Deployment | Blocked. [Run 52187485054](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187485054) failed during Configure Pages. Metadata reported no site and the target returned HTTP 404. |
 | 15 Audits | All 15 rows examined. Reopen the live portion after Pages can serve main. Reuse the same five review records. |
+
+## A2 · Clean recovery
+
+Started with an empty checkout of [6c2ad91](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/commit/6c2ad915d39571ca25cd1a9c561d7f51f39394c7). Rebuilt both runtime bundles and the portable game. The clean tree required no correction. The audit distinguishes a fresh build from a human playtest.
+
+| Step | Disposition, evidence and recheck |
+|---|---|
+| 01 Framework | Retain. Matched the eight principal guide IDs and source links against the live registry. No additional authority is assumed. |
+| 02 Kits | Retain. Recomputed the kit tree from its index. All 34 entries matched the previously pinned source. |
+| 03 Engine | Retain. tools/vendor.sh rebuilt both bundles with no git diff. test/room.mjs replayed the bedroom on the fresh build. |
+| 04 Spine | Retain. Recovered P1–P5 and A1 in order from the clone. Check evidence against the runtime hashes before carrying it forward. |
+| 05 Definition | Retain. Replayed the school story entry, room clue, note and new-map controls. The first new room remains the bedroom. |
+| 06 Baseline | Retain. Compared .github and original save handling. The nine clues survived a school reload in the fresh browser profile. |
+| 07 Campaign | Retain. Repeated 100 route cycles and the 500-room quick suite. The full browser result is tracked separately from these logic checks. |
+| 08 Domains | Retain. Rebuilt all 500 stages with test/geometry.mjs. The output matched geometry.json byte for byte. |
+| 09 Plan | Retain. The quick suite repeated 500 deterministic builds, 1,999 actions and 500 layer-isolation checks. The 10,000-seed suite remains the full coverage test. |
+| 10 Execution | Retain. Clean tree after vendor rebuild and package export. The HTML built to 641,439 bytes, identical to the portable artifact. |
+| 11 Integration | Retain. test/controls.py exercised hints, keyboard, sound, state, 390×844 layout, reset and a corrupted inspection log. |
+| 12 Quality | Retain with limits. Verified the retained camera and geometry manifest. Mobile coverage is a browser viewport and touch emulation. |
+| 13 Reviews | Retain. test/release.mjs validated ordered stages, file identities and five unique reviews. No additional review counter was started. |
+| 14 Deployment | Blocked. [Run 52187637829](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187637829) failed before uploading Pages content. The target returned 404. |
+| 15 Audits | Reviewed all 15 decisions. Keep A1 and A2 public verification open. A3 starts at the publication target. |
