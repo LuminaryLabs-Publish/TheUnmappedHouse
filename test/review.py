@@ -42,6 +42,7 @@ with sync_playwright() as p:
     for i in range(3):
         page.wait_for_selector(".inspect-button")
         assert page.get_attribute("#stage canvas", "data-renderer") == "NexusGL"
+        page.wait_for_function("()=>getComputedStyle(document.querySelector('#interlude')).opacity==='0'")
         capture("school-" + str(i))
         for j in range(3):
             action(page.locator(".inspect-button").nth(j))
