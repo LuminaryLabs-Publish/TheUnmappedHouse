@@ -1,7 +1,7 @@
 // Exercise the actual mesh builders and camera. No texture raster or WASM draw in this test.
 import {createHash} from 'node:crypto'
 import {startPose,view,canStand} from '../src/monarch/navigation.js'
-import {buildSection} from '../src/monarch/plans.js'
+import {buildSection,floorplan} from '../src/monarch/plans.js'
 import {builder} from '../src/monarch/mesh.js'
 import {arcade} from '../src/monarch/architecture.js'
 import {assemble} from '../src/monarch/stage.js'
@@ -17,9 +17,13 @@ for(let id=0;id<index.length;id++){
  const [wall,dark,velvet,brass,lit]=schemes[room.palette]
  const f={wall,dark,velvet,brass,lit}
  for(let name of ['rug','wood','wallpaper','sky','picture'])f[name]={uuid:name}
- const mesh=builder(room.shell.side)
- if(room.shell.shape==='arcade')arcade(room,{mesh,f,lamp(){},halo(){}})
- else buildSection(room,mesh,f)
+ // Compare the authored construction on its own. Normalize handedness, seeded
+ // width/height, materials and the corridor prop variant before fingerprinting.
+ const mesh=builder(1)
+ const canonical={shell:floorplan(room),plan:0}
+ canonical.shell.side=1
+ if(canonical.shell.shape==='arcade')arcade(canonical,{mesh,f,lamp(){},halo(){}})
+ else buildSection(canonical,mesh,f)
  const isolated=mesh.scene().draws.map(d=>[d.geometryId,...d.transform.map(v=>Math.round(v*100))])
  const hash=createHash('sha256').update(JSON.stringify(isolated)).digest('hex')
  assert(!shells.has(hash),'reused geometry '+id)

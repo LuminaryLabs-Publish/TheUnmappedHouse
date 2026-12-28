@@ -1,5 +1,5 @@
 """Play all 500 rooms using DOM hit tests and the production factory as oracle."""
-import json, os, sys, time
+import json, os, sys, time, hashlib
 from playwright.sync_api import sync_playwright
 URL=os.environ.get("GAME_URL", "http://127.0.0.1:8128/")
 COUNT=int(sys.argv[1]) if len(sys.argv)>1 else 500
@@ -8,9 +8,12 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':800,'height':450}, reduced_motion='reduce')
  errs=[]
  page.on('pageerror',lambda e:errs.append(str(e)))
- page.on('console',lambda e:errs.append(e.text[:240]) if e.type=='error' else None)
+ page.on('console',lambda e:errs.append(e.text[:240]) if e.type=='error' or 'GL_INVALID' in e.text or 'WebGL: INVALID' in e.text else None)
  page.add_init_script("""if(!localStorage.getItem('unmapped-house.v2'))localStorage.setItem('unmapped-house.v2',JSON.stringify({version:2,depth:0,motion:true,memo:[],seed:'crossing'}))""")
- page.goto(URL,wait_until='domcontentloaded')
+ with page.expect_response(lambda r:r.url.endswith('/src/monarch/gpu.js'),timeout=35000) as surface:
+  page.goto(URL,wait_until='domcontentloaded')
+ digest=hashlib.sha256(surface.value.body()).hexdigest()
+ print('GPU surface',digest,flush=True)
  page.wait_for_selector('[data-room]',timeout=30000)
  page.evaluate("""async()=>{let {make,itinerary}=await import('./src/monarch/house.js')
  const frames=new Set(),world=document.querySelector('#world')
@@ -56,5 +59,5 @@ with sync_playwright() as p:
   if i<5 or (i+1)%25==0:print(i+1,'rendered and solved',round(time.monotonic()-t,1),'s',flush=True)
  assert len(rooms)==COUNT
  if COUNT==500:assert page.get_attribute('#house','data-room')=='0'
- print(json.dumps(dict(rooms=len(rooms),uniqueFrames=len(rooms),renderer='NexusGL',raster='WebGL2',elapsed=round(time.monotonic()-t,1),next=page.locator('#number').inner_text(),errors=errs)))
+ print(json.dumps(dict(rooms=len(rooms),uniqueFrames=len(rooms),renderer='NexusGL',raster='WebGL2',gpu=digest,elapsed=round(time.monotonic()-t,1),next=page.locator('#number').inner_text(),errors=errs)))
  b.close()

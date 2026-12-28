@@ -1,4 +1,6 @@
-# The Unmapped House · NexusGL release
+# The Unmapped House · Historical fixed-view release
+
+See the [real-time release](realtime.md) for current controls, test results and fingerprints.
 
 [Play on Pages](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Decisions and browser checks](nexusgl.jsonl) · [Release fingerprints](release.json) · [Traversals](nexusgl-browser.json)
 
