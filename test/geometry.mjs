@@ -1,15 +1,29 @@
 // Exercise the actual mesh builders and camera. No texture raster or WASM draw in this test.
-import {assemble,viewpoint} from '../src/monarch/stage.js'
+import {createHash} from 'node:crypto'
+import {startPose,view,canStand} from '../src/monarch/navigation.js'
+import {buildSection} from '../src/monarch/plans.js'
+import {builder} from '../src/monarch/mesh.js'
+import {arcade} from '../src/monarch/architecture.js'
+import {assemble} from '../src/monarch/stage.js'
 import {schemes} from '../src/monarch/textures.js'
 import {make,index} from '../src/monarch/house.js'
 import assert from 'node:assert/strict'
-const {project}=viewpoint()
+const shells=new Set(),sections=new Set(),bad=[]
 let triangles=[],meshes=0,instances=0,anchors=0
 for(let id=0;id<index.length;id++){
  const room=await make(id,'contact/'+id)
+ const pose=startPose(room),{project}=view(pose)
+ assert(canStand(room,pose.x,pose.z))
  const [wall,dark,velvet,brass,lit]=schemes[room.palette]
  const f={wall,dark,velvet,brass,lit}
  for(let name of ['rug','wood','wallpaper','sky','picture'])f[name]={uuid:name}
+ const mesh=builder(room.shell.side)
+ if(room.shell.shape==='arcade')arcade(room,{mesh,f,lamp(){},halo(){}})
+ else buildSection(room,mesh,f)
+ const isolated=mesh.scene().draws.map(d=>[d.geometryId,...d.transform.map(v=>Math.round(v*100))])
+ const hash=createHash('sha256').update(JSON.stringify(isolated)).digest('hex')
+ assert(!shells.has(hash),'reused geometry '+id)
+ shells.add(hash);sections.add(room.shell.construction)
  const {scene,display}=assemble(room,project,1440,f)
  const table=new Map(scene.resources.map(item=>[item.id,item]))
  const geometries=scene.resources.filter(item=>item.kind==='geometry')
@@ -30,10 +44,12 @@ for(let id=0;id<index.length;id++){
  triangles.push(n)
  meshes=Math.max(meshes,geometries.length);instances=Math.max(instances,scene.draws.length)
  for(let [i,[x,y]] of display.anchors.entries()){
-  assert(x>55&&x<1545&&y>125&&y<746)
-  for(let [u,v] of display.anchors.slice(0,i))assert(Math.hypot(x-u,y-v)>125)
+  if(!(x>55&&x<1545&&y>125&&y<746))bad.push([id,i,x,y])
+  for(let [u,v] of display.anchors.slice(0,i))if(Math.hypot(x-u,y-v)<=125)bad.push([id,i,Math.round(Math.hypot(x-u,y-v))])
   anchors++
  }
 
 }
-console.log(JSON.stringify({meshesBuiltForRooms:triangles.length,projectedTargets:anchors,minTriangles:Math.min(...triangles),maxTriangles:Math.max(...triangles),maxMeshes:meshes,maxInstances:instances}))
+if(bad.length){console.log(bad.length,bad.slice(0,24));process.exitCode=1}
+assert.equal(shells.size,500);assert.equal(sections.size,25)
+console.log(JSON.stringify({distinctShellMeshes:shells.size,constructionFamilies:sections.size,meshesBuiltForRooms:triangles.length,projectedTargets:anchors,minTriangles:Math.min(...triangles),maxTriangles:Math.max(...triangles),maxMeshes:meshes,maxInstances:instances}))

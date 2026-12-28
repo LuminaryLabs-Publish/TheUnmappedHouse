@@ -14,7 +14,7 @@ export function camera(eye=[0,2.5,7.72],target=[0,1.8,-.8],fov=35){
  const projection=lens(eye,target,1/Math.tan(PI*fov/360))
  function project([x,y,z]){
   const at=i=>projection[i]*x+projection[i+4]*y+projection[i+8]*z+projection[i+12]
-  return [800*(1+at(0)/at(3)),450*(1-at(1)/at(3))]
+  return at(3)<.08?[-8000,-8000]:[800*(1+at(0)/at(3)),450*(1-at(1)/at(3))]
  }
  return {camera:eye,projection,project}
 }
@@ -115,6 +115,7 @@ export function builder(side=1,shade=()=>[1,1,1]){
   ball(x,y,z,a,b,c,col,rz=0,bright=false){part('sphere',plain,x,y,z,a,b,c,col,null,0,0,rz,bright)},
   pole(x,y,z,a,b,h,col,rz=0,rx=0,bright=false,n=16){part('pole',[a,b,n],x,y,z,1,h,1,col,null,rx,0,rz,bright)},
   ring(x,y,z,a,t,col,rx=0){part('ring',[a,t,0],x,y,z,1,1,1,col,null,rx,0,0,false)},
+  drawCount(){return draws.length},
   scene(){return {resources:[...table.values()],draws,triangles}}
  }
 }

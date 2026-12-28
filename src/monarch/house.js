@@ -1,3 +1,4 @@
+import {floorplan,schoolItems} from './architecture.js'
 import {createSequence,hashSeed,createSeededRandom,shuffleSeeded} from '../vendor/monarch.js'
 import {families,index} from './catalog.js'
 export {families,index}
@@ -25,17 +26,19 @@ const side=['shelf','cabinet','locker','clock','rack','bottles']
 export function models(id) {
  const r=index[id]
  const secondary=side.filter(k=>k!==r.type)
- return [r.plan%4===0?r.left:choose(secondary,id+Math.floor(r.plan/4)),plans[r.plan%5],r.type].map((kind,j)=>({
+ return [r.family===1?'locker':r.plan%4===0?r.left:choose(secondary,id+Math.floor(r.plan/4)),plans[r.plan%5],r.type].map((kind,j)=>({
     kind,serial:id*3+j,variant:(id+j*7)%11,panels:2+((r.plan+j)%4),scale:0.9+word(id,j)*.17,trim:word(id,10+j),feet:word(id,20+j)
  }))
 }
 const operations={
  architecture(d){
   if(!Number.isInteger(d.id)||!index[d.id])throw RangeError('Unknown room')
-  let p=index[d.id],r=streams(d,'shell'),v=p.plan
-  // Distinct handedness, ceiling profile, bay spacing and portal construction.
-  let side=(v%2? -1:1), offset=(v%5-2)*.055
-  return {...d,...p,house:families[p.family].name,shell:{side,width:10.45+.65*r.next(),height:4.65+.65*r.next(),vault:Math.floor(v/5),bays:3+v%5,offset,arch:(v+p.family)%4,wall:-2.45-.35*r.next()}}
+  const p=index[d.id],r=streams(d,'shell'),scheme=floorplan(p)
+  // Seeded trim and height are independent of the authored plan.
+  if(d.id===0){
+   scheme.width=10.45+.65*r.next();scheme.height=4.65+.65*r.next();scheme.bays=3;scheme.wall=-2.45-.35*r.next()
+  }else if(d.id!==20)scheme.height+=r.next()*.14
+  return {...d,...p,house:families[p.family].name,shell:scheme}
  },
  objects(d){return {...d,models:models(d.id),detail:code(d,'objects')}},
  interior(d){
@@ -43,7 +46,7 @@ const operations={
   const [l,t,r]=d.models,drift=streams(d,'interior').next()*.14
   // Ground and wall anchor, nonoverlapping footprint, then viewpoint for inspection.
   const loc=(kind,x,z,width,depth,y,front)=>({kind,name:names[kind],x:x*s,z,width,depth,at:[x*s,y,front]})
-  return {...d,items:[
+  return {...d,items:d.shell.shape==="arcade"?schoolItems(d.shell,loc,d.models):[
    loc('glass',o,w+.29,1.67,.54,1.92,w+.4),
    loc('window',-2.07+o,w+.19,2.16,.36,2.6,w+.27),
    loc(l.kind,-4.08,w+.58,1.51,.96,1.62,w+1.08),
@@ -64,11 +67,11 @@ const operations={
   const same=d.source===d.destination, target=d.items[d.destination].name
   const chapter=Math.floor((d.depth%500)/100)
   const hidden=chapter>0&&!same
-  const clues=['Look into your own eyes.','Follow the rain to its source.','A tall shadow beside the curtains.','Find the ink under the lamp.','Go across the mirror from the little desk.']
+  const clues=['Look into your own eyes.','Follow the rain to its source.',d.family===1?'Check the tall doors opposite the rain.':'A tall shadow beside the rain.','Find the ink under the lamp.','Go across the mirror from the little desk.']
   const riddles=[
    'Where do you find a face that moves when you do?',
    'What keeps the storm outside without hiding it?',
-   'A tall keeper stands guard beside the rain.',
+   d.family===1?'A tall keeper faces the windows.':'A tall keeper stands guard beside the rain.',
    'Leave a note where the lamp warms the page.',
    'Leave the window behind. Cross the glass to the far side.'
   ]

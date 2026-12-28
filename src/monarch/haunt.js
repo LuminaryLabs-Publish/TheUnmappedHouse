@@ -2,6 +2,11 @@ import {createSeededRandom} from '../vendor/monarch.js'
 const tau=Math.PI*2
 export function haunt(r,stage,state,still){
  let bed=document.querySelector('#light'),air=document.querySelector('#air')
+ const width=stage.overlayWidth||1600
+ for(const layer of [bed,air])if(layer.width!==width){
+  layer.width=width;layer.height=width*9/16
+ }
+ for(const layer of [bed,air])layer.getContext('2d',{willReadFrequently:true}).setTransform(width/1600,0,0,width/1600,0,0)
  let c=bed.getContext('2d',{willReadFrequently:true}),rnd=createSeededRandom(r.grain),next=()=>rnd.next()
  function arc(x,y,a,fill,stroke){
   c.beginPath();c.arc(x,y,a,0,tau);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}
@@ -19,11 +24,11 @@ export function haunt(r,stage,state,still){
  c.save();c.globalCompositeOperation='screen'
  let beam=c.createLinearGradient(wx,wy-140,wx+80,848);beam.addColorStop(0,'#95eaff25');beam.addColorStop(1,'#71bef102')
  c.fillStyle=beam
- for(let i=0;i<5;i++){
+ if(!stage.live)for(let i=0;i<5;i++){
   let x=wx+(i-2)*44,dx=r.shell.side*320;c.beginPath();c.moveTo(x,wy-106);c.lineTo(x+33,wy-106);c.lineTo(x+dx+106,875);c.lineTo(x+dx,875);c.fill()
  }
  c.restore()
- for(let p of stage.lights)glow(...p.at,p.size*1.26,p.color,.65)
+ for(let p of stage.lights)if(p.at[0]>-200&&p.at[0]<1800&&p.at[1]>-200&&p.at[1]<1100)glow(...p.at,p.size*1.26,p.color,.65)
  // Receding passage inside the mirror. It exists only as a reflection.
  }
  function passage(x,y,width,height,open){
@@ -45,10 +50,14 @@ export function haunt(r,stage,state,still){
   c.restore()
  }
  let open=state.open
- if(stage.painted!==open){
+ function backdrop(){
+ if(stage.painted!==open||stage.lastRevision!==stage.revision){
+ stage.lastRevision=stage.revision;
  stage.painted=open
  paint()
- if(open||r.sign===0&&r.source===0){
+ if(stage.live){
+  if(open)glow(gx,gy,136*stage.scale,'#ffc478',.4)
+ }else if(open||r.sign===0&&r.source===0){
   passage(gx,gy,146,343,open)
   glow(gx,gy+152,181,open?'#ffcf74':'#fc362d',open?.69:.31)
  }else{
@@ -59,6 +68,7 @@ export function haunt(r,stage,state,still){
  const m=c.createRadialGradient(810,422,197,803,426,882)
  m.addColorStop(0,'#060b1800');m.addColorStop(.72,'#04051c2c');m.addColorStop(1,'#030410b5');rect(0,0,1600,900,m)
  // Retain the textured layer. Only small moving clues and motes redraw.
+ if(stage.live)return
  if(!stage.grain){
   const film=document.createElement('canvas')
   film.width=1600;film.height=900
@@ -72,21 +82,31 @@ export function haunt(r,stage,state,still){
  }
  c.drawImage(stage.grain,0,0)
  }
+ }
  rnd=createSeededRandom(r.grain+'/dust')
  const dust=Array.from({length:64},()=>[next()*1600,next()*900,next()])
- const [ax,ay]=stage.anchors[r.source],gold='#ffe3ab',ember='#ff8460'
+ const gold='#ffe3ab',ember='#ff8460'
  let request,last=-1
  function draw(time){
-  if(!still)request=requestAnimationFrame(draw)
-  if(time-last<41)return
-  last=time;let t=still?1.55:time*.001
+  if(!still||stage.ranges)request=requestAnimationFrame(draw)
+  if(stage.lean){
+   if(!bed.hidden){bed.hidden=air.hidden=true;stage.lastRevision=-1}
+   return
+  }
+  if(bed.hidden)bed.hidden=air.hidden=false
+  if(last>=0&&stage.lastRevision===stage.revision&&(still||time-last<(stage.live?83:41)))return
+  ;[wx,wy]=stage.window;[gx,gy]=stage.portal
+  const [ax,ay]=stage.anchors[r.source]
+  c=bed.getContext('2d',{willReadFrequently:true})
+  backdrop()
+  last=last<0?0:time;let t=still?1.55:time*.001
   c=air.getContext('2d',{willReadFrequently:true});c.clearRect(0,0,1600,900)
   for(let [x,y,a] of dust){
    c.globalAlpha=.29+.29*Math.sin(t+y)
    arc(x+Math.cos(t*.34+y)*23,(y+900-(t*9*(1+a))%900)%900,.35+a*1.3,gold)
   }
   c.globalAlpha=1
-  if(r.weather!==1)for(let i=0;i<75;i++){
+  if(!stage.live&&r.weather!==1)for(let i=0;i<75;i++){
     let x=wx+Math.sin(7*i)*94,y=wy-143+((t*273+738*i)%289)
     line(x,y,x+1,y+12,'#c1ebff59',1.2)
   }
@@ -94,7 +114,8 @@ export function haunt(r,stage,state,still){
   if(state.step){
     if(r.hidden){glow(ax,ay,74,ember,.55);return}
     let [dx,dy]=stage.anchors[r.destination]
-    c.save();c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(800,183,dx,dy);c.setLineDash([3,11]);c.lineDashOffset=-20*t;c.lineWidth=2;c.strokeStyle='#ffcf9588';c.stroke();c.restore()
+    if(dx===-8000)return
+    if(ax!==-8000){c.save();c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(800,183,dx,dy);c.setLineDash([3,11]);c.lineDashOffset=-20*t;c.lineWidth=2;c.strokeStyle='#ffcf9588';c.stroke();c.restore()}
     glow(dx,dy,70,ember,.76);arc(dx,dy,24+4*Math.sin(4*t),null,gold);return
   }
   c.save();c.translate(ax,ay)
@@ -116,6 +137,6 @@ export function haunt(r,stage,state,still){
   c.restore()
  }
  function black(){return '#251324'}
- draw(1600);last=-1
+ draw(1600)
  return ()=>cancelAnimationFrame(request)
 }

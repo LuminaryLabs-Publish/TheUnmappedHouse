@@ -1,23 +1,16 @@
+import {buildSection} from './plans.js'
+import {arcade} from './architecture.js'
 import {builder,camera} from './mesh.js'
-import {presenter} from './gl.js'
 import {createSeededRandom} from '../vendor/monarch.js'
 import {finishes} from './textures.js'
 import {furnish} from './props.js'
 
 const pi=Math.PI, dark='#211925',oak='#91604a',cream='#e6c69f'
-export function studio(canvas,width=1280){
- const screen=presenter(canvas,width),eye=viewpoint()
- return {project:eye.project,dispose:screen.dispose,async load(room){
-  const {scene,display}=assemble(room,eye.project,width)
-  const diagnostics=await screen.draw(scene,eye,room.shell.side)
-  return {...display,triangles:scene.triangles,diagnostics,ready:true}
- }}
-}
 export function viewpoint(){return camera()}
 export function assemble(room,project,width=1280,f=finishes(room)){
   const {brass:g,velvet:v,wall,dark:ink,wood,lit}=f
   const S=room.shell,s=S.side,w=S.wall,H=S.height,X=S.width/2,rand=createSeededRandom(room.detail),rnd=()=>rand.next()
-  const lights=[]
+  const lights=[],moving=new Set()
   // Indirect pools of warm lamplight and cold light through the window.
   const mesh=builder(s,(px,py,pz)=>{
    const pool=(a,b,c)=>room.light/(1+(px-a)**2+(py-b)**2+(pz-c)**2)
@@ -28,7 +21,7 @@ export function assemble(room,project,width=1280,f=finishes(room)){
   })
   const {box,ball,pole,ring}=mesh
   function board(x,y,z,a,b,c,col=oak){box(x,y,z,a,b,c,col,wood)}
-  function halo(x,y,z,size,color){lights.push({at:project([x*s,y,z]),size,color})}
+  function halo(x,y,z,size,color){lights.push({point:[x*s,y,z],at:project([x*s,y,z]),size,color})}
   function lamp(x,y,z,size=1){
    pole(x,y+.04,z,.13,.16,.08,g);pole(x,y+.3*size,z,.033,.06,.58*size,g)
    ball(x,y+.22,z,.12,.18,.12,v);pole(x,y+.6*size,z,.17*size,.32*size,.36*size,'#ffcc86',0,0,true)
@@ -39,30 +32,77 @@ export function assemble(room,project,width=1280,f=finishes(room)){
    board(x,y,z,a,b,.09,dark);box(x,y,z+.055,a*.94,b*.96,.05,g);box(x,y,z+.09,a*.88,b*.91,.045,dark)
    box(x,y,z+.121,a*.8,b*.85,.025,'#ffffff',f.picture)
   }
+  function complete(portalIndex){
+   return {scene:mesh.scene(),display:{moving,portalIndex,anchors:room.items.map(i=>project(i.at)),lights,portal:project(room.items[0].at),window:project(room.items[1].at)}}
+  }
+  if(S.shape==='arcade')return complete(arcade(room,{mesh,f,halo,lamp}))
+
   // Panelling, cornice, side returns and plank floor.
   box(0,H/2,w-.067,S.width,H,.12,'#fff',f.wallpaper)
-  box(0,H+.02,0,S.width,.15,8,ink,wood)
-  for(let j of [-1,1]){
-   box(j*X,H/2,0,.15,H,7,'#fff',f.wallpaper)
-   for(let y of [.13,1.04,H-.26])board(j*(X-.07),y,0,.2,.13,7,dark)
+  buildSection(room,mesh,f)
+  if(room.family===0){
+    for(let j of [-1,1]){
+     const u=2.57+S.offset+j*1.13
+     for(const z of [-2.08,.85]){
+      pole(u,1.73,z,.04,.062,3.46,oak)
+      ball(u,3.47,z,.088,.115,.088,g)
+     }
+     board(u,3.36,-.6,.081,.088,3.1)
+    }
+    board(2.57+S.offset,3.36,.85,2.31,.122,.12,dark)
+    board(2.57+S.offset,3.29,.85,2.31,.022,.11,g)
   }
-  for(let i=0;i<24;i++)board((i-11.5)*.46,-.074,.65,.455,.14,7.2,i%3===0?'#805945':'#96624b')
   board(0,.57,w+.035,S.width,1.14,.07,ink)
   for(let i=-8;i<=8;i++)board(i*.64,.59,w+.09,.055,1.04,.085,oak)
   for(let [y,h,d,col] of [[.1,.2,.18,dark],[1.14,.13,.18,oak],[1.23,.025,.155,g],[H-.31,.29,.4,dark],[H-.54,.07,.18,g],[H-.72,.05,.16,oak]])board(0,y,w+.08,S.width,h,d,col)
-  for(let k=-S.bays;k<=S.bays;k++)board(k*X/S.bays,H-.13,0,.14,.37,7,dark)
+
   for(let i=0;i<=S.vault;i++)for(let j of [-1,1])box(j*(X-.34-i*.19),H-.6,w+.26,.13,1.72,.21,oak,wood,0,0,-j*.87)
-  box(0,.012,.92,5.94,.02,2.85,'#fff',f.rug)
-  for(let i=-35;i<=35;i++)box(i*.083,.02,2.38,.028,.014,.14,cream)
-  // The window is a painted night vista, framed by pleated curtains.
+  const circular=['orrery','clockwork','porthole','pipes','gantry'].includes(S.construction)
+  const trefoil=['lancet','glasshouse','alcove','glazing','acoustic','colonnade'].includes(S.construction)
+  if(circular){
+   for(let i=0;i<5;i++)ring(0,.018,.45,.92+i*.26,.012,i%2?ink:g,pi/2)
+   for(let i=0;i<24;i++)box(1.57*Math.sin(i*pi/12),.022,.45+1.57*Math.cos(i*pi/12),.039,.012,i%3?.093:.42,g,null,0,i*pi/12)
+  }else if(trefoil){
+   box(0,.012,1.7,1.76,.02,10.15,'#fff',f.rug)
+   for(let j of [-1,1])box(j*.84,.023,1.7,.029,.012,10.15,g)
+  }else{
+   box(0,.012,.92,5.94,.02,2.85,'#fff',f.rug)
+   for(let i=-35;i<=35;i++)box(i*.083,.02,2.38,.028,.014,.14,cream)
+  }
+  // Keep the rain as a story landmark. The surrounding opening uses the room's structure.
   const x=-2.07+S.offset,y=2.54
-  box(x,y,w+.11,2.16,3.05,.19,dark)
-  box(x,y,w+.23,1.97,2.89,.06,'#f0faff',f.sky,0,0,0,true)
-  for(let j=-1;j<=1;j++)board(x+j*.965,y,w+.283,.061,2.98,.068,ink)
-  for(let j=-2;j<=2;j++)board(x,y+j*.70,w+.29,2,.056,.06,ink)
-  board(x,1.04,w+.24,2.32,.125,.61)
+  if(circular){
+   const r=.99
+   box(x,y,w+.14,2.02,2.02,.14,dark)
+   box(x,y,w+.23,r*1.94,r*1.94,.06,'#bcfaff',f.sky,0,0,0,true)
+   for(let j=0;j<32;j++){
+    const t=(j+.5)*pi/16
+    box(x+1.15*Math.sin(t),y+1.15*Math.cos(t),w+.31,.26,.54,.11,ink,null,0,0,-t)
+    if(j%2)ball(x+1.04*Math.sin(t),y+1.04*Math.cos(t),w+.441,.048,.048,.037,g)
+   }
+   for(const r of [.87,.94,1.16])ring(x,y,w+.392,r,.04,g)
+   for(const j of [-1,1])board(x+j*.26,y,w+.29,.046,1.74,.075,ink)
+   for(const j of [-1,1])board(x,y+j*1.38,w+.25,2.1,.14,.41,ink)
+  }else if(trefoil){
+   for(let i=-1;i<=1;i++){
+    const u=x+.639*i,h=i?2.38:3.21
+    box(u,1.12+h/2,w+.17,.66,h,.16,ink)
+    box(u,1.12+h/2,w+.275,.525,h-.11,.06,i?'#8eb3e8':'#ffe7bb',f.sky,0,0,0,true)
+    for(let j=0;j<7;j++)board(u,1.12+h*j/7,w+.337,.566,.033,.048,g)
+    for(let j of [-1,1])box(u+j*.166,1.26+h,w+.31,.05,.524,.11,g,null,0,0,j*.71)
+    ring(u,h+.79,w+.398,.247,.033,g)
+   }
+   board(x,1.04,w+.24,2.32,.125,.61)
+  }else{
+   box(x,y,w+.11,2.16,3.05,.19,dark)
+   box(x,y,w+.23,1.97,2.89,.06,'#f0faff',f.sky,0,0,0,true)
+   for(let j=-1;j<=1;j++)board(x+j*.965,y,w+.283,.061,2.98,.068,ink)
+   for(let j=-2;j<=2;j++)board(x,y+j*.70,w+.29,2,.056,.06,ink)
+   board(x,1.04,w+.24,2.32,.125,.61)
+   board(x,4.29,w+.41,2.96,.078,.095,g)
+  }
   halo(x,2.72,w+.4,206,'#84c7ff')
-  for(let j of [-1,1]){
+  if([0,2,6,7,10,12,15,18,19,24].includes(room.family))for(let j of [-1,1]){
    for(let k=0;k<6;k++){
     const offset=.93+.057*k
     const tone=[v,'#582a3a','#ae5b50','#422032'][k%4]
@@ -72,20 +112,30 @@ export function assemble(room,project,width=1280,f=finishes(room)){
    board(x+1.21*j,1.62,w+.55,.46,.1,.26,g)
    pole(x+1.21*j,1.39,w+.74,.025,.04,.43,g)
   }
-  board(x,4.29,w+.41,2.96,.078,.095,g)
   // Full-height gilt glass and a gothic crest.
   const cx=S.offset
   board(cx,1.66,w+.21,1.55,3.3,.22,dark)
   box(cx,1.69,w+.34,1.4,3.13,.08,g)
   box(cx,1.69,w+.4,1.34,3.03,.06,ink)
   box(cx,1.69,w+.44,1.19,2.84,.045,'#172434')
+  const portalIndex=mesh.drawCount()-1
   for(let j of [-1,1]){
    for(let k=0;k<3;k++)pole(cx+j*(.67+k*.064),1.77,w+.51,.033,.04,3.32,k%2?g:oak)
    ball(cx+j*.724,3.48,w+.52,.074,.146,.074,g)
   }
+  if(circular){
+   ring(cx,3.76,w+.596,.461,.066,ink)
+   ring(cx,3.76,w+.657,.383,.034,g)
+   for(let j=0;j<12;j++)box(cx+.3*Math.sin(j*pi/6),3.76+.3*Math.cos(j*pi/6),w+.61,.051,.17,.095,g,null,0,0,-j*pi/6)
+   pole(cx,3.76,w+.596,.173,.177,.147,g,0,pi/2)
+  }else if(trefoil){
+   for(let j of [-1,1])for(let k=0;k<3;k++)box(cx+j*(.395+.04*k),3.89,w+.54,.081,1.29,.13,k%2?ink:g,null,0,0,j*.68)
+   ring(cx,3.75,w+.6,.21,.038,g)
+  }else{
   for(let i=0;i<5;i++)box(cx,3.3+i*.058,w+.45,1.8-i*.29,.062,.21,i%2?g:oak)
   ball(cx,3.63,w+.46,.19,.25,.065,g);ring(cx,3.65,w+.56,.144,.029,ink)
   for(let i=0;i<7;i++)box(cx+(i-3)*.112,3.76,w+.55,.022,.54-Math.abs(i-3)*.088,.02,g,null,0,0,-.2*(i-3))
+  }
   board(cx,.1,w+.44,1.83,.2,.48)
   // Five wall constructions and four portal profiles share the same clear passage.
   const wing=[0,1,2,3,4,4,0,1,1,3,0,4,2,0,3,4,1,2,4,0,2,3,1,3,2][room.family]
@@ -145,16 +195,17 @@ export function assemble(room,project,width=1280,f=finishes(room)){
     }
     for(let i=0;i<3;i++)board(cx,3.76+i*.1,w+.55,2.31-.22*i,.104,.3,i%2?g:ink)
   }
-  // Hanging pendants mark depth in the fixed view.
+  // Pendant transforms are updated inside the live NexusGL pass.
   function pendant(px,py,pz){
+    const start=mesh.drawCount()
     pole(px,(H+py)/2,pz,.015,.015,H-py,dark)
     pole(px,py,pz,.097,.33,.24,g);ring(px,py-.13,pz,.32,.022,dark,pi/2)
-    ball(px,py-.18,pz,.105,.135,.105,'#ffdf91',0,true);halo(px,py-.18,pz,138,'#ffb66c')
+    ball(px,py-.18,pz,.105,.135,.105,'#ffdf91',0,true);halo(px,py-.18,pz,138,'#ffb66c');for(let i=start;i<mesh.drawCount();i++)moving.add(i)
   }
-  pendant(1.33,3.26,.45)
+  pendant(room.family===0?.72:1.33,3.26,.45)
   if(S.vault>0)pendant(-3.62,3.28,.76)
   if(S.vault===2)for(let j of [-1,1])box(2.76+j*.97,3.82,w+.69,.13,3.04,.22,oak,wood,0,0,j*.89)
   if(S.vault===3)for(let i=0;i<12;i++)board(3.08,2+i*.184,w+.61,3.91,.065,.14,ink)
   furnish(room,{f,w,box,board,pole,ball,ring,lamp,picture,halo,rnd})
-  return {scene:mesh.scene(),display:{anchors:room.items.map(i=>project(i.at)),lights,portal:project([cx*s,1.7,w+.5]),window:project([x*s,y,w+.33])}}
+  return complete(portalIndex)
 }

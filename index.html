@@ -14,6 +14,10 @@
 </nav></header>
 <div id="view"><div id="lens"><canvas id="world"></canvas><canvas id="light" width="1600" height="900"></canvas><canvas id="air" width="1600" height="900"></canvas><div id="targets"></div></div></div>
 <div class="shade"></div>
+<div class="walk" aria-label="Camera controls">
+<button data-walk="KeyW" aria-label="Walk forward">↑</button><button data-walk="KeyS" aria-label="Walk back">↓</button>
+<button id="centre" title="Reset view (C)" aria-label="Reset view">⌖</button>
+<span>WASD to walk · Drag to look</span></div>
 <footer>
 <div class="rule"><i></i><span id="name">Somewhere in the rain</span><i></i></div>
 <div id="line" role="status">The house is taking shape…</div>
@@ -21,7 +25,7 @@
 </footer>
 <dialog id="notes"><button id="close" aria-label="Close notebook">×</button>
 <p class="stamp">FIELD NOTES &nbsp; / &nbsp; NARA</p><h1>My notebook</h1><p id="history"></p><p id="map"></p><details id="fragments"><summary>Read the map fragments</summary><ol id="leaves"></ol></details><ol id="log"></ol>
-<p id="help">Find the one detail that breaks the rules. Follow it to the mirror. Select objects or use Tab and Enter. H offers a hint. N opens these notes.</p>
+<p id="help">Find the one detail that breaks the rules. Follow it to the mirror. Drag to look around, use WASD or arrows to walk and turn, and scroll to zoom. Press C to reset the view. Select objects or use Tab and Enter. H offers a hint. N opens these notes.</p>
 <label><input id="motion" type="checkbox"> Reduce motion</label>
 <p><label>Sound level <input id="volume" type="range" min="0" max="100" value="75"></label></p>
 <form id="travel"><label for="seed">House seed</label><div><input id="seed" required maxlength="48" autocomplete="off"><button>Start new map</button></div></form>

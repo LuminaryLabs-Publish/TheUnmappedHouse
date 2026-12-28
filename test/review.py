@@ -21,12 +21,10 @@ elif name in ("P4", "A2"):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("CHROME"), proxy=proxy,
-        args=["--no-sandbox", "--disable-webgl", "--disable-accelerated-2d-canvas"])
+        args=["--no-sandbox","--disable-accelerated-2d-canvas"]+(["--disable-webgl"] if name=="P4" else ["--enable-unsafe-swiftshader","--use-angle=swiftshader"]))
     page = browser.new_page(viewport=viewport, has_touch=True, reduced_motion="reduce" if mode != 3 else "no-preference")
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda e: errors.append(e.text[:200]) if e.type == "error" else None)
-    if name == "P4":
-        page.add_init_script("Object.defineProperty(window,'Worker',{value:undefined})")
     page.set_default_timeout(45000)
     def capture(key):
         page.screenshot(path=path / (key + ".png"))
@@ -62,7 +60,7 @@ with sync_playwright() as p:
         page.wait_for_selector("[data-room]")
         assert page.get_attribute("#world", "data-renderer") == "NexusGL"
         delivery = page.get_attribute("#world", "data-delivery")
-        assert delivery == ("direct" if name == "P4" else "worker")
+        assert delivery == ("wasm" if name == "P4" else "webgl2")
         action(page.locator("#sound"))
         assert page.get_attribute("#sound", "aria-pressed") == "true"
         capture("room-%03d" % (depth+1))

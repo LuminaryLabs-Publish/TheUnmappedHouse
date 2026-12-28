@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 URL=os.environ.get("GAME_URL", "http://127.0.0.1:8128/")
 COUNT=int(sys.argv[1]) if len(sys.argv)>1 else 500
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.environ.get('CHROME'),proxy={'server':os.environ['HTTPS_PROXY']} if URL.startswith('https:') and os.getenv('HTTPS_PROXY') else None,args=['--no-sandbox','--disable-accelerated-2d-canvas','--disable-webgl'])
+ b=p.chromium.launch(executable_path=os.environ.get('CHROME'),proxy={'server':os.environ['HTTPS_PROXY']} if URL.startswith('https:') and os.getenv('HTTPS_PROXY') else None,args=['--no-sandbox','--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
  page=b.new_page(viewport={'width':800,'height':450}, reduced_motion='reduce')
  errs=[]
  page.on('pageerror',lambda e:errs.append(str(e)))
@@ -24,7 +24,7 @@ with sync_playwright() as p:
   }
   let r=await make(course[i],'crossing/'+i,{intro:i===0,depth:i})
   if(+el.dataset.room!==course[i]||save().state.key!==r.key)throw Error('route '+i)
-  if(world.dataset.renderer!=='NexusGL'||world.dataset.delivery!=='worker')throw Error('provider '+i)
+  if(world.dataset.renderer!=='NexusGL'||world.dataset.delivery!=='webgl2')throw Error('provider '+i)
   ctx.drawImage(world,0,0,64,36)
   const rgb=ctx.getImageData(0,0,64,36).data
   let hash=0,peak=0
@@ -56,5 +56,5 @@ with sync_playwright() as p:
   if i<5 or (i+1)%25==0:print(i+1,'rendered and solved',round(time.monotonic()-t,1),'s',flush=True)
  assert len(rooms)==COUNT
  if COUNT==500:assert page.get_attribute('#house','data-room')=='0'
- print(json.dumps(dict(rooms=len(rooms),uniqueFrames=len(rooms),renderer='NexusGL',elapsed=round(time.monotonic()-t,1),next=page.locator('#number').inner_text(),errors=errs)))
+ print(json.dumps(dict(rooms=len(rooms),uniqueFrames=len(rooms),renderer='NexusGL',raster='WebGL2',elapsed=round(time.monotonic()-t,1),next=page.locator('#number').inner_text(),errors=errs)))
  b.close()

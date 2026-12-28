@@ -1,5 +1,5 @@
-import {builder,camera} from './monarch/mesh.js'
-import {presenter} from './monarch/gl.js'
+import {builder} from './monarch/mesh.js'
+import {schoolStage} from './monarch/gl.js'
 import {surface} from './monarch/textures.js'
 
 // Keep the school notebook in its own coordinate system, sharing the house's renderer.
@@ -74,13 +74,24 @@ function school(scene){
   box(-.8,.89,.55,.55,.17,.01,'#f1d692')
   for(let i=0;i<3;i++)box(-.8,.85+i*.04,.56,.32,.012,.01,ink)
  }
+ // Close the space behind the original view and along both returns.
+ const end=scene.camera.position[2]+1.12
+ box(0,-.08,(end+5.5)/2,13,.12,end-5.5,'#472d29')
+ box(0,2.7,end,13,5.5,.17,wood)
+ for(const k of [-1,1])box(k*6.47,2.7,(end+back)/2,.18,5.5,end-back,scene.backgroundColor)
+ box(0,5.41,(end+back)/2,13,.14,end-back,wood)
+ for(let i=0;i<6;i++){
+  const z=back+.7+(end-back-1.4)*i/5
+  box(0,5.18,z,13,.3,.21,ink)
+  for(const k of [-1,1])box(k*6.28,2.58,z,.3,5.22,.23,wood)
+ }
  return mesh.scene()
 }
 function bounds(hotspot,project){
  const pts=[]
  for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5])
   pts.push(project(hotspot.position.map((v,i)=>v+hotspot.size[i]*[x,y,z][i])))
- const coords=i=>pts.map(p=>p[i])
+ const coords=i=>pts.filter(p=>p[0]!==-8000).map(p=>p[i])
  return {hotspot,left:Math.min(...coords(0)),right:Math.max(...coords(0)),top:Math.min(...coords(1)),bottom:Math.max(...coords(1))}
 }
 export class StageKit{
@@ -88,7 +99,10 @@ export class StageKit{
   const frame=root.closest('#aspect-frame'),canvas=document.createElement('canvas')
   root.append(canvas)
   canvas.style.width=canvas.style.height='100%'
-  this.screen=presenter(canvas,innerWidth<850?800:1280)
+  canvas.style.touchAction='none'
+  this.screen=schoolStage(canvas,school,(scene,project)=>{
+   this.targets=scene.hotspots.map(item=>bounds(item,project))
+  })
   this.targets=[]
   const hit=e=>{
    const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1600/rect.width,y=(e.clientY-rect.top)*900/rect.height
@@ -108,8 +122,6 @@ export class StageKit{
  }
  async loadScene(scene){
   this.targets=[]
-  const {position,lookAt,fov}=scene.camera,eye=camera(position,lookAt,fov)
-  await this.screen.draw(school(scene),eye)
-  this.targets=scene.hotspots.map(item=>bounds(item,eye.project))
+  await this.screen.load(scene)
  }
 }

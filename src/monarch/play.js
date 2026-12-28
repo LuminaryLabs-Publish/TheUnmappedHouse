@@ -1,5 +1,5 @@
 import {make,act,initial,itinerary,index} from './house.js'
-import {gallery} from './gallery.js'
+import {liveStage} from './realtime.js'
 import {haunt} from './haunt.js'
 import {createEventSurface,hashSeed} from '../vendor/monarch.js'
 import {Sound} from './audio.js'
@@ -22,12 +22,18 @@ audio.level(data.volume)
 $('volume').value=Math.round(data.volume*100)
 $('volume').oninput=()=>{data.volume=Number($('volume').value)/100;audio.level(data.volume);save()}
 document.addEventListener('visibilitychange',()=>audio.level(data.volume))
-let stage,r,display,busy=true,stop=()=>{},moving=false,deck,cycle=-1
-const spans=[[10,42],[15,37],[11.5,28],[19,22],[27,34]]
+let stage,r,display,busy=true,stop=()=>{},deck,cycle=-1
+function place(d){
+ for(const [i,b] of [...$('targets').children].entries()){
+  const [x,y,w,h]=d.ranges[i]
+  Object.assign(b.style,{left:x/16+'%',top:y/9+'%',width:w/16+'%',height:h/9+'%'})
+  b.style.pointerEvents=x<0||x>1600||y<0||y>900?'none':'auto'
+ }
+}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{store=false;if(!$('number').textContent.endsWith(' / unsaved'))$('number').textContent+=' / unsaved'}}
 function line(str){$('line').textContent=str}
 function render(){
- stop();stop=haunt(r,display,data.state,data.motion)
+ stage.state();stop();stop=haunt(r,display,data.state,data.motion)
  $('pass').hidden=!data.state.open
  $('pass').firstChild.textContent=data.depth===499?'Go home ':data.depth===500?'Explore again ':'Step through '
  $('targets').inert=data.state.open
@@ -77,6 +83,7 @@ async function load(){
   const id=deck[data.depth%index.length]
   r=await make(id,data.seed+'/'+data.depth,{intro:data.depth===0,depth:data.depth})
   if(!validState(data.state,r))data.state=initial(r)
+  $('targets').replaceChildren()
   display=await stage.load(r)
   $('lens').style.transform=data.motion?'none':''
   $('name').textContent=r.title
@@ -84,20 +91,12 @@ async function load(){
   $('targets').replaceChildren(...display.anchors.map(([x,y],i)=>{
     let b=document.createElement('button'),tag=document.createElement('span')
     b.dataset.slot=i;tag.textContent=r.labels[i];b.append(tag)
-    Object.assign(b.style,{left:x/16+'%',top:y/9+'%',width:spans[i][0]+'%',height:spans[i][1]+'%'})
+    b.onfocus=()=>{if(b.matches(':focus-visible'))stage.reset()}
     b.onclick=()=>input.publish(i);return b
   }))
-  save();render();$('lens').style.opacity=1;audio.room(r)
+  place(display);save();render();$('lens').style.opacity=1;audio.room(r)
   $('house').dataset.room=id;busy=false
   if(data.state.open)$('pass').focus({preventScroll:true})
-  // Speculation is a pure factory read, never a route or save mutation.
-  const depth=data.depth+1,seed=data.seed,turn=Math.floor(depth/index.length)
-  const nextId=(cycle===turn?deck:itinerary(seed,turn))[depth%index.length]
-  if($('world').dataset.delivery==='worker'){
-   make(nextId,seed+'/'+depth,{depth}).then(next=>{
-    if(data.seed===seed&&data.depth===depth-1)stage.prepare(next)
-   }).catch(error=>console.warn('Room lookahead skipped',error))
-  }
  }catch(e){fail(e)}
 }
 input.subscribe(async i=>{
@@ -115,7 +114,7 @@ input.subscribe(async i=>{
 })
 $('pass').onclick=async()=>{
  if(busy||!data.state?.open)return
- busy=true;stop();audio.hit(94,1.2)
+ busy=true;stage.suspend();stop();audio.hit(94,1.2)
  $('lens').style.opacity=.1;$('pass').hidden=true
  data.depth++
  let n=data.depth%index.length
@@ -127,6 +126,7 @@ $('pass').onclick=async()=>{
 }
 $('hint').onclick=()=>{
  if(!r||busy)return
+ stage.reset()
  line(data.state.open?'The mirror is open. Step through.':data.state.step?r.instruction+' Find the '+r.labels[r.destination]+'.':r.clue[2]+' Check the '+r.labels[r.source]+'.')
 }
 $('sound').onclick=()=>{
@@ -158,14 +158,7 @@ document.addEventListener('keydown',e=>{
  else if(!$('notes').open&&e.code==='KeyH')$('hint').click()
  else if(!$('notes').open&&e.code==='KeyR'){$('book').click();$('seed').focus()}
 })
-$('view').onpointermove=e=>{
- if(data.motion||e.pointerType==='touch'||moving)return
- moving=true;requestAnimationFrame(()=>{moving=false
- $('lens').style.setProperty('--dx',(.5-e.clientX/innerWidth)*1.2+'%')
- $('lens').style.setProperty('--dy',(.5-e.clientY/innerHeight)*1.3+'%')
- })
-}
-$('world').addEventListener('contextlost',()=>{
+$('world').addEventListener('surfacegone',()=>{
  stop();$('view').inert=true;$('pass').disabled=true
  line('The image faded. Restoring your room…')
 })
@@ -173,4 +166,4 @@ $('world').addEventListener('repaint',()=>{
  $('view').inert=false;$('pass').disabled=false
  if(display&&data.state)render()
 })
-try{stage=gallery($('world'),innerWidth<850?800:1440);await load()}catch(e){fail(e)}
+try{stage=liveStage($('world'),{projected:place,inactive:()=>busy||$('notes').open,paused:()=>$('notes').open,reduced:()=>data.motion,open:()=>data.state?.open});await load()}catch(e){fail(e)}

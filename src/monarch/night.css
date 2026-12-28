@@ -46,3 +46,13 @@ ol{padding-left:18px}li{margin:.36em 0}
 @media(max-aspect-ratio:1/1){#view{width:100%;overflow:hidden}.brand{gap:5px}.brand svg{width:27px}nav{gap:4px}nav button{width:37px;height:37px}footer{bottom:8%}#line{font-size:19px}.rule{gap:8px}#targets span{font-size:10px;padding:3px 4px}}
 @media(max-height:540px){header{top:2%}.brand svg{height:34px}nav button{width:34px;height:34px}footer{bottom:3%}.rule{margin-bottom:6px}#pass{padding:6px 16px;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#lens{transform:none!important;touch-action:none;overflow:hidden;cursor:grab}
+#lens:active{cursor:grabbing}
+#targets button{touch-action:none}
+.walk{position:absolute;bottom:3.6%;left:2.6%;z-index:4;display:flex;align-items:center;gap:6px;color:#ffe9c5}
+.walk button{border:1px solid #f4d6a357;background:#070c18b0;border-radius:50%;width:38px;height:38px;touch-action:none;font:20px Georgia}
+.walk span{position:absolute;bottom:115%;width:200px;font:12px system-ui;color:#e4d9c6}
+.walk button:hover{background:#4b382d}
+footer{padding-inline:17%}
+@media(max-width:1000px){.walk span{display:none}.walk{gap:3px;left:1%}.walk button{width:31px;height:31px}}
+@media(max-aspect-ratio:1/1){.walk{bottom:calc(50% - 28.125vw - 56px);left:50%;transform:translateX(-50%)}.walk button{width:43px;height:43px}footer{bottom:4%;padding-inline:5%}}
