@@ -16,6 +16,25 @@ await build({
   minify:true,format:'esm',platform:'neutral',external:['node:*'],bundle:true,
   banner:{js:'// Nexus Engine (Monarch) 0.0.7 NexusGL '+pin+' | see NEXUS-LICENSE.txt'},
   plugins:[{name:'embed-verified-wasm',setup(b){
+    // The house adds an output path to the pinned provider. Keep validation, scene
+    // transactions, WASM residency, transforms and frame ordering in NexusGL.
+    // Only the final raster and presentation move to the dedicated GPU surface.
+    b.onLoad({filter:/graphics-language-kit\/provider\.js$/},({path})=>{
+      const anchor='const destination=frames.acquireDestination'
+      const contents=readFileSync(path,'utf8').replace(anchor,`
+        if (options.raster) {
+          stage(frame,draws)
+          timings.updateMs=now()-start
+          const at=now()
+          options.raster.submit({frame,draws,resources,revision})
+          timings.renderMs=now()-at
+          serial++
+          return {frameId:id,status:'completed',serial,providerId:'nexusgl'}
+        }
+        `+anchor)
+      if(!contents.includes('options.raster.submit'))throw Error('Review provider changes')
+      return {contents}
+    })
     b.onLoad({filter:/runtime\/loader\.js$/},({path})=>{
       const source=readFileSync(path,'utf8')
       const contents=source.replace('async function bytes(url) {',
