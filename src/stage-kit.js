@@ -1,347 +1,118 @@
-import * as THREE from "./vendor/webgl.js";
-import { DESIGN_ASPECT, DESIGN_HEIGHT, DESIGN_WIDTH, applyAspectFrame, computeAspectFrame } from "./aspect-frame.js";
+import {applyAspectFrame} from './aspect-frame.js'
+import {builder,camera} from './monarch/mesh.js'
+import {presenter} from './monarch/gl.js'
+import {surface} from './monarch/textures.js'
 
-const STAGE_VERTEX = `
-varying vec3 vWorld;
-varying vec3 vNormal;
-void main() {
-  vec4 w = modelMatrix * vec4(position, 1.0);
-  vWorld = w.xyz;
-  vNormal = normalize(mat3(modelMatrix) * normal);
-  gl_Position = projectionMatrix * viewMatrix * w;
-}`;
-
-const STAGE_FRAGMENT = `
-precision highp float;
-uniform vec3 colorA;
-uniform vec3 colorB;
-uniform vec3 colorC;
-uniform float scale;
-uniform float time;
-uniform float toonSteps;
-uniform vec3 lightDir;
-varying vec3 vWorld;
-varying vec3 vNormal;
-
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-}
-
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  float a = hash(i);
-  float b = hash(i + vec2(1.0, 0.0));
-  float c = hash(i + vec2(0.0, 1.0));
-  float d = hash(i + vec2(1.0, 1.0));
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
-}
-
-float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 6; i++) {
-    v += a * noise(p);
-    p *= 2.01;
-    a *= 0.5;
+// Keep the school notebook in its own coordinate system, sharing the house's renderer.
+function school(scene){
+ const mesh=builder(),{box,ball,pole,ring}=mesh
+ const wood='#734632',ink='#1e1723',brass='#d29257',mist='#89bbcf'
+ const library=scene.id==='library-blank-map',hall=scene.id==='repeating-hallway'
+ const back=library?-3.8:hall?-5.2:-3
+ for(let i=0;i<22;i++)box(-6.3+i*.6,library?-.05:hall?.23:.1,0,.594,.1,11,i%3===1?'#423038':'#4d393b')
+ box(0,2.6,back-.08,18,6,.1,scene.backgroundColor)
+ for(const part of [...scene.stage.layers,...scene.stage.props]){
+  const [x,y,z]=part.position,col=part.material.colors[0]
+  if(part.kind==='cylinder')pole(x,y,z,part.radiusTop,part.radiusBottom,part.height,col)
+  else{
+   const [a,b,c=.02]=part.size
+   box(x,y,z,a,b,c,col,null,...(part.rotation||[]))
   }
-  return v;
-}
-
-void main() {
-  vec3 n = normalize(vNormal);
-  vec3 weights = abs(n);
-  weights /= weights.x + weights.y + weights.z;
-
-  vec3 p = vWorld * scale;
-  float tx = fbm(p.yz + vec2(time * 0.01, 0.0));
-  float ty = fbm(p.xz + vec2(0.0, time * 0.007));
-  float tz = fbm(p.xy + vec2(time * 0.006, time * 0.004));
-  float tri = tx * weights.x + ty * weights.y + tz * weights.z;
-
-  vec3 base = mix(colorA, colorB, tri);
-  base = mix(base, colorC, smoothstep(0.62, 1.0, tri) * 0.34);
-
-  float lit = max(dot(n, normalize(lightDir)), 0.0);
-  float toon = floor(lit * toonSteps) / max(toonSteps - 1.0, 1.0);
-  float rim = pow(1.0 - max(dot(n, vec3(0.0, 0.0, 1.0)), 0.0), 2.0) * 0.12;
-
-  gl_FragColor = vec4(base * (0.38 + toon * 0.72 + rim), 1.0);
-}`;
-
-const POST_VERTEX = `
-varying vec2 vUv;
-void main() {
-  vUv = uv;
-  gl_Position = vec4(position.xy, 0.0, 1.0);
-}`;
-
-const POST_FRAGMENT = `
-precision highp float;
-uniform sampler2D tDiffuse;
-uniform float time;
-uniform float grain;
-uniform float vignette;
-uniform float chromatic;
-uniform float distortion;
-uniform float memory;
-varying vec2 vUv;
-
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(41.0, 289.0))) * 43758.5453);
-}
-
-void main() {
-  vec2 uv = vUv;
-  vec2 centered = uv - 0.5;
-  float radius = length(centered);
-
-  float warp = sin((uv.y + time * 0.04) * 28.0) * distortion * memory;
-  vec2 warped = uv + centered * distortion * radius + vec2(warp, 0.0);
-
-  vec4 base;
-  base.r = texture2D(tDiffuse, warped + vec2(chromatic * radius, 0.0)).r;
-  base.g = texture2D(tDiffuse, warped).g;
-  base.b = texture2D(tDiffuse, warped - vec2(chromatic * radius, 0.0)).b;
-  base.a = 1.0;
-
-  float g = hash(uv * vec2(1200.0, 800.0) + time);
-  base.rgb += (g - 0.5) * grain;
-
-  float vig = smoothstep(0.88, 0.24, radius);
-  base.rgb *= mix(1.0, vig, vignette);
-
-  float scan = sin((uv.y + time * 0.02) * 900.0) * 0.012 * memory;
-  base.rgb -= scan;
-
-  gl_FragColor = base;
-}`;
-
-export class StageKit {
-  constructor({ root, hoverLabel, onHotspot }) {
-    if (!root) throw new Error("StageKit requires a root element.");
-
-    this.root = root;
-    this.hoverLabel = hoverLabel;
-    this.onHotspot = onHotspot;
-    this.clock = new THREE.Clock();
-    this.pointer = new THREE.Vector2();
-    this.mouse = new THREE.Vector2();
-    this.hovered = null;
-    this.hotspots = [];
-    this.materials = [];
-    this.parallax = { x: 0, y: 0 };
-    this.frameElement = root.closest("#aspect-frame") ?? root;
-    this.viewport = { x: 0, y: 0, width: DESIGN_WIDTH, height: DESIGN_HEIGHT, scale: 1, aspect: DESIGN_ASPECT };
-
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.pixelRatio = Math.min(devicePixelRatio || 1, 2);
-    this.renderer.setPixelRatio(this.pixelRatio);
-    this.renderer.setSize(DESIGN_WIDTH, DESIGN_HEIGHT, false);
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    root.append(this.renderer.domElement);
-
-    this.scene = new THREE.Scene();
-    this.stageGroup = new THREE.Group();
-    this.scene.add(this.stageGroup);
-
-    this.camera = new THREE.PerspectiveCamera(42, DESIGN_ASPECT, 0.1, 250);
-    this.raycaster = new THREE.Raycaster();
-
-    this.light = new THREE.DirectionalLight(0xffdfb0, 3.0);
-    this.light.position.set(-5, 8, 5);
-    this.light.castShadow = true;
-    this.scene.add(this.light, new THREE.HemisphereLight(0xf6e6d0, 0x1c2230, 1.1));
-
-    this.target = new THREE.WebGLRenderTarget(DESIGN_WIDTH * this.pixelRatio, DESIGN_HEIGHT * this.pixelRatio, { samples: 2 });
-    this.postScene = new THREE.Scene();
-    this.postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.postMaterial = new THREE.ShaderMaterial({
-      vertexShader: POST_VERTEX,
-      fragmentShader: POST_FRAGMENT,
-      uniforms: {
-        tDiffuse: { value: this.target.texture },
-        time: { value: 0 },
-        grain: { value: 0.16 },
-        vignette: { value: 0.36 },
-        chromatic: { value: 0.001 },
-        distortion: { value: 0.002 },
-        memory: { value: 0.0 }
-      }
-    });
-    this.postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.postMaterial));
-
-    this.resize();
-    addEventListener("resize", () => this.resize());
-    this.renderer.domElement.addEventListener("mousemove", (event) => this.handlePointer(event));
-    this.renderer.domElement.addEventListener("click", () => this.clickHotspot());
-
-    this.animate();
+ }
+ for(let j of [-1,1]){
+  box(j*(hall?3.7:5.25),2.3,0,.12,5.6,11,'#34303a')
+  for(let y of [.36,1,4])box(0,y,back+.04,13,.075,.1,wood)
+ }
+ function door(x,y,z,s,col){
+  box(x,y,z,1.08*s,2.36*s,.05,col)
+  for(let j of [-1,1]){
+   box(x+j*.56*s,y,z+.04,.062,2.46*s,.06,brass)
+   box(x,y+j*.55*s,z+.033,.82*s,.87*s,.039,ink)
+   box(x,y+j*.55*s,z+.058,.75*s,.8*s,.018,col)
   }
-
-  animeMaterial(preset = {}) {
-    const colors = preset.colors ?? ["#4e5668", "#161b24", "#d8b36b"];
-    const material = new THREE.ShaderMaterial({
-      vertexShader: STAGE_VERTEX,
-      fragmentShader: STAGE_FRAGMENT,
-      uniforms: {
-        colorA: { value: new THREE.Color(colors[0]) },
-        colorB: { value: new THREE.Color(colors[1]) },
-        colorC: { value: new THREE.Color(colors[2]) },
-        scale: { value: preset.scale ?? 0.12 },
-        time: { value: 0 },
-        toonSteps: { value: preset.toonSteps ?? 4 },
-        lightDir: { value: new THREE.Vector3(-0.45, 0.76, 0.28).normalize() }
-      }
-    });
-    this.materials.push(material);
-    return material;
-  }
-
-  loadScene(sceneData) {
-    this.sceneData = sceneData;
-    this.stageGroup.clear();
-    this.hotspots = [];
-    this.materials = [];
-
-    this.scene.background = new THREE.Color(sceneData.backgroundColor ?? "#121722");
-    if (sceneData.fog) {
-      this.scene.fog = new THREE.FogExp2(sceneData.backgroundColor ?? "#121722", sceneData.fog);
-    } else {
-      this.scene.fog = null;
+  ball(x+.39*s,y,z+.09,.055,.055,.06,brass,0,true)
+ }
+ if(library){
+  for(let x of [-4.2,-2.2]){
+   for(let j=0;j<5;j++){
+    for(let i=0;i<10;i++){
+     const u=x-.69+i*.154,h=.38+.13*Math.sin(i*7+j*13+x)
+     box(u,.2+j*.64+h/2,-2.2,.144,h,.24,[wood,'#5b4759','#76553a','#224059'][(i+j)%4])
+     box(u,.26+j*.64,-2.073,.133,.02,.015,brass)
     }
-
-    const cam = sceneData.camera;
-    this.baseCamera = {
-      position: new THREE.Vector3(...cam.position),
-      lookAt: new THREE.Vector3(...cam.lookAt),
-      fov: cam.fov ?? 40
-    };
-    this.camera.fov = this.baseCamera.fov;
-    this.camera.aspect = DESIGN_ASPECT;
-    this.camera.updateProjectionMatrix();
-
-    for (const layer of sceneData.stage.layers ?? []) this.createLayer(layer);
-    for (const prop of sceneData.stage.props ?? []) this.createProp(prop);
-    for (const hotspot of sceneData.hotspots ?? []) this.createHotspot(hotspot);
-
-    const post = sceneData.post ?? {};
-    this.postMaterial.uniforms.grain.value = post.grain ?? 0.16;
-    this.postMaterial.uniforms.vignette.value = post.vignette ?? 0.36;
-    this.postMaterial.uniforms.chromatic.value = post.chromatic ?? 0.001;
-    this.postMaterial.uniforms.distortion.value = post.distortion ?? 0.002;
-    this.postMaterial.uniforms.memory.value = post.memory ?? 0.0;
+    box(x,.16+j*.64,-2.18,1.76,.07,.44,wood)
+   }
+   for(let j of [-1,1])box(x+j*.825,1.64,-2.19,.1,3.36,.4,wood)
   }
-
-  createLayer(layer) {
-    const material = this.animeMaterial(layer.material);
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(layer.size[0], layer.size[1], 6, 6), material);
-    mesh.position.set(...layer.position);
-    mesh.rotation.set(...(layer.rotation ?? [0, 0, 0]));
-    mesh.receiveShadow = true;
-    this.stageGroup.add(mesh);
+  for(let i of [-1,1])for(let j of [-1,1])box(i*1.26,.34,1.15+j*.62,.12,.7,.12,wood)
+  box(3.7,2.35,-3.65,4.18,2.69,.04,'#48728d',null,0,0,0,true)
+  ball(2.72,2.88,-3.58,.32,.32,.04,'#fee0ad',0,true)
+  door(3.8,2.05,-3.56,.81,'#782e30')
+  for(let j=-2;j<=2;j++)box(3.7+j*1.03,2.35,-3.4,.06,2.79,.13,ink)
+  for(let j of [-1,0,1])box(3.7,2.35+j*1.34,-3.4,4.25,.081,.13,ink)
+  for(let i=0;i<5;i++)box(-.8+i*.15,.91,1,.012,.009,.52,ink,null,0,.18)
+  box(-.55,.917,1,.24,.008,.22,'#fff1bc',null,0,.18)
+ }else if(hall){
+  for(let x of [-2.2,2.25])door(x,1.55,-3.65,1,x<0?'#80302d':wood)
+  const plate=surface(480,320,c=>{
+   c.fillStyle='#dbcfaa';c.fillRect(0,0,480,320)
+   c.font='bold 150px serif';c.fillStyle=ink;c.fillText('212',125,212)
+  })
+  box(0,1.72,-4.89,.96,.71,.02,'#fff',plate)
+  for(let j of [-1,0,1])ball(-3.15+j*.133,2.04,-3.87,.063,.1,.015,ink)
+  for(let j=0;j<5;j++){
+   box(0,3.9,-4.45+j*1.83,7.42,.14,.16,wood)
+   box(0,3.8,-4.45+j*1.83,1.7,.06,.42,'#ffd491',null,0,0,0,true)
+   for(let i of [-1,1])box(i*3.6,2,-4.45+j*1.83,.19,3.75,.17,wood)
   }
-
-  createProp(prop) {
-    const material = this.animeMaterial(prop.material);
-    const geometry = prop.kind === "plane"
-      ? new THREE.PlaneGeometry(prop.size[0], prop.size[1], 4, 4)
-      : prop.kind === "cylinder"
-        ? new THREE.CylinderGeometry(prop.radiusTop ?? 0.5, prop.radiusBottom ?? 0.5, prop.height ?? 1, prop.segments ?? 12)
-        : new THREE.BoxGeometry(...(prop.size ?? [1, 1, 1]));
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(...prop.position);
-    mesh.rotation.set(...(prop.rotation ?? [0, 0, 0]));
-    mesh.scale.set(...(prop.scale ?? [1, 1, 1]));
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    this.stageGroup.add(mesh);
+ }else{
+  pole(0,1.11,-.7,.525,.525,.024,mist,0,0,true)
+  for(let j=0;j<4;j++)ring(0,1.129,-.7,.1+j*.124,.012,ink,Math.PI/2)
+  for(let j=0;j<20;j++)ball(.39*Math.sin(j*9),1.15+j*.05,-.7+.39*Math.cos(j*9),.017,.046,.017,mist,0,true)
+  for(let i of [-1,1])box(1.4+i*.54,.66,-1.62,.09,1.04,.22,wood)
+  ball(1.4,1.12,-1.42,.53,.05,.16,ink)
+  box(-.8,.53,.2,1.02,.67,.68,wood)
+  box(-.8,.89,.55,.55,.17,.01,'#f1d692')
+  for(let i=0;i<3;i++)box(-.8,.85+i*.04,.56,.32,.012,.01,ink)
+ }
+ return mesh.scene()
+}
+function bounds(hotspot,project){
+ const pts=[]
+ for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5])
+  pts.push(project(hotspot.position.map((v,i)=>v+hotspot.size[i]*[x,y,z][i])))
+ const coords=i=>pts.map(p=>p[i])
+ return {hotspot,left:Math.min(...coords(0)),right:Math.max(...coords(0)),top:Math.min(...coords(1)),bottom:Math.max(...coords(1))}
+}
+export class StageKit{
+ constructor({root,hoverLabel,onHotspot}){
+  const frame=root.closest('#aspect-frame'),canvas=document.createElement('canvas')
+  root.append(canvas)
+  canvas.style.width=canvas.style.height='100%'
+  this.screen=presenter(canvas,innerWidth<850?800:1280)
+  this.targets=[]
+  applyAspectFrame(frame)
+  addEventListener('resize',()=>applyAspectFrame(frame))
+  const hit=e=>{
+   const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1600/rect.width,y=(e.clientY-rect.top)*900/rect.height
+   return this.targets.find(a=>x>=a.left&&x<=a.right&&y>=a.top&&y<=a.bottom)?.hotspot
   }
-
-  createHotspot(hotspot) {
-    const geometry = new THREE.BoxGeometry(...(hotspot.size ?? [1, 1, 0.1]));
-    const material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0, depthWrite: false });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(...hotspot.position);
-    mesh.rotation.set(...(hotspot.rotation ?? [0, 0, 0]));
-    mesh.userData.hotspot = hotspot;
-    this.stageGroup.add(mesh);
-    this.hotspots.push(mesh);
+  canvas.onpointermove=e=>{
+   const item=hit(e),rect=frame.getBoundingClientRect()
+   hoverLabel.hidden=!item
+   if(item){
+    hoverLabel.textContent=item.label
+    hoverLabel.style.left=e.clientX-rect.left+14+'px'
+    hoverLabel.style.top=e.clientY-rect.top+14+'px'
+   }
   }
-
-  handlePointer(event) {
-    const rect = this.renderer.domElement.getBoundingClientRect();
-    this.pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    this.pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    this.mouse.x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
-    this.mouse.y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
-
-    const hit = this.pick();
-    this.hovered = hit?.object?.userData?.hotspot ?? null;
-    if (this.hoverLabel) {
-      this.hoverLabel.hidden = !this.hovered;
-      if (this.hovered) {
-        this.hoverLabel.textContent = this.hovered.label;
-        const frameRect = this.frameElement.getBoundingClientRect();
-        this.hoverLabel.style.left = `${event.clientX - frameRect.left + 14}px`;
-        this.hoverLabel.style.top = `${event.clientY - frameRect.top + 14}px`;
-      }
-    }
-  }
-
-  pick() {
-    this.raycaster.setFromCamera(this.pointer, this.camera);
-    return this.raycaster.intersectObjects(this.hotspots, false)[0] ?? null;
-  }
-
-  clickHotspot() {
-    const hit = this.pick();
-    const hotspot = hit?.object?.userData?.hotspot;
-    if (hotspot && this.onHotspot) this.onHotspot(hotspot);
-  }
-
-  resize() {
-    this.pixelRatio = Math.min(devicePixelRatio || 1, 2);
-    this.renderer.setPixelRatio(this.pixelRatio);
-    this.viewport = applyAspectFrame(this.frameElement, computeAspectFrame(innerWidth, innerHeight));
-
-    this.camera.aspect = DESIGN_ASPECT;
-    this.camera.updateProjectionMatrix();
-
-    this.renderer.setSize(this.viewport.width, this.viewport.height, false);
-    this.renderer.domElement.style.position = "absolute";
-    this.renderer.domElement.style.inset = "0";
-    this.renderer.domElement.style.width = "100%";
-    this.renderer.domElement.style.height = "100%";
-
-    this.target.setSize(
-      Math.max(1, Math.floor(this.viewport.width * this.pixelRatio)),
-      Math.max(1, Math.floor(this.viewport.height * this.pixelRatio))
-    );
-  }
-
-  animate() {
-    requestAnimationFrame(() => this.animate());
-    const time = this.clock.getElapsedTime();
-
-    if (this.baseCamera) {
-      const p = this.baseCamera.position.clone();
-      p.x += this.mouse.x * 0.16;
-      p.y += this.mouse.y * 0.08;
-      this.camera.position.copy(p);
-      this.camera.lookAt(this.baseCamera.lookAt);
-    }
-
-    for (const material of this.materials) {
-      material.uniforms.time.value = time;
-    }
-    this.postMaterial.uniforms.time.value = time;
-
-    this.renderer.setRenderTarget(this.target);
-    this.renderer.render(this.scene, this.camera);
-    this.renderer.setRenderTarget(null);
-    this.renderer.render(this.postScene, this.postCamera);
-  }
+  canvas.onpointerleave=()=>{hoverLabel.hidden=true}
+  canvas.onclick=e=>{const item=hit(e);if(item)onHotspot(item)}
+ }
+ async loadScene(scene){
+  this.targets=[]
+  const {position,lookAt,fov}=scene.camera,eye=camera(position,lookAt,fov)
+  await this.screen.draw(school(scene),eye)
+  this.targets=scene.hotspots.map(item=>bounds(item,eye.project))
+ }
 }

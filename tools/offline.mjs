@@ -6,7 +6,7 @@ const read=file=>fs.readFileSync(file,'utf8')
 const out=process.argv[2]
 if(!out||!out.endsWith('.html')||fs.existsSync(out))throw Error('Pass a fresh .html output path')
 const factoryData=Object.fromEntries(['room','inspect'].map(n=>[n,JSON.parse(read('factories/'+n+'.nexus'))]))
-const options={bundle:true,minify:true,write:false,format:'esm',platform:'browser',target:'es2022',legalComments:'inline'}
+const options={bundle:true,minify:true,write:false,format:'esm',platform:'browser',external:['node:*'],target:'es2022',legalComments:'inline'}
 function documentParts(filename){
  const text=read(filename)
  const body=text.match(/<body>([\s\S]+?)<script type="module"/)[1]
@@ -34,8 +34,8 @@ const result=await build({...options,stdin:{contents:program,resolveDir:resolve(
  })
  b.onLoad({filter:/\/src\/game\.js$/},({path})=>({contents:read(path).replace("location.assign('./index.html')","location.hash='house'")}))
 }}]})
-const legal=['THREE','NEXUS'].map(n=>read('src/vendor/'+n+'-LICENSE.txt')).join('\n')
+const legal=['NEXUS'].map(n=>read('src/vendor/'+n+'-LICENSE.txt')).join('\n')
 let html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Unmapped House</title><!--\n'+legal+'\n--><body><script type="module">'+result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'</script></body></html>'
-for(let n of ['NEXUS','THREE'])html=html.replaceAll('./src/vendor/'+n+'-LICENSE.txt','data:text/plain;charset=utf-8,'+encodeURIComponent(read('src/vendor/'+n+'-LICENSE.txt')))
+for(let n of ['NEXUS'])html=html.replaceAll('./src/vendor/'+n+'-LICENSE.txt','data:text/plain;charset=utf-8,'+encodeURIComponent(read('src/vendor/'+n+'-LICENSE.txt')))
 fs.writeFileSync(out,html,{flag:'wx'})
 console.log(out,Buffer.byteLength(html))

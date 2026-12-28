@@ -97,7 +97,7 @@ function showInterlude(scene) {
   interlude.setAttribute("aria-hidden", "false");
 }
 
-function nextScene() {
+async function nextScene() {
   const index = scenes.findIndex((scene) => scene.id === currentScene.id);
   const next = scenes[index + 1];
   if (!next) {
@@ -112,7 +112,8 @@ function nextScene() {
   writeLog(`Entered ${currentScene.title}.`);
   interlude.classList.remove("open");
   interlude.setAttribute("aria-hidden", "true");
-  stage.loadScene(currentScene);
+  hotspotList.replaceChildren();
+  await stage.loadScene(currentScene);
   renderUi();
   saveState();
 }
@@ -150,7 +151,7 @@ addEventListener("keydown", (event) => {
   }
 });
 
-stage.loadScene(currentScene);
+await stage.loadScene(currentScene);
 text.textContent = currentScene.openingText;
 renderUi();
 if (sceneComplete(currentScene)) showInterlude(currentScene);

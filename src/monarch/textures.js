@@ -1,5 +1,5 @@
-import * as T from '../vendor/webgl.js'
 import {createSeededRandom} from '../vendor/monarch.js'
+const surfaceCanvas=()=>typeof document==='undefined'?new OffscreenCanvas(1,1):document.createElement('canvas')
 export const schemes=[
  ['#385461','#223040','#903a40','#bc8054','#fec784'],
  ['#4c6262','#1c3032','#395271','#ca9855','#ffd58e'],
@@ -11,10 +11,13 @@ export const schemes=[
  ['#5e5c53','#2d3536','#86372b','#b8935c','#eac385']
 ]
 export function surface(w,h,paint){
- const c=document.createElement('canvas');c.width=w;c.height=h
+ const c=surfaceCanvas();c.width=w;c.height=h
  paint(c.getContext('2d',{willReadFrequently:true}),w,h)
- const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
- return tex
+ const out=surfaceCanvas()
+ out.width=Math.round(w*.29);out.height=Math.round(h*.29)
+ const ctx=out.getContext('2d',{willReadFrequently:true})
+ ctx.imageSmoothingQuality='high';ctx.drawImage(c,0,0,out.width,out.height)
+ return {width:out.width,height:out.height,rgba:ctx.getImageData(0,0,out.width,out.height).data}
 }
 export function finishes(r){
  let rng=createSeededRandom(r.grain),rnd=()=>rng.next(),[wall,dark,velvet,brass,lit]=schemes[r.palette]
@@ -37,7 +40,7 @@ export function finishes(r){
    }
   }grain(c,w,h,18)
  })
- wallpaper.wrapS=wallpaper.wrapT=T.RepeatWrapping;wallpaper.repeat.set(4.6,2)
+ wallpaper.repeat=[4.6,2]
  let wood=surface(512,128,(c,w,h)=>{
   c.fillStyle='#c4a396';c.fillRect(0,0,w,h)
   for(let i=0;i<260;i++){c.strokeStyle=rnd()<.6?'#37172038':'#ffeab933';let y=rnd()*h;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(170,y-3,310,y+rnd()*8,512,y);c.stroke()}

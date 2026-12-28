@@ -1,5 +1,5 @@
 import {make,act,initial,itinerary,index} from './house.js'
-import {studio} from './stage.js'
+import {gallery} from './gallery.js'
 import {haunt} from './haunt.js'
 import {createEventSurface,hashSeed} from '../vendor/monarch.js'
 import {Sound} from './audio.js'
@@ -66,7 +66,7 @@ function opening(){
   ][hashSeed(r.key)%8]
 }
 function fail(error){
- console.error(error);line('The room could not load. Check WebGL and reload to resume.')
+ console.error(error);line('The room could not load. Reload to resume.')
  $('lens').style.opacity=1;busy=false
 }
 async function load(){
@@ -90,6 +90,14 @@ async function load(){
   save();render();$('lens').style.opacity=1;audio.room(r)
   $('house').dataset.room=id;busy=false
   if(data.state.open)$('pass').focus({preventScroll:true})
+  // Speculation is a pure factory read, never a route or save mutation.
+  const depth=data.depth+1,seed=data.seed,turn=Math.floor(depth/index.length)
+  const nextId=(cycle===turn?deck:itinerary(seed,turn))[depth%index.length]
+  if($('world').dataset.delivery==='worker'){
+   make(nextId,seed+'/'+depth,{depth}).then(next=>{
+    if(data.seed===seed&&data.depth===depth-1)stage.prepare(next)
+   }).catch(error=>console.warn('Room lookahead skipped',error))
+  }
  }catch(e){fail(e)}
 }
 input.subscribe(async i=>{
@@ -157,7 +165,7 @@ $('view').onpointermove=e=>{
  $('lens').style.setProperty('--dy',(.5-e.clientY/innerHeight)*1.3+'%')
  })
 }
-$('world').addEventListener('webglcontextlost',()=>{
+$('world').addEventListener('contextlost',()=>{
  stop();$('view').inert=true;$('pass').disabled=true
  line('The image faded. Restoring your room…')
 })
@@ -165,4 +173,4 @@ $('world').addEventListener('repaint',()=>{
  $('view').inert=false;$('pass').disabled=false
  if(display&&data.state)render()
 })
-try{stage=studio($('world'),innerWidth<850?960:1920);await load()}catch(e){fail(e)}
+try{stage=gallery($('world'),innerWidth<850?800:1440);await load()}catch(e){fail(e)}
