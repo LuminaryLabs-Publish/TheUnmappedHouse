@@ -132,15 +132,8 @@ function renderUi() {
     hotspotList.append(button);
   }
 
-  debug.textContent = JSON.stringify({
-    game: gameTitle,
-    scene: currentScene.id,
-    clues: state.clues,
-    route: state.route,
-    inspected: state.inspected[currentScene.id] ?? {},
-    complete: sceneComplete(currentScene),
-    latest: state.log.slice(0, 5)
-  }, null, 2);
+  const clueCount = state.clues.length;
+  debug.textContent = [clueCount + " of 9 clues", ...state.log.slice(0, 3)].join("\n");
 }
 
 continueButton.addEventListener("click", nextScene);

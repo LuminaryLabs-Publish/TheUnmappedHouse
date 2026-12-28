@@ -1,4 +1,3 @@
-import {applyAspectFrame} from './aspect-frame.js'
 import {builder,camera} from './monarch/mesh.js'
 import {presenter} from './monarch/gl.js'
 import {surface} from './monarch/textures.js'
@@ -91,8 +90,6 @@ export class StageKit{
   canvas.style.width=canvas.style.height='100%'
   this.screen=presenter(canvas,innerWidth<850?800:1280)
   this.targets=[]
-  applyAspectFrame(frame)
-  addEventListener('resize',()=>applyAspectFrame(frame))
   const hit=e=>{
    const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*1600/rect.width,y=(e.clientY-rect.top)*900/rect.height
    return this.targets.find(a=>x>=a.left&&x<=a.right&&y>=a.top&&y<=a.bottom)?.hotspot
