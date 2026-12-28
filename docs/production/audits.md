@@ -2,7 +2,9 @@
 
 [Production decisions](spine.jsonl) · [Reproduction steps](verification.md) · [Browser runs](browser.json) · [Release identity](release.json)
 
-GitHub Pages rejected the deployment. Each audit reviews all 15 steps on the retained runtime, records the public failure, and keeps final live verification open. No public pass is inferred from localhost. The five production reviews run once.
+**Deployed. All rooms covered across sessions.** [Play the game](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Deployment](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52188774715) · [Public browser results](browser.json)
+
+The initial checks below documented a disabled Pages site. Once Pages was enabled, the existing workflow deployed revision `03ed8ec`. The root document and all 22 public files matched the previously reviewed release. The game and workflow did not change. All three audits include the deployment rechecks below. Chromium targets terminated during long live automation. One diagnostic reported a killed renderer with code 9. This is an open endurance issue. Both full local runs passed on identical game files.
 
 ## A1 · Recover the brief
 
@@ -23,8 +25,8 @@ Candidate [661c2ed](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/com
 | 11 Integration | Retain. The P3 campaign walk reached 501 with no browser errors. The P4 release passed input, chapters, geometry, recovery, file-open and smoke tests. |
 | 12 Quality | Retain with limits. Checked the bedroom and five wall families. Recurring anchors are deliberate. No unaided-player rating is claimed. |
 | 13 Reviews | Retain. release.mjs confirms P1–P5 appear exactly once in order. Review changes and evidence are linked above. |
-| 14 Deployment | Blocked. [Run 52187485054](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187485054) failed during Configure Pages. Metadata reported no site and the target returned HTTP 404. |
-| 15 Audits | All 15 rows examined. Reopen the live portion after Pages can serve main. Reuse the same five review records. |
+| 14 Deployment | Passed on recheck. The original [configuration failure](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187485054) cleared after Pages was enabled. The bedroom rendered at the public root. The school, notebook, reload and user controls passed. |
+| 15 Audits | All 15 decisions reviewed. The public walk covered 500 distinct rooms and entered 501 across sessions. Keep the five production reviews. |
 
 ## A2 · Clean recovery
 
@@ -45,8 +47,8 @@ Started with an empty checkout of [6c2ad91](https://github.com/LuminaryLabs-Publ
 | 11 Integration | Retain. test/controls.py exercised hints, keyboard, sound, state, 390×844 layout, reset and a corrupted inspection log. |
 | 12 Quality | Retain with limits. Verified the retained camera and geometry manifest. Mobile coverage is a browser viewport and touch emulation. |
 | 13 Reviews | Retain. test/release.mjs validated ordered stages, file identities and five unique reviews. No additional review counter was started. |
-| 14 Deployment | Blocked. [Run 52187637829](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187637829) failed before uploading Pages content. The target returned 404. |
-| 15 Audits | Reviewed all 15 decisions. Keep A1 and A2 public verification open. A3 starts at the publication target. |
+| 14 Deployment | Passed on recheck. Following the [initial failure](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187637829), test/pages.py matched all 22 deployed assets to the clean candidate and the root to index.html. The browser recovered all five chapter boundaries. |
+| 15 Audits | All 15 decisions reviewed. Fresh profiles checked storage repair, a new map, prologue saves and recovery of the persisted journey against the live origin. |
 
 ## A3 · Publication and evidence
 
@@ -67,5 +69,5 @@ Public check against [c693a1c](https://github.com/LuminaryLabs-Publish/TheUnmapp
 | 11 Integration | Retain for local release. test/recovery.py passed on the saved download after forcing context loss. Reload kept 42% volume, reduced motion and the open passage. |
 | 12 Quality | Retain with limits. The rendering is tested in Chromium software WebGL. No public-device performance guarantee or independent quality rating. |
 | 13 Reviews | Retain. The final release check requires all P1–P5 entries and each A1–A3 row in order, and rejects an incomplete browser walk. |
-| 14 Deployment | Blocked. [Run 52187871891](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187871891) failed at Configure Pages. Repository metadata confirmed Pages disabled. No public version or deployed playthrough can be attested. |
-| 15 Audits | All 45 local decisions recorded. Hold live closure across all three audits. Once the authorized Pages setting is accessible, enable the existing target, verify deployment, compare the public assets with release.json and repeat the public journey and save checks. |
+| 14 Deployment | Passed on recheck. The [initial failure](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52187871891) was resolved by enabling Pages. Confirmed the successful deployment, public response, checkpointed traversal, 250 still cues and answers, forced WebGL loss and restoration. |
+| 15 Audits | All 45 decisions reconciled. Live delivery verified for A1, A2 and A3. The uninterrupted browser endurance check remains open. Browser automation does not establish physical device performance or human comprehension. |

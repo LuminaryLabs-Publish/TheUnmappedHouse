@@ -1,5 +1,7 @@
 # The Unmapped House
 
+[Play The Unmapped House on GitHub Pages](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Release checks](docs/production/audits.md)
+
 Nara finds a blank square on a school map. The only way home is to find what doesn't belong in each room. Select it and follow its response. On the first visit the mirror opens directly. Later, the clues get less explicit. Enter the open mirror to continue. Five fragments tell the story, and after the attic the house reshuffles indefinitely.
 
 Run `npm run serve` and open http://localhost:8080/ with WebGL 2 enabled. No asset downloads or compilation are necessary. Select the light bulb or press H for a hint. Press N for your notebook, or R to enter a new seed. Use Tab and Enter to play without a pointer. The speaker enables ambient noise and echoes. Reduced motion is available in the notebook.

@@ -38,6 +38,10 @@ The reference environment is sandbox Chromium with SwiftShader, Node 24, Three 0
 - `chapters.py` loads one step before each milestone. It uses hints to follow each route and checks the unlocked fragments and the second map. `journey.py` drives the ordinary buttons through a full map, using a separate factory call as its solution key. It checks the center hit test, save, passage and next room on each iteration. It records browser errors. Its 800×450 viewport, software graphics, reduced motion, and automated actions are unsuitable for estimating human play time or production frame rates.
 - Build with `node tools/offline.mjs The-Unmapped-House.html`. Run `node test/release.mjs The-Unmapped-House.html` to compare to the retained fingerprint. For a portable check, set GAME_URL to the file URL and run `recovery.py` again. Network access is unnecessary for that artifact.
 
+## Public release
+
+[Play the published game](https://luminarylabs-publish.github.io/TheUnmappedHouse/). Run `python test/pages.py` from a fresh checkout to compare the HTTPS root and each of the 22 public files with the retained release. Set GAME_URL to that public URL for the browser suites. See the public entry in [browser.json](browser.json) for the checkpoint boundary, environment, terminations and outcome. Both uninterrupted runs in the original register were local. The live checks covered 500 rooms across sessions.
+
 ## Remaining evidence
 
 Physical mobile hardware, non-Chromium browsers, unaided players and human art-direction approval are outside the captured tests. Scene plans deliberately reuse the mirror, window and inspection positions. The campaign varies furnishing, composition, wall construction, atmosphere and clue, with recognizable repetition. Use the numbered [spine](spine.jsonl) for current publishing and audit status.

@@ -21,11 +21,11 @@
     "evidence": [
       "School, reload and return passed",
       "Hints, keyboard, sound, state, phone layout, seed reset and repair passed",
-      "Recovered 100 1 of 5 map fragments \u2014 The",
-      "Recovered 200 2 of 5 map fragments \u2014 Eve",
-      "Recovered 300 3 of 5 map fragments \u2014 The",
-      "Recovered 400 4 of 5 map fragments \u2014 I t",
-      "Recovered 500 Home again \u00b7 Endless map 2",
+      "Recovered 100 1 of 5 map fragments — The",
+      "Recovered 200 2 of 5 map fragments — Eve",
+      "Recovered 300 3 of 5 map fragments — The",
+      "Recovered 400 4 of 5 map fragments — I t",
+      "Recovered 500 Home again · Endless map 2",
       "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
       "1 rendered and solved 0.7 s",
       "2 rendered and solved 1.4 s",
@@ -39,7 +39,7 @@
       "Someone left a mark here, years before I was born.",
       "THE RAIN BEDROOM",
       "A red door stands where there is no wall. The mirror opens.",
-      "STEP THROUGH \u2192",
+      "STEP THROUGH →",
       "resume OK",
       "Complete"
     ]
@@ -65,5 +65,69 @@
   "portableRecheck": [
     "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
     "Standalone prologue and return passed"
-  ]
+  ],
+  "public": {
+    "revision": "03ed8ec07d80e2257f71509326cb6fbf6d68049c",
+    "deployment": "https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52188774715",
+    "assets": {
+      "site": "https://luminarylabs-publish.github.io/TheUnmappedHouse/",
+      "runtime": "57c516aaadee71888d711248be37141b4023acf8",
+      "files": 22,
+      "rootMatchesIndex": true,
+      "bytesIncludingRoot": 676377
+    },
+    "result": {
+      "rooms": 500,
+      "next": "ROOM 501 / AT HOME",
+      "continuous": false,
+      "seed": "crossing",
+      "coverage": [
+        "1–225 in the live repeat",
+        "226–500 from a seeded depth of 225 with saved checkpoints at each subsequent room"
+      ],
+      "status": "Every room solved across sessions. An uninterrupted public traversal remains unverified."
+    },
+    "checks": [
+      "School, reload and return passed",
+      "Hints, keyboard, sound, state, phone layout, seed reset and repair passed",
+      "Context recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
+      "Recovered 100 1 of 5 map fragments — The",
+      "Recovered 200 2 of 5 map fragments — Eve",
+      "Recovered 300 3 of 5 map fragments — The",
+      "Recovered 400 4 of 5 map fragments — I t",
+      "Recovered 500 Home again · Endless map 2"
+    ],
+    "stillSignals": {
+      "active": 250,
+      "links": 250
+    },
+    "conditions": "Chromium, SwiftShader and software canvas against the live HTTPS origin through the trusted sandbox proxy. No local game files substituted. Chromium 143 on the sandbox CPU. The final segment used a single browser process with software compositing and a 192 MiB V8 old-space limit.",
+    "earlierRun": "Chromium targets terminated during live walks after 100 and 240 confirmed rooms. Checkpoint attempts reached depths 229 and 232 before further target losses. One diagnostic reported killed, code 9. Root cause unknown. The two uninterrupted local runs used identical runtime files.",
+    "sampledHeapMiB": [
+      32,
+      54,
+      49,
+      54,
+      50,
+      49,
+      32,
+      52,
+      53,
+      52,
+      34,
+      36,
+      35,
+      36,
+      52,
+      36,
+      56,
+      52,
+      55,
+      35,
+      54,
+      53,
+      35,
+      51
+    ]
+  }
 }
