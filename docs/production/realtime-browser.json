@@ -1,0 +1,262 @@
+{
+  "browser": "Chromium in the sandbox with SwiftShader WebGL2. Traversals use reduced motion, an 800\u00d7450 viewport and fresh storage.",
+  "profile": "crossing",
+  "source": "5152899c67010f58646c160f0e8cd7520ec98448",
+  "script": "test/journey.py",
+  "publicFiles": {
+    "site": "https://luminarylabs-publish.github.io/TheUnmappedHouse/",
+    "runtime": "5152899c67010f58646c160f0e8cd7520ec98448",
+    "files": 28,
+    "rootMatchesIndex": true,
+    "bytesIncludingRoot": 1163122
+  },
+  "compare": {
+    "home": {
+      "eye": "-1.120,2.120,6.280",
+      "frame": 1,
+      "mirror": 458,
+      "width": 960,
+      "rgb": -1439360053
+    },
+    "strafe": {
+      "eye": "-0.072,2.120,6.442",
+      "frame": 7,
+      "mirror": 381,
+      "width": 960,
+      "rgb": -824634759
+    },
+    "turn": {
+      "eye": "-0.072,2.120,6.442",
+      "frame": 12,
+      "mirror": -255,
+      "width": 960,
+      "rgb": 1399140219
+    },
+    "reset": {
+      "eye": "-1.120,2.120,6.280",
+      "frame": 14,
+      "mirror": 458,
+      "width": 960,
+      "rgb": -1439360053
+    },
+    "restore": {
+      "eye": "-1.120,2.120,6.280",
+      "frame": 15,
+      "mirror": 458,
+      "width": 960,
+      "rgb": -1439360053
+    },
+    "solved": true,
+    "errors": []
+  },
+  "sides": [
+    {
+      "room": 0,
+      "entrance": [
+        "-1.120,2.120,6.280",
+        1,
+        960,
+        543
+      ],
+      "walk": [
+        "-2.398,2.120,4.429",
+        12,
+        960,
+        268
+      ],
+      "errors": []
+    },
+    {
+      "room": 20,
+      "entrance": [
+        "0.160,1.870,5.840",
+        1,
+        960,
+        619
+      ],
+      "walk": [
+        "-1.785,1.870,-1.043",
+        34,
+        960,
+        538
+      ],
+      "errors": []
+    }
+  ],
+  "pilot": [
+    "load 0.5382750789999591 [960, {'frame': '1', 'position': '-1.120,2.120,6.280', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'chamber', 'triangles': '26944'}]",
+    "Actual draws per second 21.42",
+    "elapsed 0 ms 239 median 16.7 fps 59.5 [960, {'frame': '95', 'position': '0.547,2.120,-1.576', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'chamber', 'triangles': '26944'}]",
+    "hit checks [['mirror', 609, 317, True], ['window', 405, 250, True], ['bookcase', 177, 354, True], ['journal', 312, 439, True], ['bed', 985, 455, True]]",
+    "solved 0",
+    "load 0.6308689389998108 [960, {'frame': '1', 'position': '0.160,1.870,5.840', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'arcade', 'triangles': '9204'}]",
+    "Actual draws per second 27.94",
+    "elapsed 20 ms 241 median 16.7 fps 60.0 [960, {'frame': '121', 'position': '0.020,1.870,-4.935', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'arcade', 'triangles': '9204'}]",
+    "hit checks [['mirror', 643, 331, True], ['window', 344, 288, True], ['locker', 891, 350, True], ['journal', 150, 474, True], ['bench', 1073, 510, True]]",
+    "solved 20"
+  ],
+  "rebuild": [
+    "0cc76082c0c2e50a46a8d38d5d6a4184d44ac7f96b8c6f36c825752e2822b704  src/vendor/nexusgl.js",
+    "../rebuilt.html 1129068",
+    "631914bea6d5c8744184303720563fa6d39cea40180194c3d81d87e5e2bd5287  ../rebuilt.html",
+    "Bedroom replay, entry, open and distractor passed",
+    "{\"distinctShellMeshes\":500,\"constructionFamilies\":25,\"meshesBuiltForRooms\":500,\"projectedTargets\":2500,\"minTriangles\":9204,\"maxTriangles\":91536,\"maxMeshes\":49,\"maxInstances\":1743}",
+    "100 cycles, 2000 complete family sets, 250 clue repairs and stale room rejection passed"
+  ],
+  "releasePerf": [
+    "load 4.6269433819998085 [960, {'frame': '1', 'position': '-1.120,2.120,6.280', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'four-poster', 'triangles': '27972'}]",
+    "Actual draws per second 22.56",
+    "elapsed 0 ms 225 median 16.7 fps 56.0 [960, {'frame': '97', 'position': '0.489,2.120,-1.594', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'four-poster', 'triangles': '27972'}]",
+    "hit checks [['mirror', 610, 317, True], ['window', 406, 250, True], ['bookcase', 177, 354, True], ['journal', 312, 439, True], ['bed', 986, 455, True]]",
+    "solved 0",
+    "load 0.6441610599995329 [960, {'frame': '1', 'position': '0.160,1.870,5.840', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'arcade', 'triangles': '9204'}]",
+    "Actual draws per second 41.91",
+    "elapsed 20 ms 241 median 16.7 fps 60.0 [960, {'frame': '175', 'position': '0.020,1.870,-4.891', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'arcade', 'triangles': '9204'}]",
+    "hit checks [['mirror', 643, 331, True], ['window', 344, 288, True], ['locker', 891, 350, True], ['journal', 150, 474, True], ['bench', 1073, 510, True]]",
+    "solved 20"
+  ],
+  "local": {
+    "campaign": "01a2b11acf7f6967c6ae0d466ba6065a56377626745b1b26d8cd36c3913085d0",
+    "result": {
+      "rooms": 500,
+      "uniqueFrames": 500,
+      "renderer": "NexusGL",
+      "raster": "WebGL2",
+      "gpu": "4809a6e693748530d575c80b608c2d293e0e2fa9d380fd42ab49be3d45f70bd1",
+      "elapsed": 247.1,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    },
+    "milestones": [
+      "GPU surface 4809a6e693748530d575c80b608c2d293e0e2fa9d380fd42ab49be3d45f70bd1",
+      "1 rendered and solved 1.2 s",
+      "2 rendered and solved 2.0 s",
+      "3 rendered and solved 2.8 s",
+      "4 rendered and solved 3.4 s",
+      "5 rendered and solved 4.4 s",
+      "25 rendered and solved 19.0 s",
+      "50 rendered and solved 35.5 s",
+      "75 rendered and solved 52.0 s",
+      "100 rendered and solved 66.5 s",
+      "125 rendered and solved 79.0 s",
+      "150 rendered and solved 96.4 s",
+      "175 rendered and solved 109.3 s",
+      "200 rendered and solved 123.7 s",
+      "225 rendered and solved 137.8 s",
+      "250 rendered and solved 147.7 s",
+      "275 rendered and solved 157.7 s",
+      "300 rendered and solved 166.3 s",
+      "325 rendered and solved 175.2 s",
+      "350 rendered and solved 186.3 s",
+      "375 rendered and solved 197.1 s",
+      "400 rendered and solved 205.7 s",
+      "425 rendered and solved 215.9 s",
+      "450 rendered and solved 226.3 s",
+      "475 rendered and solved 237.7 s",
+      "500 rendered and solved 247.0 s"
+    ]
+  },
+  "live": {
+    "campaign": "01a2b11acf7f6967c6ae0d466ba6065a56377626745b1b26d8cd36c3913085d0",
+    "result": {
+      "rooms": 500,
+      "uniqueFrames": 500,
+      "renderer": "NexusGL",
+      "raster": "WebGL2",
+      "gpu": "4809a6e693748530d575c80b608c2d293e0e2fa9d380fd42ab49be3d45f70bd1",
+      "elapsed": 386.1,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    },
+    "milestones": [
+      "GPU surface 4809a6e693748530d575c80b608c2d293e0e2fa9d380fd42ab49be3d45f70bd1",
+      "1 rendered and solved 1.6 s",
+      "2 rendered and solved 2.4 s",
+      "3 rendered and solved 3.1 s",
+      "4 rendered and solved 4.1 s",
+      "5 rendered and solved 4.9 s",
+      "25 rendered and solved 24.5 s",
+      "50 rendered and solved 58.6 s",
+      "75 rendered and solved 87.0 s",
+      "100 rendered and solved 116.5 s",
+      "125 rendered and solved 146.1 s",
+      "150 rendered and solved 166.4 s",
+      "175 rendered and solved 190.8 s",
+      "200 rendered and solved 205.8 s",
+      "225 rendered and solved 219.3 s",
+      "250 rendered and solved 233.9 s",
+      "275 rendered and solved 248.8 s",
+      "300 rendered and solved 266.0 s",
+      "325 rendered and solved 283.0 s",
+      "350 rendered and solved 298.4 s",
+      "375 rendered and solved 312.4 s",
+      "400 rendered and solved 327.0 s",
+      "425 rendered and solved 344.4 s",
+      "450 rendered and solved 358.4 s",
+      "475 rendered and solved 373.8 s",
+      "500 rendered and solved 386.1 s"
+    ]
+  },
+  "priorCandidate": {
+    "revision": "b7f897ed18b41988bc75a15e8662e11bb97ba42f",
+    "local": {
+      "rooms": 500,
+      "uniqueFrames": 500,
+      "renderer": "NexusGL",
+      "raster": "WebGL2",
+      "elapsed": 456.0,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    },
+    "live": {
+      "rooms": 500,
+      "uniqueFrames": 500,
+      "renderer": "NexusGL",
+      "raster": "WebGL2",
+      "elapsed": 433.6,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    },
+    "finding": "Campaign passed. The optional untextured school needed explicit depth sampler separation. Both complete 500-room routes were rerun with the patch."
+  },
+  "specialists": {
+    "controls2": [
+      "School, reload and return passed",
+      "Hints, keyboard, sound, state, phone layout, seed reset and repair passed"
+    ],
+    "continuity": [
+      "100 cycles, 2000 complete family sets, 250 clue repairs and stale room rejection passed",
+      "100 cycles, 2000 complete family sets, 250 clue repairs and stale room rejection passed"
+    ],
+    "anomalies": [
+      "{'active': 250, 'links': 250}"
+    ],
+    "chapters": [
+      "Recovered 100 1 of 5 map fragments \u2014 The",
+      "Recovered 200 2 of 5 map fragments \u2014 Eve",
+      "Recovered 300 3 of 5 map fragments \u2014 The",
+      "Recovered 400 4 of 5 map fragments \u2014 I t",
+      "Recovered 500 Home again \u00b7 Endless map 2"
+    ],
+    "freshmigrate": [
+      "Original save restored mid-clue at 244, volume 38%, mirror solved, advanced ROOM 245 / STATION"
+    ],
+    "freshrecovery": [
+      "Simulated presentation recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed"
+    ],
+    "stage-fixed": [
+      "[{'frame': '1', 'position': '0.000,2.250,8.200', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'library-blank-map', 'triangles': '4188'}, 0, 221]",
+      "[{'frame': '9', 'position': '0.000,2.250,6.301', 'renderer': 'NexusGL', 'delivery': 'webgl2', 'shape': 'library-blank-map', 'triangles': '4188'}, 0, 239]"
+    ],
+    "portable-recovery": [
+      "Simulated presentation recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
+      "Standalone prologue and return passed"
+    ],
+    "public-bedroom": [
+      "{\"home\": {\"eye\": \"-1.120,2.120,6.280\", \"frame\": 1, \"mirror\": 457, \"width\": 960, \"rgb\": 1732515719}, \"strafe\": {\"eye\": \"-0.273,2.120,6.411\", \"frame\": 6, \"mirror\": 396, \"width\": 960, \"rgb\": -1951354679}, \"turn\": {\"eye\": \"-0.273,2.120,6.411\", \"frame\": 17, \"mirror\": 47, \"width\": 960, \"rgb\": 1814125115}, \"reset\": {\"eye\": \"-1.120,2.120,6.280\", \"frame\": 19, \"mirror\": 457, \"width\": 960, \"rgb\": 1732515719}, \"restore\": {\"eye\": \"-1.120,2.120,6.280\", \"frame\": 20, \"mirror\": 457, \"width\": 960, \"rgb\": 1732515719}, \"solved\": true, \"errors\": []}"
+    ],
+    "touch": [
+      "{\"start\": {\"position\": \"-1.120,2.120,6.280\", \"mirror\": 165}, \"walk\": {\"position\": \"-0.904,2.120,4.883\", \"mirror\": 160}, \"drag\": {\"position\": \"-0.904,2.120,4.883\", \"mirror\": 36}, \"advanced\": true, \"errors\": []}"
+    ]
+  }
+}
