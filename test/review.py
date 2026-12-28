@@ -24,9 +24,17 @@ with sync_playwright() as p:
         args=["--no-sandbox","--disable-accelerated-2d-canvas"]+(["--disable-webgl"] if name=="P4" else ["--enable-unsafe-swiftshader","--use-angle=swiftshader"]))
     page = browser.new_page(viewport=viewport, has_touch=True, reduced_motion="reduce" if mode != 3 else "no-preference")
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda e: errors.append(e.text[:200]) if e.type == "error" else None)
+    page.on("console", lambda e: errors.append(e.text[:200]) if e.type == "error" or "GL_INVALID" in e.text or "WebGL: INVALID" in e.text else None)
     page.set_default_timeout(45000)
     def capture(key):
+        # Wait for a presented world. The GPU can still be rendering after submission.
+        page.wait_for_function("""()=>{
+          const c=document.createElement('canvas'),a=document.querySelector('#stage canvas, #world')
+          c.width=48;c.height=27
+          const t=c.getContext('2d');t.drawImage(a,0,0,48,27)
+          return t.getImageData(0,0,48,27).data.some((v,i)=>i%4!==3&&v>96)
+        }""")
+        page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))")
         page.screenshot(path=path / (key + ".png"))
         frames.append(key)
     def action(locator):

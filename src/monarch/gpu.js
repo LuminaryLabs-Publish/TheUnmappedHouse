@@ -145,6 +145,8 @@ function pipeline(gl,fragment){
 export function gpu(gl){
  const full=pipeline(gl,surface),fast=pipeline(gl,movingSurface),depth=pipeline(gl,caster)
  const side=768,atlas=gl.createTexture(),target=gl.createFramebuffer()
+ // A depth comparison texture must never also be the default colour sampler.
+ gl.activeTexture(gl.TEXTURE1)
  gl.bindTexture(gl.TEXTURE_2D,atlas)
  gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,side,side)
  const set=(name,value)=>gl.texParameteri(gl.TEXTURE_2D,name,value)
@@ -171,6 +173,7 @@ export function gpu(gl){
   release.forEach(fn=>fn());release=[];groups=[]
   const tex=new Map(),batches=new Map()
   gl.activeTexture(gl.TEXTURE0)
+  gl.bindTexture(gl.TEXTURE_2D,null)
   for(const {id,kind,data} of resources.values())if(kind==='texture'){
    const t=gl.createTexture();tex.set(id,t);release.push(()=>gl.deleteTexture(t))
    gl.bindTexture(gl.TEXTURE_2D,t)
@@ -219,7 +222,13 @@ export function gpu(gl){
   gl.bindVertexArray(null)
  }
  return {
-  configure(env){environment=env},
+  configure(env){
+   // Clear unused contact shadows between scenes, including rooms with no props.
+   const feet=new Float32Array(16).fill(-1000)
+   feet.set(env.feet.subarray(0,16))
+   environment=env
+   environment.feet=feet
+  },
   tick(t){seconds=t},
   submit(packet){
    const {frame,resources,draws}=packet,{view}=frame,main=frame.width<=480?fast:full
