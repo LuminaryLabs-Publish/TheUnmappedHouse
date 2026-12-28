@@ -1,5 +1,8 @@
 # Release audit register
 
+> Historical record for the earlier renderer. See [the NexusGL release](nexusgl.md) for current evidence.
+
+
 [Production decisions](spine.jsonl) · [Reproduction steps](verification.md) · [Browser runs](browser.json) · [Release identity](release.json)
 
 **Deployed. All rooms covered across sessions.** [Play the game](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Deployment](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52188774715) · [Public browser results](browser.json)

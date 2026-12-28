@@ -1,0 +1,144 @@
+{
+  "browser": "Chromium 143, Playwright, WebGL disabled for both 500-room traversals",
+  "viewport": [
+    800,
+    450
+  ],
+  "seed": "crossing",
+  "reducedMotion": true,
+  "script": "test/journey.py",
+  "campaignInputs": "SHA-256 over sorted JSON of the runtime file digests for index.html, src/monarch, src/vendor, src/story-data.js and factories. The school UI changed independently at ac5f372.",
+  "publicFiles": {
+    "site": "https://luminarylabs-publish.github.io/TheUnmappedHouse/",
+    "runtime": "ac5f372bf76f056e59ea8d46b43245cc5f3ef06c",
+    "files": 25,
+    "rootMatchesIndex": true,
+    "bytesIncludingRoot": 1128108
+  },
+  "compare": {
+    "timesMs": [
+      1330,
+      755,
+      803,
+      815,
+      696,
+      616
+    ],
+    "afterDirectRenderWaitMs": 614.9,
+    "untouched": true,
+    "changed": 1303125,
+    "meanChannelDifference": 0,
+    "heapBytes": 75890688,
+    "delivery": "worker",
+    "renderer": "NexusGL",
+    "triangles": 25556,
+    "sameProjection": true
+  },
+  "local": {
+    "startedOn": "local candidate verified against b81f9e0",
+    "campaign": "9ab577f73da1bc3bff0b5eac5d2fdbb0e3fa5f349903770a918fa3b5b65cae0b",
+    "result": {
+      "rooms": 500,
+      "uniqueFrames": 500,
+      "renderer": "NexusGL",
+      "elapsed": 388.6,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    },
+    "milestones": [
+      "1 rendered and solved 0.7 s",
+      "2 rendered and solved 1.3 s",
+      "3 rendered and solved 2.0 s",
+      "4 rendered and solved 2.7 s",
+      "5 rendered and solved 3.4 s",
+      "25 rendered and solved 19.2 s",
+      "50 rendered and solved 38.0 s",
+      "75 rendered and solved 52.8 s",
+      "100 rendered and solved 67.8 s",
+      "125 rendered and solved 85.2 s",
+      "150 rendered and solved 100.3 s",
+      "175 rendered and solved 118.2 s",
+      "200 rendered and solved 137.1 s",
+      "225 rendered and solved 164.5 s",
+      "250 rendered and solved 187.1 s",
+      "275 rendered and solved 207.0 s",
+      "300 rendered and solved 225.4 s",
+      "325 rendered and solved 241.9 s",
+      "350 rendered and solved 259.3 s",
+      "375 rendered and solved 276.9 s",
+      "400 rendered and solved 294.9 s",
+      "425 rendered and solved 315.5 s",
+      "450 rendered and solved 342.1 s",
+      "475 rendered and solved 366.3 s",
+      "500 rendered and solved 388.6 s"
+    ]
+  },
+  "live": {
+    "startedOn": "Pages from b81f9e0",
+    "campaign": "9ab577f73da1bc3bff0b5eac5d2fdbb0e3fa5f349903770a918fa3b5b65cae0b",
+    "result": {
+      "rooms": 500,
+      "uniqueFrames": 500,
+      "renderer": "NexusGL",
+      "elapsed": 416.5,
+      "next": "ROOM 501 / AT HOME",
+      "errors": []
+    },
+    "milestones": [
+      "1 rendered and solved 0.4 s",
+      "2 rendered and solved 1.0 s",
+      "3 rendered and solved 1.7 s",
+      "4 rendered and solved 2.5 s",
+      "5 rendered and solved 3.4 s",
+      "25 rendered and solved 16.5 s",
+      "50 rendered and solved 35.9 s",
+      "75 rendered and solved 53.9 s",
+      "100 rendered and solved 74.3 s",
+      "125 rendered and solved 99.9 s",
+      "150 rendered and solved 123.0 s",
+      "175 rendered and solved 147.8 s",
+      "200 rendered and solved 166.8 s",
+      "225 rendered and solved 185.3 s",
+      "250 rendered and solved 203.2 s",
+      "275 rendered and solved 221.4 s",
+      "300 rendered and solved 241.9 s",
+      "325 rendered and solved 262.9 s",
+      "350 rendered and solved 283.4 s",
+      "375 rendered and solved 305.4 s",
+      "400 rendered and solved 328.6 s",
+      "425 rendered and solved 355.7 s",
+      "450 rendered and solved 377.7 s",
+      "475 rendered and solved 399.0 s",
+      "500 rendered and solved 416.5 s"
+    ]
+  },
+  "specialists": {
+    "continuity": [
+      "100 cycles, 2000 complete family sets, 250 clue repairs and stale room rejection passed"
+    ],
+    "controls": [
+      "School, reload and return passed",
+      "Hints, keyboard, sound, state, phone layout, seed reset and repair passed"
+    ],
+    "chapters": [
+      "Recovered 100 1 of 5 map fragments \u2014 The",
+      "Recovered 200 2 of 5 map fragments \u2014 Eve",
+      "Recovered 300 3 of 5 map fragments \u2014 The",
+      "Recovered 400 4 of 5 map fragments \u2014 I t",
+      "Recovered 500 Home again \u00b7 Endless map 2"
+    ],
+    "anomalies": [
+      "{'active': 250, 'links': 250}"
+    ],
+    "recovery": [
+      "Simulated presentation recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed"
+    ],
+    "compact": [
+      "Simulated presentation recovery, volume, motion, touch, incorrect and correct targets, resume, transition passed",
+      "Standalone prologue and return passed"
+    ],
+    "migrate": [
+      "Original save restored mid-clue at 244, volume 38%, mirror solved, advanced ROOM 245 / STATION"
+    ]
+  }
+}

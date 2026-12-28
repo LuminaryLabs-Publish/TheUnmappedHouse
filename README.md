@@ -1,6 +1,6 @@
 # The Unmapped House
 
-[Play The Unmapped House on GitHub Pages](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Release checks](docs/production/audits.md)
+[Play The Unmapped House on GitHub Pages](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [NexusGL release checks](docs/production/nexusgl.md)
 
 Nara finds a blank square on a school map. The only way home is to find what doesn't belong in each room. Select it and follow its response. On the first visit the mirror opens directly. Later, the clues get less explicit. Enter the open mirror to continue. Five fragments tell the story, and after the attic the house reshuffles indefinitely.
 
@@ -14,4 +14,4 @@ Run `npm run serve` and open http://localhost:8080/ in a browser with WebAssembl
 - Run `npm test` under Node 24 for the 10,000 seed suite. With Python Playwright and Chromium installed and the server running, use `GAME_URL=http://localhost:8080/ python test/journey.py` for the browser traversal. Set CHROME to override the executable. An optional positional count limits the traversal.
 - Run `node test/geometry.mjs` to build all rooms and project the targets without a graphics driver. Browser suites in `test` cover school-to-house continuity, settings, all anomaly combinations and every chapter boundary. Use the same GAME_URL and CHROME options as the journey test.
 - With esbuild 0.25.12 installed, run `node tools/offline.mjs The-Unmapped-House.html` to embed the same campaign, school prologue, procedural art, license and factories in one file. Choose an unused output path. Open that file directly in a modern browser. Local save availability can vary by browser when opened as a file.
-- See [production records](docs/production/spine.jsonl) for checks, outcomes and publication status. A push to main triggers the existing Pages workflow. A successful deployment requires a configured Pages site.
+- See [production records](docs/production/nexusgl.jsonl) for checks, outcomes and publication status. A push to main triggers the existing Pages workflow. A successful deployment requires a configured Pages site.

@@ -1,5 +1,8 @@
 # The Unmapped House · Release verification
 
+> Historical record for the earlier renderer. See [the NexusGL release](nexusgl.md) for current evidence.
+
+
 ## What the player does
 
 Nara finds a hole in a school map. A bedroom mirror shows a door behind her where there is only a wall. Selecting it teaches the player to follow impossible details. In the next scene a second object answers the first. Incorrect inspections preserve progress and offer observations. Five map fragments lead back to the family home. The last attic room opens a fresh cycle. There is no timer or death state.

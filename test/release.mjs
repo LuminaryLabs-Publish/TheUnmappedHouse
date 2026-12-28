@@ -15,26 +15,47 @@ for(let i=0;i<stages.length;i++){
  assert.equal(stages[i].use,'house.'+stages[i].id)
  assert.equal(stages[i].bind.data,(i?stages[i-1].id:'input')+'.data')
 }
-const records=readFileSync('docs/production/spine.jsonl','utf8').trim().split('\n').map(line=>JSON.parse(line))
-const reviews=records.filter(r=>r.review)
-assert.deepEqual(reviews.map(r=>r.review),['P1','P2','P3','P4','P5'])
-const register=readFileSync('docs/production/audits.md','utf8').split(/^## A[123] · /m).slice(1)
-assert.equal(register.length,3)
-assert.deepEqual(records.filter(r=>r.audit).map(r=>r.audit),['A1','A2','A3'])
-for(const section of register){
- const decisions=[...section.matchAll(/^\| (\d\d) [^|\n]+ \| [^|\n]+ \|$/gm)].map(m=>Number(m[1]))
- assert.deepEqual(decisions,Array.from({length:15},(_,i)=>i+1))
-}
-const runs=JSON.parse(readFileSync('docs/production/browser.json','utf8'))
-for(const key of ['campaign','release']){
- const {result}=runs[key]
- assert.equal(result.rooms,500)
- assert.match(result.next,/^ROOM 501 /)
+// A historic render pass cannot satisfy this renderer's release checks.
+const read=name=>readFileSync('docs/production/'+name,'utf8')
+const records=read('nexusgl.jsonl').trim().split('\n').map(line=>JSON.parse(line))
+const reviews=records.filter(r=>/^P\d+$/.test(r.stage))
+const audits=records.filter(r=>/^A\d+$/.test(r.stage))
+assert.deepEqual(reviews.map(r=>r.stage),['P1','P2','P3','P4','P5'])
+assert.deepEqual(audits.map(r=>r.stage),['A1','A2','A3'])
+for(const entry of [...reviews,...audits]){
+ for(const field of ['from','issue','plan','changes','checks','next'])assert(entry[field],entry.stage+' '+field)
+ const result=entry.result
+ assert.equal(result.review,entry.stage)
+ assert.equal(result.schoolClues,9)
+ assert.equal(result.records.length,6)
+ assert.equal(result.returnRoom,501)
  assert.deepEqual(result.errors,[])
 }
-assert.equal(runs.release.revision,expected.source)
-for(const [i,r] of reviews.entries()){
- assert.equal(r.review,'P'+(i+1))
- for(const field of ['from','issue','changes','checks','next'])assert(r[field])
+const blocks=read('nexusgl.md').split(/^## A[123] · /m).slice(1)
+assert.equal(blocks.length,3)
+for(const block of blocks){
+ const rows=[...block.matchAll(/^\| (\d\d) [^|\n]+ \| [^|\n]+ \|$/gm)].map(m=>Number(m[1]))
+ assert.deepEqual(rows,Array.from({length:15},(_,i)=>i+1))
 }
-console.log('Release hashes, ten stages, five reviews, two browser traversals and 45 audit decisions confirmed. Live status is separate.')
+const runs=JSON.parse(read('nexusgl-browser.json'))
+const assets=files.filter(p=>/^(src\/(monarch|vendor)\/|factories\/|src\/story-data.js$|index.html$)/.test(p))
+const campaign=Object.fromEntries(assets.map(p=>[p,digest(p)]))
+assert.equal(createHash('sha256').update(JSON.stringify(campaign)).digest('hex'),expected.campaign)
+for(const run of [runs.local,runs.live]){
+ assert.equal(run.campaign,expected.campaign)
+ assert.equal(run.result.rooms,500)
+ assert.equal(run.result.uniqueFrames,500)
+ assert.equal(run.result.renderer,'NexusGL')
+ assert.match(run.result.next,/^ROOM 501 /)
+ assert.deepEqual(run.result.errors,[])
+}
+assert.equal(runs.publicFiles.runtime,expected.source)
+assert.equal(runs.publicFiles.files,files.filter(p=>!p.startsWith('.github/')).length)
+assert(runs.publicFiles.rootMatchesIndex)
+assert.equal(runs.compare.sameProjection,true)
+assert(runs.compare.meanChannelDifference<1)
+assert.equal(JSON.parse(read('geometry.json')).projectedTargets,2500)
+assert.equal(JSON.parse(read('seeds.json')).uniqueSeeds,10000)
+for(const p of files.filter(p=>p.startsWith('src/')&&p.endsWith('.js')))
+ assert.doesNotMatch(readFileSync(p,'utf8'),/WebGLRenderer|vendor\/webgl\.js|THREE\./)
+console.log('Runtime hashes, factory stages, five reviews, 45 audit decisions and both 500-room NexusGL traversals verified against the saved evidence. Run test/pages.py to check the live bytes again.')
