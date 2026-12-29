@@ -138,21 +138,21 @@
    "step": 14,
    "area": "Deployment",
    "candidate": "ca8c12f59178729762e9cb2282d5740bdd1f706351560da980249213693ad42f",
-   "disposition": "pending release check",
-   "decision": "Prior served bytes matched the first published candidate. Verify the current candidate again after the release commit.",
-   "evidence": "bedside-pass-01.json",
+   "disposition": "verified at release",
+   "decision": "The served build matched the release SHA-256. Completed five journeys and reached Room 021 in the public build via the clock route first.",
+   "evidence": "bedside-public.json",
    "correction": "Preserve the verified baseline",
-   "recheck": "bedside-pass-08.json"
+   "recheck": "bedside-release.json"
   },
   {
    "step": 15,
    "area": "Three audits",
    "candidate": "ca8c12f59178729762e9cb2282d5740bdd1f706351560da980249213693ad42f",
-   "disposition": "pending release check",
-   "decision": "Ran all fifteen decisions in this audit and verified the preceding audit records. The register stays open until publication parity is known.",
-   "evidence": "bedside-pass-08.json",
+   "disposition": "recorded",
+   "decision": "Verified all three fifteen-step registers, the five production reviews and ten source receipts. See the explicit limitations.",
+   "evidence": "bedside-release.json",
    "correction": "Preserve the verified baseline",
-   "recheck": "bedside-pass-08.json"
+   "recheck": "bedside-release.json"
   }
  ]
 }

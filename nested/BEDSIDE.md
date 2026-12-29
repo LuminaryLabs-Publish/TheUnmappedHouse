@@ -47,3 +47,9 @@ The [browser playthrough](evidence/bedside-final-run.json) used the notebook and
 
 The GLBs are static snapshots, in metres, with world offsets only for inspection. The model generator omits hidden variants and captures one pose. These exports represent the two houses and eighteen regional places. Rooms 021–500 keep their existing story and room generators.
 
+
+## Published verification
+
+[Release record](evidence/bedside-release.json) · [Public playthrough](evidence/bedside-public.json) · [All 500 scene assemblies](evidence/bedside-geometry-release.json) · [Keyboard crossing](evidence/bedside-field-release.json)
+
+The public game matched the standalone SHA-256. A portrait session took the clock route first, checked saved progress and recovered tools, then reached Room 021 with the lamp. The local journey took the quilt route first and left the light at home. Both used assisted travel. Direct keyboard movement was exercised separately.

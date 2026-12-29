@@ -1,0 +1,27 @@
+{
+ "id": "Bedside delivery",
+ "candidate": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+ "mainGameCommit": "e8f2c36a9b3b3742f0d32824841c25a676b29c35",
+ "workflowBlob": "9461fdbeb8985b3a5d3b406e0c9238b8eeedf5f4",
+ "deployment": "https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52564125989",
+ "served": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+ "link": "https://luminarylabs-publish.github.io/TheUnmappedHouse/",
+ "evidence": [
+  "evidence/bedside-rebuild.json",
+  "evidence/bedside-release-views.json",
+  "evidence/bedside-final-run.json",
+  "evidence/bedside-public.json",
+  "evidence/bedside-geometry-release.json",
+  "evidence/bedside-field-release.json",
+  "evidence/bedside-routes.json",
+  "evidence/bedside-seeds.json",
+  "evidence/bedside-memory.json",
+  "evidence/bedside-frameprobe.json"
+ ],
+ "passes": 10,
+ "reviews": 5,
+ "audits": 3,
+ "decisions": 45,
+ "oneLine": "The public browser replay and local build match. Both choices of first outing reached the school. No workflow changes.",
+ "limitations": "Physical device performance, unaided first discovery, full manual traversal and a 20-hour play duration were not established. Software rendering was slow during turns. External kit drift remains isolated."
+}
