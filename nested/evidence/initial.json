@@ -1,0 +1,42 @@
+{
+  "source": "8c566b1cef72372919a2264290ffaa516c3282123511614f4fef76a72998a443",
+  "samples": [
+    {
+      "depth": 0,
+      "room": "The Rain Bedroom",
+      "triangles": 162804,
+      "layer": "Bedroom",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 30,
+      "mean": 70,
+      "prompts": 0,
+      "firstPaintMs": 12786
+    },
+    {
+      "depth": 1,
+      "room": "West Dormer",
+      "triangles": 162804,
+      "layer": "Bedroom",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 28,
+      "mean": 81,
+      "prompts": 0,
+      "firstPaintMs": 17791
+    },
+    {
+      "depth": 2,
+      "room": "June at Midnight",
+      "triangles": 66758,
+      "layer": "Bedroom",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 29,
+      "mean": 89,
+      "prompts": 0,
+      "firstPaintMs": 13137
+    }
+  ],
+  "errors": []
+}

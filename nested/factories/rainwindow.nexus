@@ -1,0 +1,7 @@
+{
+  "id":"house.rainWindow", "version":1,
+  "planes":["sky","distant roofs","middle roofs","near roofs","east tree","west tree","glass"],
+  "metres":[46,14,6.5,3.2,1.36,0.68,0],
+  "extent":[1280,1200],
+  "picture":[640,960]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a101b">
+<meta name="description" content="Follow one impossible detail through 500 illustrated rooms. A point-and-click mystery in the rain."><title>The Unmapped House</title>
+<link rel="stylesheet" href="./src/monarch/night.css"></head>
+<body>
+<main id="house">
+<header><div class="brand"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M5 46h38M10 45V20L24 6l14 14v25M15 46V23c0-13 18-13 18 0v23m-13 0V28a4 4 0 0 1 8 0v18M24 6V0M6 26v13m36-13v13M24 13v6m-3-3h6"/></svg><div>The Unmapped House <small id="number">Entering the house</small></div></div>
+<nav aria-label="Game controls">
+<button id="hint" title="Hint (H)" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M8 16v-2a6 6 0 1 1 8 0v2ZM9 19h6m-5 3h4M12 2V0M3 4l2 2m16-2-2 2M2 10H0m24 0h-2"/></svg></button>
+<button id="sound" title="Sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="muted" d="M16 9l6 6m-6 0 6-6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button id="book" title="Notebook (N)" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M3 4Q8 3 12 6q4-3 9-2v15q-4-1-9 2-4-3-9-2ZM12 6v15M6 8l3 1m-3 3 3 1m6-4 3-1"/></svg></button>
+</nav></header>
+<div id="view"><div id="lens"><canvas id="world"></canvas><canvas id="light" width="1600" height="900"></canvas><canvas id="air" width="1600" height="900"></canvas><div id="targets"></div></div></div>
+<div class="shade"></div>
+<div class="walk" aria-label="Camera controls">
+<button data-walk="KeyW" aria-label="Walk forward">↑</button><button data-walk="KeyS" aria-label="Walk back">↓</button>
+<button id="centre" title="Reset view (C)" aria-label="Reset view">⌖</button>
+<span>WASD to walk · Drag to look</span></div>
+<footer>
+<div class="rule"><i></i><span id="name">Somewhere in the rain</span><i></i></div>
+<div id="line" role="status">The house is taking shape…</div>
+<button id="pass" hidden>Step through <span>→</span></button>
+</footer>
+<dialog id="notes"><button id="close" aria-label="Close notebook">×</button>
+<p class="stamp">FIELD NOTES &nbsp; / &nbsp; NARA</p><h1>My notebook</h1><p id="history"></p><p id="map"></p><details id="fragments"><summary>Read the map fragments</summary><ol id="leaves"></ol></details><ol id="log"></ol>
+<p id="help">Find the one detail that breaks the rules. Follow it to the mirror. Drag to look around, use WASD or arrows to walk and turn, and scroll to zoom. Press C to reset the view. Select objects or use Tab and Enter. H offers a hint. N opens these notes.</p>
+<label><input id="motion" type="checkbox"> Reduce motion</label>
+<p><label>Sound level <input id="volume" type="range" min="0" max="100" value="75"></label></p>
+<form id="travel"><label for="seed">House seed</label><div><input id="seed" required maxlength="48" autocomplete="off"><button>Start new map</button></div></form>
+<p><a href="./prologue.html">Read the school prologue</a></p><p id="saved"></p><button id="credits">Credits</button><p id="staff" hidden>The Unmapped House by Luminary Labs. Nexus Engine (Monarch) with NexusGL. Original procedural room art and environmental sound. <a href="./src/vendor/NEXUS-LICENSE.txt">NexusEngine</a></p>
+</dialog></main>
+<script type="module" src="./src/monarch/play.js"></script>
+</body></html>

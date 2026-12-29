@@ -1,0 +1,86 @@
+{
+  "source": "8c566b1cef72372919a2264290ffaa516c3282123511614f4fef76a72998a443",
+  "engine": "0.0.7",
+  "seed": "p01",
+  "count": 1,
+  "rooms": 500,
+  "complete": 499,
+  "exitPairs": 499,
+  "wrong": 143,
+  "restored": 985,
+  "attempts": 3766,
+  "distinctKeys": 500,
+  "sections": {
+    "The bedside country": 20,
+    "After the bell": 20,
+    "The missing wing": 20,
+    "Weather indoors": 20,
+    "The map lesson": 20,
+    "The warm waterline": 20,
+    "Houses under glass": 20,
+    "The winter garden": 20,
+    "Closing shops": 20,
+    "Someone kept a seat": 20,
+    "The answering keys": 20,
+    "Rain on the radio": 20,
+    "Small repairs": 20,
+    "The unfinished stitch": 20,
+    "The other hand": 20,
+    "Portraits after hours": 20,
+    "The quiet afternoon": 20,
+    "A spoonful of rain": 20,
+    "The erased address": 20,
+    "The promise": 20,
+    "The sky under the roof": 20,
+    "Three minutes before tea": 20,
+    "The last local": 20,
+    "The evening hush": 20,
+    "The house on the desk": 20
+  },
+  "skills": {
+    "compare": 79,
+    "memory": 93,
+    "parallax": 84,
+    "sequence": 83,
+    "remember": 6,
+    "align": 70,
+    "isolate": 77,
+    "cause": 6,
+    "home": 1
+  },
+  "acts": [
+    [
+      0,
+      100,
+      "Office Hours",
+      4
+    ],
+    [
+      0,
+      200,
+      "Good Company",
+      4
+    ],
+    [
+      0,
+      300,
+      "Open Studio",
+      4
+    ],
+    [
+      0,
+      400,
+      "The Old Promise",
+      4
+    ],
+    [
+      0,
+      500,
+      "The Way Home",
+      4
+    ]
+  ],
+  "coverage": [
+    "6ce916e2ffed8a21e1c21f4b5857920d329bccd27a96ef4be741d0c6a5ae5cdc"
+  ]
+}

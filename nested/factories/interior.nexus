@@ -1,0 +1,218 @@
+{
+  "id": "house.interiors",
+  "version": 1,
+  "scope": 500,
+  "craft": {
+    "oak": "#64352a@wood",
+    "walnut": "#482a21@wood",
+    "edge": "#b26e43@wood",
+    "maple": "#935437@wood",
+    "brass": "#d2a260@brass",
+    "cream": "#f2deae@paper",
+    "green": "#3d625f@paint",
+    "blue": "#264051@cloth",
+    "pearl": "#ede6c8@porcelain"
+  },
+  "sections": [
+    [
+      "Bedroom",
+      "#2b5256",
+      "#c98a6b",
+      "pressed flowers",
+      "Leave the lamp on",
+      "poppy"
+    ],
+    [
+      "School",
+      "#375568",
+      "#ca8849",
+      "ink pot and pencils",
+      "I kept your first letter.",
+      "ink"
+    ],
+    [
+      "Library",
+      "#633b38",
+      "#bf8e4a",
+      "clothbound dictionary",
+      "Page thirty, by the fold.",
+      "books"
+    ],
+    [
+      "Service wing",
+      "#395255",
+      "#aa713b",
+      "shaded hurricane lamp",
+      "The lamp has fresh oil.",
+      "lamp"
+    ],
+    [
+      "Study",
+      "#35504c",
+      "#b9724c",
+      "terrestrial globe",
+      "I traced our street.",
+      "globe"
+    ],
+    [
+      "Bathhouse",
+      "#2d6067",
+      "#c18b71",
+      "stack of folded linen",
+      "A towel by the stove.",
+      "linen"
+    ],
+    [
+      "Aquarium",
+      "#1e485c",
+      "#cc8464",
+      "little schooner",
+      "Count the lit windows.",
+      "ship"
+    ],
+    [
+      "Conservatory",
+      "#325849",
+      "#e6ab8c",
+      "pressed anemones",
+      "They flowered in winter.",
+      "vase"
+    ],
+    [
+      "Market",
+      "#7c3731",
+      "#ca924f",
+      "orchard basket",
+      "Two pears for the road.",
+      "fruit"
+    ],
+    [
+      "Parlours",
+      "#62455f",
+      "#aa6953",
+      "tea service",
+      "Still warm, if you hurry.",
+      "tea"
+    ],
+    [
+      "Recital wing",
+      "#462c41",
+      "#bd7245",
+      "brass metronome",
+      "I can hear you practising.",
+      "tempo"
+    ],
+    [
+      "Broadcast",
+      "#304658",
+      "#b4744a",
+      "walnut radio",
+      "Listen after the rain.",
+      "radio"
+    ],
+    [
+      "Workshops",
+      "#355450",
+      "#b47952",
+      "clock repair tray",
+      "One cog was missing.",
+      "cogs"
+    ],
+    [
+      "Textile mill",
+      "#533349",
+      "#d69275",
+      "sample book",
+      "The blue was your idea.",
+      "linen"
+    ],
+    [
+      "Studio",
+      "#415068",
+      "#c18864",
+      "watercolour brushes",
+      "You drew us twice.",
+      "ink"
+    ],
+    [
+      "Gallery",
+      "#694347",
+      "#d69355",
+      "enamel family frame",
+      "Look at our sleeves.",
+      "print"
+    ],
+    [
+      "Infirmary",
+      "#477063",
+      "#b57a71",
+      "wildflowers in a cup",
+      "Just a little rest.",
+      "vase"
+    ],
+    [
+      "Dispensary",
+      "#204542",
+      "#d39367",
+      "porcelain apothecary jars",
+      "Three drops by the fire.",
+      "jar"
+    ],
+    [
+      "Archives",
+      "#463b39",
+      "#b0865c",
+      "bundles of old letters",
+      "They all came back.",
+      "books"
+    ],
+    [
+      "Remembrance",
+      "#54405a",
+      "#cf9167",
+      "wedding photograph",
+      "I remember this day.",
+      "print"
+    ],
+    [
+      "Starlight",
+      "#1f365b",
+      "#d7a555",
+      "celestial globe",
+      "Our star is still there.",
+      "globe"
+    ],
+    [
+      "Clock tower",
+      "#394253",
+      "#d8aa5e",
+      "mahogany carriage clock",
+      "We have time.",
+      "clock"
+    ],
+    [
+      "Station",
+      "#2c4f4d",
+      "#b26750",
+      "leather case and ticket",
+      "Your seat by the glass.",
+      "case"
+    ],
+    [
+      "Chapel",
+      "#603646",
+      "#d2a26d",
+      "altar candles",
+      "A light for each of us.",
+      "candle"
+    ],
+    [
+      "Attic",
+      "#50412f",
+      "#ba6746",
+      "brass bedside light",
+      "I knew you would come.",
+      "lamp"
+    ]
+  ]
+}

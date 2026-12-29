@@ -1,0 +1,23 @@
+// Room-local metres keep fibres and microfacets at the authored texel density.
+// Each fragment has the same world-space clip, depth and light visibility.
+uniform vec3 nestFrame;
+uniform vec4 westLights[6], westFeet[4];
+float footing(vec2 q,vec2 b,float falloff){
+  return smoothstep(0.,falloff,length(max(abs(q)-b,vec2(0.))));
+}
+float fibre(vec3 p){
+  vec3 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(mix(noise(a),noise(a+vec3(1,0,0)),f.x),
+                 mix(noise(a+vec3(0,1,0)),noise(a+vec3(1,1,0)),f.x),f.y),
+             mix(mix(noise(a+vec3(0,0,1)),noise(a+vec3(1,0,1)),f.x),
+                 mix(noise(a+vec3(0,1,1)),noise(a+vec3(1)),f.x),f.y),f.z);
+}
+void main(){
+ if(P.z>portalLimit)discard;
+ bool west=layer.w>7.5;
+ float finishId=west?layer.w-8.:layer.w;
+ float objectScale=west?nestFrame.x:1.;
+ vec3 origin=west?vec3(houseX,nestFrame.y,nestFrame.z):vec3(0.);
+ vec3 coord=(P-origin)/objectScale;
+ vec3 ex=(eye-origin)/objectScale;
+ vec3 v=ex-coord;

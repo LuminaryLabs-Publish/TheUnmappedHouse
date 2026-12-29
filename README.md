@@ -1,6 +1,14 @@
 # The Unmapped House
 
-[Play The Unmapped House on GitHub Pages](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Real-time 3D evidence](docs/production/realtime.md)
+[Play the nested house](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Source and controls](nested/README.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
+
+Nara wakes to rain against the window. Inside a dresser in the corner, a row of lamps stretches farther than the house is wide. Walk closer. You can turn around at any time.
+
+This release uses the embedded Nexus Engine (Monarch) 0.0.7 and NexusGL. To rebuild the standalone entry point, run `python nested/build.py` and copy `nested/game.html` to `index.html`. The following notes cover the previous edition.
+
+## Earlier edition
+
+[Play the previous edition](classic.html) · [Real-time 3D evidence](docs/production/realtime.md)
 
 Nara finds a blank square on a school map. The only way home is to find what doesn't belong in each room. Select it and follow its response. On the first visit the mirror opens directly. Later, the clues get less explicit. Enter the open mirror to continue. Five fragments tell the story, and after the attic the house reshuffles indefinitely.
 
@@ -8,7 +16,7 @@ Use WASD to walk or strafe, drag to look around, and scroll to zoom. Arrow keys 
 
 Run `npm run serve` and open http://localhost:8080/ in a browser with WebAssembly and Web Crypto. Use WebGL2 for the full lighting and movement path. On software graphics the game uses fewer pixels while moving and restores the detailed view at rest. The bundled WASM renderer also allows inspection and movement if WebGL2 is unavailable.
 
-## Making a room
+### Making a room
 
 - The notebook links to the three original school scenes. Their separate local save is preserved.
 - The ten stages in `factories/room.nexus` run through Nexus Engine (Monarch) Sequence. Edit the source plans in `src/monarch/catalog.js`, constrained anchors and named streams in `house.js`, geometry in `props.js` and `stage.js`, finishes in `textures.js`, and moving anomalies in `haunt.js`. Keep plan order stable for saved journeys.
@@ -21,3 +29,4 @@ Run `npm run serve` and open http://localhost:8080/ in a browser with WebAssembl
 - For the two pilots, run `python test/spatial.py` with CAPTURES set to an existing directory. Run `python test/bedroom.py` for movement, reprojection, WebGL loss and recovery. Use `node test/course.mjs P1` and `python test/review.py P1` for a full logic route and browser checkpoints on its matching seed. The labels P1–P5 and A1–A3 identify the review profiles.
 - With esbuild 0.25.12 installed, run `node tools/offline.mjs The-Unmapped-House.html` to embed the same campaign, school prologue, procedural art, license and factories in one file. Choose an unused output path. Open that file directly in a modern browser. Local save availability can vary by browser when opened as a file.
 - See [production records](docs/production/realtime.jsonl) for checks, outcomes and publication status. A push to main triggers the existing Pages workflow. A successful deployment requires a configured Pages site.
+

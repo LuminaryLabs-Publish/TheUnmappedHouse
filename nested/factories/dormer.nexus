@@ -1,0 +1,19 @@
+{
+  "id": "house.nestedInterior",
+  "version": 2,
+  "rooms": [
+    0,
+    1
+  ],
+  "lip": 2.1,
+  "depth": 1.28,
+  "scale": 0.096,
+  "width": 1.12,
+  "reach": 0.5,
+  "floor": 0.048,
+  "height": 1.66,
+  "entranceZ": 31.36,
+  "spawnZ": 3.84,
+  "eye": 0.20736,
+  "walkingRadius": 0.196
+}
