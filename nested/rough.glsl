@@ -4,10 +4,11 @@
    vec3 wind=vec3(noise(floor(coord.zyx*228.)),noise(floor(coord.yxz*131.)),grain)-.5;
    if(finishId==1.){
      vec3 axis=abs(n.y)>.65?coord.zyx:coord.yxz;
+     if(textured==1)axis=vec3(st.y*.32,st.x*1.28,0.);
      float band=axis.x*98.+1.35*sin(axis.y*5.+axis.z*2.)+.63*sin(axis.y*13.+axis.x*8.);
      float swirl=fibre(axis*vec3(18.,1.4,3.))*5.;
      float fibres=sin(band+swirl)+.33*sin(band*3.32+swirl);
-     float line=mix(.16,fine,.94)*fibres;
+     float line=fine*fibres;
      base*=vec3(1.)+line*vec3(.056,.075,.089);
      roughNoise+=line*.032;
      wind+=(abs(n.y)>.65?vec3(0.,0.,1.):vec3(0.,1.,0.))*line*.42;
@@ -21,7 +22,8 @@
      wind.y+=.7*sin(450.*coord.y+6.*coord.x);
      roughNoise+=.04*fine*wind.y;
    }
-   rough=clamp(rough+roughNoise,.18,.985);
+   float curvature=min(.14,.22*(dot(dFdx(n),dFdx(n))+dot(dFdy(n),dFdy(n))));
+   rough=clamp(sqrt(pow(max(.02,rough+roughNoise*fine),2.)+curvature),.195,.985);
    n=normalize(n+wind*layer.z*fine);
    float bias=.00045+.00066*(1.-max(0.,dot(n,key)));
    vec3 sp=((west?smallClip:shadeClip)*vec4((west?coord:P)+n*.014,1.)).xyz;
@@ -29,6 +31,9 @@
    float floorY=sat(coord.y*2.5);
    vec3 ambient=mix(vec3(.13,.086,.073),ceilingHue,n.y*.5+.5);
    float ao=1.;
+   vec2 uvGround=(coord.xz+vec2(22.,15.))/48.;
+   vec2 support=texture(ground,uvGround).rg;
+   ao*=mix(west?support.y:support.x,1.,smoothstep(.012,.24,coord.y));
    if(coord.y<.38){
      float ground=1.-smoothstep(.045,.38,coord.y);
      if(nestFrame.x==0.)for(int i=0;i<4;++i){
@@ -41,7 +46,7 @@
        float soft=1.;
        for(int j=0;j<20;++j){
          vec4 f=contacts[j];
-         if(all(lessThan(abs(pos-f.xy),f.zw+.41)))soft*=.47+.53*footing(pos-f.xy,f.zw*.91,.26);
+         if(all(lessThan(abs(pos-f.xy),f.zw+.41)))soft*=.61+.39*footing(pos-f.xy,f.zw*.91,.26);
        }
        soft*=.68+.32*smoothstep(.02,.24,min(abs(pos.y-5.55),abs(pos.y-7.45)));
        ao*=mix(1.,soft,ground);

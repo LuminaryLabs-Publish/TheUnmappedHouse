@@ -15,12 +15,28 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  }
  const finish=(name,fn)=>model(name,fn);
  function shade(x,y,z,r){
+   light(x+ax,y-.36*r,z+az,r>.3?67:r>.28?43:57);
+   // Bound silk shade with a rolled rim and twelve stitched ribs.
+   for(let i=0;i<12;i++){
+     const a=i*pi/6;
+     surface(x+ax,y,z+az,1,3,(u,v)=>{
+       const t=a+.018*(u-.5),rad=r*(1.009-.42*v);
+       return [rad*Math.sin(t),r*(v-.5)*.88,rad*Math.cos(t)]
+     },'#f6c686@cloth',null,i>0)
+   }
    P(x,y,z,r*.58,r,r*.88,'#ffbb6d',0,0,true,24);
    hoop(x,y-.44*r,z,r,.011);hoop(x,y+.44*r,z,r*.58,.008);glow(x,y-.41*r,z,.089)
  }
  function light(x,y,z,s=88){lights.push({point:[x,y,z],size:s,color:'#ffc779'})}
  function table(x,z,w,d,h=.8){
-   W(x,h-.04,z,w,.08,d);W(x,h-.14,z,w-.06,.13,d-.06,dark);
+   W(x,h-.04,z,w,.08,d);
+   W(x,h-.081,z,w+.008,.015,d+.008,dark);
+   W(x,h-.021,z,w+.004,.006,d+.004,gold);
+   for(const i of both)for(const j of both){
+     A(x+i*(w*.5-.077),h-.17,z+j*(d*.5-.022),.124,.137,.025,wood);
+     N(x+i*(w*.5-.077),h-.151,z+j*(d*.5-.006),.017,.017,.008,gold)
+   }
+   W(x,h-.14,z,w-.06,.13,d-.06,dark);
    for(const i of both)for(const j of both){
     let X=x+i*(w*.5-.08),D=z+j*(d*.5-.08);
     P(X,(h-.18)*.5,D,.044,.034,h-.18,wood);P(X,.066,D,.052,.052,.075,gold);
@@ -335,7 +351,9 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    }
    cup(7.07,.574,7.951);portrait(8.541,1.739,5.747,.972,.743,3)
  });
- light(1.23,1.33,1.28,62);light(-.298,.44,2.28,38);lights.push({point:[2.1,2.18,1.038],size:69,color:'#84c7ff'});light(6.95,2.38,7.34);light(4.74,2.36,4.94);light(8.18,1.72,1.38);
+ light(-.298,.44,2.28,31);
+ for(const [x,z] of [[2.017,1.028],[6.553,1.03],[11.443,1.03],[.916,11.66],[11.029,11.66]])
+   lights.push({point:[x,2.08,z],size:68,color:'#84c7ff'});
  if(mini){
   display.sites={probe:[2.46,.924,2.27],alt:[1.22,1.3,1.23],compare:[2.49,1.08,1.396],answers:[[2.12,1.142,1.419],[2.89,1.142,1.419]],final:[0,1.02,2.188]};
   model('keyhole',()=>group(()=>{

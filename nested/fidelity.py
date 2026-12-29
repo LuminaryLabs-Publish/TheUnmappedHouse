@@ -23,7 +23,7 @@ const edgeFS="""+json.dumps(read("edges.glsl"))+";\n"+read("finish.js")+'\nfunct
   A.canvas.dataset.quality=quality.id;
   let e = br(A, fr),''')
  sub('o = cpu?416:A.drawingBufferWidth>=1280?1024:768,','o = quality.shadows,')
- sub('let lastShadow=-1,','let westMap=null,westMatrix=null; let lastShadow=-1,')
+ sub('let lastShadow=-1,','let shadowFloor=null,westMap=null,westMatrix=null; let lastShadow=-1,')
  sub('E = w.geometryId + "/" + R.colorTexture;', '''small=!!n.nest&&N>=n.nest.offset,
         E = w.geometryId + "/" + R.colorTexture+":"+Number(small);''')
  sub('shape: w.geometryId.split("-")[0],','small,shape: w.geometryId.replace(/^west[.]/,"").split("-")[0],')
@@ -42,11 +42,12 @@ void main(){if(P.y>ceiling.x || P.y<ceiling.y) discard;}''')
           A.uniform2f(t.ceiling,nestY+2.89*nestScale,nestY-.09*nestScale);
           k(t,smallProjectionInverse(westMatrix),2);
         }''')
- sub('westFeet outside bedWeather"','westFeet outside bedWeather ceiling smallShadow smallClip lampHue skyHue ceilingHue exposure contacts"')
+ sub('westFeet outside bedWeather"','westFeet outside bedWeather ceiling smallShadow smallClip lampHue skyHue ceilingHue exposure contacts ground"')
  sub('A.uniform3fv(w.key, N.lightDirection),','''A.uniform3fv(w.key, N.lightDirection),
         A.uniform3fv(w.skyHue,rig[0]),A.uniform3fv(w.lampHue,rig[1]),A.uniform3fv(w.ceilingHue,rig[2]),
         A.uniform1f(w.exposure,fidelity.exposure),
         A.uniform4fv(w.contacts,footprints),
+        A.activeTexture(A.TEXTURE5),A.bindTexture(A.TEXTURE_2D,shadowFloor),A.uniform1i(w.ground,5),
         A.activeTexture(A.TEXTURE4),A.bindTexture(A.TEXTURE_2D,n.nest?westMap?.depth??a:a),
         A.uniform1i(w.smallShadow,4),A.uniformMatrix4fv(w.smallClip,false,westMatrix||N.shadowProjection),''')
  sub('A.deleteProgram(e.program),','edges.dispose(),westMap?.dispose(),A.deleteProgram(e.program),')
@@ -55,4 +56,8 @@ void main(){if(P.y>ceiling.x || P.y<ceiling.y) discard;}''')
  sub('const nestScale=nest.scale','const footprints=new Float32Array([[0,1.45,.65,.62],...homePlan.obstacles].flat());\nconst nestScale=nest.scale')
  sub(":vec3(1.,.468,.167);",":lampHue;")
  sub("film*(.95+.1*grain)","film*exposure*(.959+.081*grain)")
+ sub("const oldSky=exterior;","const oldSky=exterior, ground=groundMap(A,u,D,n);shadowFloor=ground;h.push(()=>A.deleteTexture(ground));")
+ sub("(!cpu || refresh && (g-lastShadow>.46 || lastShadow<0 || g<lastShadow))","(refresh || g-lastShadow>(cpu?.24:.066) || lastShadow<0 || g<lastShadow)")
+ sub('Math.min(4,A.getParameter(anisotropy.', 'Math.min(cpu?2:quality.lodBias?4:8,A.getParameter(anisotropy.')
+ sub('float grain=mix(.5,noise(floor(coord*215.)),.26+.74*fine);','float grain=mix(.5,noise(floor(coord*215.)),.065+.935*fine);')
  return s

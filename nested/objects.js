@@ -423,6 +423,13 @@ function fitCollection(q){
  W(x,y-.074,z,half*1.907,.043,.635,edge);
  W(x,y-.033,z,2*half,.066,.696,wood);
  B(x,y-.029,z+.35,half*1.96,.007,.007,brass);
+ // Cap the actual rail ends, including the underside visible while shrinking.
+ for(const dir of [-1,1]){
+   const fx=x+dir*(half-.047);
+   B(fx,y-.034,z+.35,.059,.052,.008,edge);
+   for(const side of [-1,1])T(fx+side*.017,y-.034,z+.357,.0055,.006,.004,brass);
+ }
+ W(x,y-.061,z+.346,half*1.89,.009,.012,maple);
  // Linen is tucked slightly off centre, with a rolled hem, pulled threads
  // and alternating lengths of fringe. It bends over the lip of the top.
  const tx=x+(x>0?.114:-.114);

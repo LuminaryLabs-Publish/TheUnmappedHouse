@@ -162,6 +162,10 @@ group(()=>{
  const point=(x,y,z,size,color='#ffb763')=>lights.push({point:[x,y,z],size,color});
  for(const j of [-1,1]){
    for(let y of [.121,.476]){
+     for(const sign of [-1,1]){
+       pole(j*.588*side,y+sign*.051,2.1,.021,.021,.009,goldwork);
+       ball(j*.588*side,y+sign*.057,2.1,.015,.01,.015,goldwork);
+     }
      B(j*.552,y,2.106,.055,.079,.011,gold);
      for(let k of [-1,1])ball(j*.545*side,y+.024*k,2.115,.008,.008,.004,goldwork);
      for(let k of [-1,0,1])pole(j*.588*side,y+k*.031,2.1,.018,.018,.027,goldwork);

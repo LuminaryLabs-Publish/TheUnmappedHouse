@@ -22,10 +22,18 @@ esbuild.build({entryPoints:["engine-entry.js"],platform:'browser',format:'iife',
    s=splice(s,'await import(new URL("nexusgl.mjs", base).href)','await import("data:text/javascript;base64,"+embedded["nexusgl.mjs"])');
    return {contents:s}
   });
+  // Canvas ImageData is already clamped. Check its byte length, keep an
+  // owned copy and charge its actual bytes instead of millions of boxed numbers.
+  build.onLoad({filter:/graphics-language-kit\/contracts\.js$/},args=>{
+   const slow='const rgba = array(d.rgba, "rgba", 4, width * height * 4); rgba.forEach(v => integer(v, "RGBA", 0, 255));';
+   return {contents:splice(fs.readFileSync(args.path,'utf8'),slow,
+    'let rgba;if(d.rgba instanceof Uint8ClampedArray || d.rgba instanceof Uint8Array){if(d.rgba.length!==width*height*4)throw RangeError("texture length");rgba=new Uint8Array(d.rgba)}else{'+slow.slice(6)+'}')}
+  });
   build.onLoad({filter:/graphics-language-kit\/provider\.js$/},args=>{
    // Same normalized packet and WASM resource transaction for both render targets.
    const marker="const destination=frames.acquireDestination";
-   return {contents:splice(fs.readFileSync(args.path,'utf8'),marker,
+   const budgeted=splice(fs.readFileSync(args.path,'utf8'),'const count=x=>Array.isArray(x)?','const count=x=>ArrayBuffer.isView(x)?x.byteLength:Array.isArray(x)?');
+   return {contents:splice(budgeted,marker,
     'if(options.raster){stage(frame,draws);timings.updateMs=now()-start;options.raster.submit({frame,draws,resources,revision});timings.renderMs=now()-start-timings.updateMs;return {frameId:id,status:"completed",serial:++serial,providerId:"nexusgl"};}\n'+marker)}
   });
  }}]}).catch(()=>process.exitCode=1);

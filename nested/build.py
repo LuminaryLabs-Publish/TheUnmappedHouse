@@ -82,7 +82,7 @@ import country_build
 s=country_build.install(s,read)
 import fidelity
 s=fidelity.install(s,read)
-Path('test/logic.mjs').write_text(s.split('var Xa = location.hash')[0]+'''\nawait Fa(); Jr(); export {atlas,threshold,HM,qualifyDressing,Ga,Ma,Ya,Da,me,Na,pa,xt,ht,kr,Ls,ui,ca,va,ct,homePlan,hallPlan,nest,housePose,insideDoor,smallPose,dormerPose,homeWalk,hallWalk,roomFloor,allowedFloor,zoneAt,cabinetApproach,routeTo,clearLine,Bedside,bedside,craftPlan,childSpecs,buildCountry};\n''')
+Path('test/logic.mjs').write_text(s.split('var Xa = location.hash')[0]+'''\nawait Fa(); Jr(); export {finishBox,formSpec,fidelity,atlas,threshold,HM,qualifyDressing,Ga,Ma,Ya,Da,me,Na,pa,xt,ht,kr,Ls,ui,ca,va,ct,homePlan,hallPlan,nest,housePose,insideDoor,smallPose,dormerPose,homeWalk,hallWalk,roomFloor,allowedFloor,zoneAt,cabinetApproach,routeTo,clearLine,Bedside,bedside,craftPlan,childSpecs,buildCountry};\n''')
 change('Xa ? await wa().then(() => Yy) : await Va().then(() => Wy);','Xa ? await wa() : await houseBoot();')
 change('Wa.textContent = qa.css;', 'Wa.textContent = qa.css + (Xa ? "" : '+json.dumps(read('game.css',''))+');')
 cut('<button id="pass" hidden>', '</footer>', '<div id="verbs"></div>\n')

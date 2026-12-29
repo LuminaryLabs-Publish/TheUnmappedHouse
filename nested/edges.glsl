@@ -14,6 +14,11 @@ void main(){
  vec2 axis=vec2((c+d)-(a+b),(a+c)-(b+d));
  axis*=px/(.0001+max(abs(axis.x),abs(axis.y)));
  vec3 pair=(texture(source,uv-.5*axis).rgb+texture(source,uv+.5*axis).rgb)*.5;
- float weight=smoothstep(.047,.18,hi-lo)*.72;
- color=vec4(mix(cur,clamp(pair,vec3(lo),vec3(hi)),weight),1.);
+ // Cross-edge impulse detection preserves single-thread details and gold leaf.
+ vec3 mn=min(cur,pair),mx=max(cur,pair);
+ float diagonal=abs(a+d-b-c),contrast=hi-lo;
+ float weight=smoothstep(.036,.14,contrast)*(.84-.4*smoothstep(.35,1.,diagonal));
+ vec3 distant=(texture(source,uv-axis).rgb+texture(source,uv+axis).rgb)*.5;
+ pair=mix(pair,clamp(distant,mn,mx),.3);
+ color=vec4(mix(cur,pair,weight),1.);
 }

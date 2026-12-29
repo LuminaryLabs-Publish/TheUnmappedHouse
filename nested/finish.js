@@ -22,6 +22,7 @@ function finishBox(size, surface, radius) {
      positions.push(...p.map((n,k)=>n/size[k]));
      const x=p[u]*U[u],y=p[v]*V[v];
      if(tile){
+       // Grain runs with the rail. Follow the longest face direction on wide boards.
        const rotate=(surface==="oak"||surface==="runner")&&h>w;
        let s=rotate?y:x,t=rotate?-x:y;
        uvs.push(.5+s/tile[0],.5-t/tile[1])
@@ -38,7 +39,7 @@ function formSpec(size,tex,c,lit){
  const min=Math.min(...size),max=Math.max(...size);
  if(min<1e-5)return null;
  let tile=tex?.tile;
- if(tile==='rug')tile=max/min>3&&max/size.slice().sort((a,b)=>a-b)[1]>3?'runner':null;
+ if(tile==='rug')tile=max/size.slice().sort((a,b)=>a-b)[1]>3?'runner':null;
  const soft=!lit&&min>=.032&&min<.34&&max<=2.35&&(!tex||tile==='oak')&&/@(wood|brass|porcelain|cloth|paint)$/.test(c);
  if(!soft&&!tile)return null;
  const radius=soft?Math.min(min*.116,fidelity.edgeRadius):0;
@@ -99,4 +100,42 @@ function smallProjectionInverse(clip){
  for(let k=0;k<12;k++)a[k]/=nestScale;
  for(let j=0;j<4;j++)a[12+j]-=a[j]*nestX+a[4+j]*nestY+a[8+j]*nestZ;
  return a
+}
+
+// Bake soft floor contacts from the actual local support geometry, separately for
+// each home. Shadow maps still handle changes above the floor and moving props.
+function groundMap(gl,resources,draws,world){
+ const n=768,scale=n/48,pixels=new Uint8Array(n*n*2).fill(255),cache=new Map();
+ for(const [index,d] of draws.entries()){
+   if(world.moving.has(index))continue;
+   const small=world.nest&&index>=world.nest.offset?1:0;
+   let bounds=cache.get(d.geometryId);
+   if(!bounds){
+      const g=resources.get(d.geometryId).data;
+      if(!g.castsShadow)continue;
+      bounds=[0,0,0];
+      for(let i=0;i<g.positions.length;i++)bounds[i%3]=Math.max(bounds[i%3],Math.abs(g.positions[i]));
+      cache.set(d.geometryId,bounds)
+   }
+   const m=d.transform,s=small?nestScale:1;
+   const [x,y,z]=[0,1,2].map(k=>(m[12+k]-(small?[nestX,nestY,nestZ][k]:0))/s);
+   const [w,h,l]=[0,1,2].map(k=>(Math.abs(m[k])*bounds[0]+Math.abs(m[k+4])*bounds[1]+Math.abs(m[k+8])*bounds[2])/s);
+   const gap=Math.max(0,y-h);
+   if(gap>.17||h<.025||Math.min(w,l)<.009||y<.02||w*l>3.5)continue;
+   const r=.093+gap*1.15+.041*Math.min(2,h*2),opacity=(.58-gap*2.25)*(h<.1?.75:1.);
+   const a=x+22,b=z+15;
+   for(let j=Math.max(0,Math.floor((b-l-r)*scale));j<Math.min(n,(b+l+r)*scale);j++){
+     const dz=Math.max(0,Math.abs((j+.5)/scale-b)-l);
+     for(let i=Math.max(0,Math.floor((a-w-r)*scale));i<Math.min(n,(a+w+r)*scale);i++){
+       const dx=Math.max(0,Math.abs((i+.5)/scale-a)-w),f=Math.min(1,(dz*dz+dx*dx)/(r*r)),k=(j*n+i)*2+small;
+       pixels[k]=Math.min(pixels[k],255*(1-opacity*(1-f)*(1-f)))
+     }
+   }
+ }
+ const t=gl.createTexture(),T=gl.TEXTURE_2D;
+ gl.activeTexture(gl.TEXTURE5);gl.bindTexture(T,t);
+ gl.texImage2D(T,0,gl.RG8,n,n,0,gl.RG,gl.UNSIGNED_BYTE,pixels);
+ gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(T,p,gl.CLAMP_TO_EDGE);
+ gl.generateMipmap(T);gl.activeTexture(gl.TEXTURE0);return t
 }

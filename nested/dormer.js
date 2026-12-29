@@ -64,13 +64,24 @@ function mergeInterior(parent,child,width){
      if(orig[5]>.78)m[4]=orig[4]-s*orig[5]
    }
    d.animate?.(t,inner,dormerPose(cam),still);
-   d.lights.slice(0,6).forEach((l,i)=>lamps.set(l.point,4*i));
+   const eye=dormerPose(cam);
+   const pick=insideDoor(cam.x,cam.z)?eye:{x:hx,y:1,z:nest.entranceZ};
+   fillNestLights(pick);
    for(const idx of actors)rebaseMiniature(scene.draws[offset+idx].transform,inner.draws[idx].transform)
  };
  const lamps=new Float32Array(24);
- d.lights.slice(0,6).forEach((l,i)=>{
-   lamps.set([...l.point,(l.color==='#84c7ff'||l.color==='#7ae0ff'?-4.6:l.size/49)*child.light],4*i)
- });
+ const sources=d.lights.map((l,id)=>({id,kind:"point",range:7,position:l.point,
+   watts:(l.color==='#84c7ff'||l.color==='#7ae0ff'?-3.9:l.size/49)*child.light}));
+ function fillNestLights(cam){
+   const center=[cam.x,cam.y,cam.z];
+   const within=Monarch.lightCulling(sources,{center,radius:2.5});
+   const score=i=>{let a=sources[i];return Math.abs(a.watts)/(3+a.position.reduce((d,n,k)=>d+(n-center[k])**2,0))};
+   lamps.fill(0);
+   within.sort((a,b)=>score(b)-score(a)).slice(0,6).forEach((j,i)=>{
+     const l=sources[j];lamps.set([...l.position,l.watts],4*i)
+   })
+ }
+ fillNestLights({x:hx,y:1,z:nest.entranceZ});
  const feet=child.items.slice(1,5).flatMap(it=>[it.x,it.z,it.width*.43,it.depth*.41]);
  g.nest={panes:d.panes,lamps,feet:new Float32Array(feet),offset,mirror:d.portalIndex<0?-1:d.portalIndex+offset};
  g.sites=d.sites;

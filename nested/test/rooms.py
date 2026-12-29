@@ -11,6 +11,7 @@ harness=folder/(str(start)+'.html')
 # Reuse the checks directly so that reachability, lights, materials and movement
 # are evaluated on the very same objects sent to the graphics provider.
 code=(base/'test/geometry.py').read_text().split('harness.write_text(program+"""')[1].split('</script>')[0]
+code=code.replace("cam=obj.home||_E(obj)","cam=d<2?housePose(d?homePlan.entry:homePlan.spawn):d<20?{x:0,y:1,z:6.17,yaw:0,pitch:-.058,fov:72}:obj.home||_E(obj)")
 code=code.replace("window.geometry=",(base/'test/atlas-preview.js').read_text()+"\nwindow.geometry=")
 code=code.replace(" for(const pane of g.panes)", """
  const tiles={};

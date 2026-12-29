@@ -1425,14 +1425,14 @@ function ca(A) {
     c(p, I, k, 18);
   });
   l.repeat = [4.6, 2];
-  let h = hi(512, 128, (p, I, k) => {
+  let h = hi(768, 192, (p, I, k) => {
       ((p.fillStyle = "#c4a396"), p.fillRect(0, 0, I, k));
       for (let u = 0; u < 260; u++) {
         p.strokeStyle = i() < 0.6 ? "#37172038" : "#ffeab933";
         let D = i() * k;
         (p.beginPath(),
           p.moveTo(0, D),
-          p.bezierCurveTo(170, D - 3, 310, D + i() * 8, 512, D),
+          p.bezierCurveTo(I*.31, D-3, I*.68, D+3, I, D),
           p.stroke());
       }
       c(p, I, k, 15);
@@ -2622,7 +2622,7 @@ function zt(A, e) {
     o = i ? null : A.getContext("2d", { alpha: !1 }),
     a = zs(A.parentElement, e.inactive),
     d = Monarch.createNexusGLProvider({
-      backend: "wasm",maxResourceBytes:384*1024**2,
+      backend: "wasm",maxResourceBytes:96*1024**2,
       memoryBudgetBytes: 192 * 1024 ** 2,
       raster: i ? { submit: (C) => t.submit(C) } : void 0,
     }),

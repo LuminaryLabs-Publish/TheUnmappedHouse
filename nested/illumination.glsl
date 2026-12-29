@@ -4,6 +4,7 @@ uniform vec3 nestFrame,skyHue,lampHue,ceilingHue;
 uniform float exposure;
 uniform mat4 smallClip;
 uniform highp sampler2DShadow smallShadow;
+uniform sampler2D ground;
 uniform vec4 contacts[20];
 float penumbra(highp sampler2DShadow atlas, vec3 sp,float bias){
   vec3 sc=vec3(sp.xy*.5+.5,sp.z-bias);
