@@ -65,7 +65,13 @@ function mergeInterior(parent,child,width){
    }
    d.animate?.(t,inner,dormerPose(cam),still);
    const eye=dormerPose(cam);
-   const pick=insideDoor(cam.x,cam.z)?eye:{x:hx,y:1,z:nest.entranceZ};
+   // Approach continuously in cabinet-local coordinates without advancing
+   // the light selection behind the near entrance plane.
+   const pick={x:eye.x,y:eye.y,z:Math.min(nest.entranceZ,eye.z)};
+   if(cam.z>=nest.lip){
+     const a=approachScale(cam.x,cam.z).t;
+     pick.x=hx+(eye.x-hx)*a;pick.y=1+(eye.y-1)*a
+   }
    fillNestLights(pick);
    for(const idx of actors)rebaseMiniature(scene.draws[offset+idx].transform,inner.draws[idx].transform)
  };
@@ -74,6 +80,10 @@ function mergeInterior(parent,child,width){
    watts:(l.color==='#84c7ff'||l.color==='#7ae0ff'?-3.9:l.size/49)*child.light}));
  function fillNestLights(cam){
    const center=[cam.x,cam.y,cam.z];
+   if(sources.length){
+     const bulb=sources.find(l=>l.position[1]<1.34&&Math.abs(l.position[2]-1.17)<.01);
+     if(bulb)bulb.position[0]=1.23+(child.live.alt&&child.live.phase>0?.153*(child.live.lift??0):0)
+   }
    const within=Monarch.lightCulling(sources,{center,radius:2.5});
    const score=i=>{let a=sources[i];return Math.abs(a.watts)/(3+a.position.reduce((d,n,k)=>d+(n-center[k])**2,0))};
    lamps.fill(0);

@@ -107,7 +107,7 @@ function smallProjectionInverse(clip){
 function groundMap(gl,resources,draws,world){
  const n=768,scale=n/48,pixels=new Uint8Array(n*n*2).fill(255),cache=new Map();
  for(const [index,d] of draws.entries()){
-   if(world.moving.has(index))continue;
+   if(world.moving.has(index)||d.transform[13]<-15)continue;
    const small=world.nest&&index>=world.nest.offset?1:0;
    let bounds=cache.get(d.geometryId);
    if(!bounds){
@@ -138,4 +138,31 @@ function groundMap(gl,resources,draws,world){
  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(T,p,gl.CLAMP_TO_EDGE);
  gl.generateMipmap(T);gl.activeTexture(gl.TEXTURE0);return t
+}
+// Batch in small static regions. Derive conservative world bounds from the mesh
+// itself (rings and draped cloth are not unit boxes). Never cull an animated batch
+// by its rest pose. The GL near clip used by this engine is 0, not -w.
+function drawExtent(data,instances){
+ const local=[0,0,0],v=data.positions;
+ for(let i=0;i<v.length;i++)local[i%3]=Math.max(local[i%3],Math.abs(v[i]));
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<instances.length;i+=24)for(let j=0;j<3;j++){
+   const k=i+j,delta=local[0]*Math.abs(instances[k])+local[1]*Math.abs(instances[k+4])+local[2]*Math.abs(instances[k+8])+.00075;
+   min[j]=Math.min(min[j],instances[k+12]-delta);
+   max[j]=Math.max(max[j],instances[k+12]+delta)
+ }
+ return {min,max}
+}
+function viewPlanes(m){
+ const row=r=>[m[r],m[r+4],m[r+8],m[r+12]],w=row(3);
+ const edge=(r,sign)=>w.map((x,i)=>x+sign*m[r+i*4]);
+ return [edge(0,1),edge(0,-1),edge(1,1),edge(1,-1),row(2),edge(2,-1)]
+}
+function visibleBound(planes,{min,max}){
+ for(const p of planes){
+   let s=p[3];
+   for(let j=0;j<3;j++)s+=p[j]*(p[j]<0?min[j]:max[j]);
+   if(s<0)return false
+ }
+ return true
 }

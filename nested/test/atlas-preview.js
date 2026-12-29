@@ -2,7 +2,7 @@
 // Do not add interactive work to the frame while readback is pending.
 const sampled=document.createElement("canvas");
 sampled.width=224;sampled.height=126;
-const live=zt(sampled,{preview:true,paused:()=>true,reduced:()=>true,open:()=>false});
+const live=zt(sampled,{preview:true,previewWidth:224,paused:()=>true,reduced:()=>true,open:()=>false});
 const ctx=sampled.getContext("webgl2");
 window.draftFrame=async(obj,prepared,cam)=>{
  obj.home=cam;obj.prepared=prepared;

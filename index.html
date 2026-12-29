@@ -208,7 +208,7 @@ function refineCoating(color,texture,form){
 
 const fidelity={
   "id": "house.fidelity",
-  "revision": 6,
+  "revision": 10,
   "unit": "room metre",
   "tiles": {
     "damask": [
@@ -379,7 +379,7 @@ function smallProjectionInverse(clip){
 function groundMap(gl,resources,draws,world){
  const n=768,scale=n/48,pixels=new Uint8Array(n*n*2).fill(255),cache=new Map();
  for(const [index,d] of draws.entries()){
-   if(world.moving.has(index))continue;
+   if(world.moving.has(index)||d.transform[13]<-15)continue;
    const small=world.nest&&index>=world.nest.offset?1:0;
    let bounds=cache.get(d.geometryId);
    if(!bounds){
@@ -410,6 +410,33 @@ function groundMap(gl,resources,draws,world){
  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(T,p,gl.CLAMP_TO_EDGE);
  gl.generateMipmap(T);gl.activeTexture(gl.TEXTURE0);return t
+}
+// Batch in small static regions. Derive conservative world bounds from the mesh
+// itself (rings and draped cloth are not unit boxes). Never cull an animated batch
+// by its rest pose. The GL near clip used by this engine is 0, not -w.
+function drawExtent(data,instances){
+ const local=[0,0,0],v=data.positions;
+ for(let i=0;i<v.length;i++)local[i%3]=Math.max(local[i%3],Math.abs(v[i]));
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<instances.length;i+=24)for(let j=0;j<3;j++){
+   const k=i+j,delta=local[0]*Math.abs(instances[k])+local[1]*Math.abs(instances[k+4])+local[2]*Math.abs(instances[k+8])+.00075;
+   min[j]=Math.min(min[j],instances[k+12]-delta);
+   max[j]=Math.max(max[j],instances[k+12]+delta)
+ }
+ return {min,max}
+}
+function viewPlanes(m){
+ const row=r=>[m[r],m[r+4],m[r+8],m[r+12]],w=row(3);
+ const edge=(r,sign)=>w.map((x,i)=>x+sign*m[r+i*4]);
+ return [edge(0,1),edge(0,-1),edge(1,1),edge(1,-1),row(2),edge(2,-1)]
+}
+function visibleBound(planes,{min,max}){
+ for(const p of planes){
+   let s=p[3];
+   for(let j=0;j<3;j++)s+=p[j]*(p[j]<0?min[j]:max[j]);
+   if(s<0)return false
+ }
+ return true
 }
 
 function ht(A = 1, e = () => [1, 1, 1]) {
@@ -523,7 +550,7 @@ function br(A, e) {
   return {
     program: i,
     ...Object.fromEntries(
-      "clip shadeClip eye key clock gate lamps feet textured image shadow silver nestFrame westLights westFeet outside bedWeather ceiling smallShadow smallClip lampHue skyHue ceilingHue exposure contacts ground"
+      "clip shadeClip eye key clock gate lamps feet textured image shadow silver nestFrame westLights westFeet outside bedWeather ceiling smallShadow smallClip lampHue skyHue ceilingHue exposure contacts ground rainTime"
         .split(" ")
         .map((o) => [o, t(o)]),
     ),
@@ -581,7 +608,7 @@ uniform sampler2D image;
 // Pane axes are gradients of the box UVs, expressed per world metre.
 flat in vec3 paneU,paneV;
 uniform highp sampler2DArray outside;
-uniform float bedWeather;
+uniform float bedWeather,rainTime;
 const float rainZ[7]=float[7](46.0,14.0,6.5,3.2,1.36,0.68,0.0);
 vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
  vec3 U=paneU*unit,V=paneV*unit;
@@ -596,11 +623,25 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
  vec2 homeOff=centre+vec2(dot(toHome,U),dot(toHome,V));
  if(a<.35){a=5.;homeOff=vec2(0.);}
  vec2 slope=-vec2(dot(v,U),dot(v,V))/max(dot(v,normal),.05);
+ // Thin beads adhere to the glass. Only the sightline behind a bead bends.
+ vec2 units=vec2(length(U),length(V));
+ vec2 millimetres=(st-.5)/max(units,vec2(.01))*1000.;
+ vec2 grid=millimetres/vec2(26.,79.);
+ float lane=floor(grid.x);
+ float seed=fract(sin(lane*135.49)*4358.);
+ grid.y-=rainTime*(.096+seed*.178)+seed*23.;
+ vec2 bead=(fract(grid)-.5)*vec2(1.,2.);
+ bead.x+=.29*sin(floor(grid.y)*37.+lane);
+ float opacity=(1.-smoothstep(.027,.13,length(bead)))*smoothstep(.35,.79,seed);
+ opacity*=1.-smoothstep(.007,.022,max(length(dFdx(local)),length(dFdy(local))));
+ if(mod(bedWeather,2.)>.5)opacity=0.;
  vec3 col=vec3(0.);
  for(int j=0;j<7;j++){
    float z=rainZ[j];
    vec2 pos=(centre+z*(slope+homeOff/a))/(1.+z/a);
    vec2 tap=vec2(.5)+pos*vec2(0.5,0.8);
+   if(j<6)tap+=bead*opacity*.055;
+   if(j==4||j==5)tap.x+=.0018*(1.-smoothstep(.23,.68,tap.y))*sin(rainTime*.63+tap.y*9.+float(j));
    // There is only one moon. Branches thin out beyond the painted margin.
    if(j==0)tap.x=clamp(tap.x,.002,.998);
    vec4 c=texture(outside,vec3(tap,float(j+(west&&textureSize(outside,0).z>7?7:0))));
@@ -611,7 +652,9 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
  if(bedWeather==1.)col*=vec3(.52,.61,.92);
  if(bedWeather==2.)col=mix(col,vec3(.47,.45,.63),.18);
  if(bedWeather==3.)col=mix(col*vec3(1.16,1.04,.94),vec3(.96,.79,.53),.21);
- return col;
+ col=mix(col,col*.84+vec3(.27,.37,.48)*smoothstep(-.03,.089,-bead.y),opacity);
+ float grazing=1.-abs(dot(v,normal));
+ return col+vec3(.067,.084,.121)*grazing*grazing;
 }
 
 uniform int textured;
@@ -676,7 +719,7 @@ void main(){
     A.uniform3f(reflected.eye,ex,ey,rz);
     A.uniform3f(reflected.nestFrame,n.nest?nestScale:0,nestY,nestZ);
     A.activeTexture(A.TEXTURE3);A.bindTexture(A.TEXTURE_2D_ARRAY,exterior);
-    A.uniform1i(reflected.outside,3);A.uniform1f(reflected.bedWeather,n.journal?n.journal.time%4:0);
+    A.uniform1f(reflected.rainTime,g);A.uniform1i(reflected.outside,3);A.uniform1f(reflected.bedWeather,n.journal?n.journal.time%4:0);
     A.uniform4fv(reflected.lamps,n.lamps);
     A.activeTexture(A.TEXTURE0); A.cullFace(A.FRONT);
     k(reflected,clip,false);
@@ -736,7 +779,9 @@ void main(){
       let R = u.get(w.materialId).data,
         b = u.get(w.geometryId).data,
         small=!!n.nest&&N>=n.nest.offset,
-        E = w.geometryId + "/" + R.colorTexture+":"+Number(small);
+        size=small?nestScale:1,
+        cell=n.moving.has(N)?"moving":Math.floor(w.transform[12]/(size*4.5))+","+Math.floor(w.transform[14]/(size*4.5)),
+        E = w.geometryId + "/" + R.colorTexture+":"+Number(small)+":"+cell;
       B.has(E) ||
         B.set(E, {
           ids: [],
@@ -756,7 +801,7 @@ void main(){
         (m(A.ARRAY_BUFFER, new Float32Array(z)), p(Z, Z === 2 ? 2 : 3, 0, 0));
       const full=m(A.ELEMENT_ARRAY_BUFFER, new Uint32Array(w.indices));
       let lite=null,liteCount=0;
-      if(cpu && (N.shape==="sphere" || N.shape==="ring")){
+      if((cpu||quality.lodBias>0) && (N.shape==="sphere" || N.shape==="ring")){
         const short=[];
         const [cols,rows,step]=N.shape==="sphere"?[16,10,2]:[36,6,3];
         for(let row=0;row<rows;row+=2){
@@ -785,7 +830,7 @@ void main(){
       for (let Z = 0; Z < 6; Z++) p(Z + 3, 4, 24, 4 * Z, 1);
       l.push({
         ...N,
-        instances: F,
+        instances: F, bounds:N.animated?null:drawExtent(w,E),
         packed: E,
         vao: b,
         count: w.indices.length, full,lite,liteCount,
@@ -795,20 +840,29 @@ void main(){
   }
   function k(u, D, M) {
     (A.useProgram(u.program), A.uniformMatrix4fv(u.clip, !1, D));
-    for (let B of l)
+    const planes=viewPlanes(D);
+    let skipped=0,submitted=0;
+    for (let B of l){
+      if(B.bounds&&!visibleBound(planes,B.bounds)){skipped+=B.ids.length;continue}
+      submitted+=B.ids.length;
       (M && (!B.mesh.castsShadow || B.small!==(M===2))) ||
         (A.bindVertexArray(B.vao),
-        B.lite && A.bindBuffer(A.ELEMENT_ARRAY_BUFFER,u===i?B.lite:B.full),
+        B.lite && A.bindBuffer(A.ELEMENT_ARRAY_BUFFER,(u===i||M||u===reflected)?B.lite:B.full),
         M ||
           (A.uniform1i(u.textured, B.texture ? 1 : 0),
           B.texture && A.bindTexture(A.TEXTURE_2D, B.texture)),
         A.drawElementsInstanced(
           A.TRIANGLES,
-          u===i && B.lite ? B.liteCount : B.count,
+          (u===i||M||u===reflected) && B.lite ? B.liteCount : B.count,
           A.UNSIGNED_INT,
           0,
           B.ids.length,
         ));
+    }
+    if(u===e||u===i){
+      A.canvas.dataset.visible=String(submitted);
+      A.canvas.dataset.culled=String(skipped)
+    }
     A.bindVertexArray(null);
   }
   return {
@@ -823,7 +877,7 @@ void main(){
     submit(u) {
       let { frame: D, resources: M, draws: B } = u,
         { view: N } = D,
-        w = D.width <= 480 && !n.nest ? i : e;
+        w = D.width <= 480 && !n.nest && !n.inspect ? i : e;
       let refresh = u.revision!==c;
       if(refresh){ lastShadow=-1;I(M,B); c=u.revision; }
       for (let group of l){
@@ -884,7 +938,7 @@ void main(){
         A.activeTexture(A.TEXTURE3),A.bindTexture(A.TEXTURE_2D_ARRAY,exterior),A.uniform1i(w.outside,3),A.uniform1f(w.bedWeather,n.journal?n.journal.time%4:0),
         A.uniform3f(w.nestFrame,n.nest?nestScale:0,nestY,nestZ),
         n.nest && (A.uniform4fv(w.westLights,n.nest.lamps),A.uniform4fv(w.westFeet,n.nest.feet)),
-        A.uniform1f(w.clock, g),
+        A.uniform1f(w.clock, g),A.uniform1f(w.rainTime,g),
         A.uniform1f(w.gate, n.gate),
         A.uniformMatrix4fv(w.shadeClip, !1, N.shadowProjection),
         A.activeTexture(A.TEXTURE1),
@@ -964,7 +1018,7 @@ vec3 tone(vec3 v){return clamp((v*(2.51*v+.03))/(v*(2.43*v+.59)+.14),0.,1.);}
 // Pane axes are gradients of the box UVs, expressed per world metre.
 flat in vec3 paneU,paneV;
 uniform highp sampler2DArray outside;
-uniform float bedWeather;
+uniform float bedWeather,rainTime;
 const float rainZ[7]=float[7](46.0,14.0,6.5,3.2,1.36,0.68,0.0);
 vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
  vec3 U=paneU*unit,V=paneV*unit;
@@ -979,11 +1033,25 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
  vec2 homeOff=centre+vec2(dot(toHome,U),dot(toHome,V));
  if(a<.35){a=5.;homeOff=vec2(0.);}
  vec2 slope=-vec2(dot(v,U),dot(v,V))/max(dot(v,normal),.05);
+ // Thin beads adhere to the glass. Only the sightline behind a bead bends.
+ vec2 units=vec2(length(U),length(V));
+ vec2 millimetres=(st-.5)/max(units,vec2(.01))*1000.;
+ vec2 grid=millimetres/vec2(26.,79.);
+ float lane=floor(grid.x);
+ float seed=fract(sin(lane*135.49)*4358.);
+ grid.y-=rainTime*(.096+seed*.178)+seed*23.;
+ vec2 bead=(fract(grid)-.5)*vec2(1.,2.);
+ bead.x+=.29*sin(floor(grid.y)*37.+lane);
+ float opacity=(1.-smoothstep(.027,.13,length(bead)))*smoothstep(.35,.79,seed);
+ opacity*=1.-smoothstep(.007,.022,max(length(dFdx(local)),length(dFdy(local))));
+ if(mod(bedWeather,2.)>.5)opacity=0.;
  vec3 col=vec3(0.);
  for(int j=0;j<7;j++){
    float z=rainZ[j];
    vec2 pos=(centre+z*(slope+homeOff/a))/(1.+z/a);
    vec2 tap=vec2(.5)+pos*vec2(0.5,0.8);
+   if(j<6)tap+=bead*opacity*.055;
+   if(j==4||j==5)tap.x+=.0018*(1.-smoothstep(.23,.68,tap.y))*sin(rainTime*.63+tap.y*9.+float(j));
    // There is only one moon. Branches thin out beyond the painted margin.
    if(j==0)tap.x=clamp(tap.x,.002,.998);
    vec4 c=texture(outside,vec3(tap,float(j+(west&&textureSize(outside,0).z>7?7:0))));
@@ -994,7 +1062,9 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
  if(bedWeather==1.)col*=vec3(.52,.61,.92);
  if(bedWeather==2.)col=mix(col,vec3(.47,.45,.63),.18);
  if(bedWeather==3.)col=mix(col*vec3(1.16,1.04,.94),vec3(.96,.79,.53),.21);
- return col;
+ col=mix(col,col*.84+vec3(.27,.37,.48)*smoothstep(-.03,.089,-bead.y),opacity);
+ float grazing=1.-abs(dot(v,normal));
+ return col+vec3(.067,.084,.121)*grazing*grazing;
 }
 
 // Room-local metres keep fibres and microfacets at the authored texel density.
@@ -1078,6 +1148,11 @@ void main(){
    // Varnished wood, open weave, brushed metal and cool glazed ceramics.
    float rough=layer.x, metal=layer.y;
    float roughNoise=(grain-.5)*.11;
+   // Broad satin highlights across a folded hem, softer at high incidence.
+   if(finishId==2.){
+     float nap=pow(1.-sat(dot(v,n)),3.);
+     base=mix(base,base*vec3(1.21,1.14,1.09)+vec3(.012,.007,.005),nap);
+   }
    vec3 wind=vec3(noise(floor(coord.zyx*228.)),noise(floor(coord.yxz*131.)),grain)-.5;
    if(finishId==1.||finishId==6.){
      vec3 axis=abs(n.y)>.65?coord.zyx:coord.yxz;
@@ -3784,7 +3859,7 @@ function zt(A, e) {
           i.getParameter(N.UNMASKED_RENDERER_WEBGL),
         )
       ),
-    R = i ? (w ? 960 : innerWidth < 850 ? 960 : Math.min(1920,Math.max(1280,Math.ceil(innerWidth*devicePixelRatio/16)*16))) : 640,
+    R = e.preview&&e.previewWidth ? e.previewWidth : i ? (w ? 960 : innerWidth < 850 ? 960 : Math.min(1920,Math.max(1280,Math.ceil(innerWidth*devicePixelRatio/16)*16))) : 640,
     b = R,
     E = null,
     F = 0,
@@ -4034,7 +4109,7 @@ function zt(A, e) {
             lamps: S,
             feet: U,
             moving: new Set([...g.moving, ...(g.dynamic??[])]),
-            panes:g.panes,nest:g.nest,field:!!C.countrySite,journal:C.country,portalIndex: g.portalIndex,
+            panes:g.panes,nest:g.nest,inspect:!!e.previewWidth,field:!!C.countrySite,journal:C.country,portalIndex: g.portalIndex,
             sun: roomSun(C.shell.side, i ? b : 400,!!g.nest),
           }),
           t?.configure(m),
@@ -9301,7 +9376,7 @@ const rainSpec={
 // Each transparent layer continues beyond the frame so a sidestep uncovers new paint.
 function rainWindow(room,rand,dusk,grain){
  const [W,H]=rainSpec.extent,[w,h]=rainSpec.picture;
- const sampling=typeof innerWidth!=="undefined" && innerWidth<720 ? .5 : .7;
+ const sampling=typeof innerWidth!=="undefined" && innerWidth<760 ? .5 : .7;
  const pad=(W-w)/2;
  const planes=rainSpec.planes.map(()=>{
    const canvas=ga();
@@ -9504,7 +9579,13 @@ function mergeInterior(parent,child,width){
    }
    d.animate?.(t,inner,dormerPose(cam),still);
    const eye=dormerPose(cam);
-   const pick=insideDoor(cam.x,cam.z)?eye:{x:hx,y:1,z:nest.entranceZ};
+   // Approach continuously in cabinet-local coordinates without advancing
+   // the light selection behind the near entrance plane.
+   const pick={x:eye.x,y:eye.y,z:Math.min(nest.entranceZ,eye.z)};
+   if(cam.z>=nest.lip){
+     const a=approachScale(cam.x,cam.z).t;
+     pick.x=hx+(eye.x-hx)*a;pick.y=1+(eye.y-1)*a
+   }
    fillNestLights(pick);
    for(const idx of actors)rebaseMiniature(scene.draws[offset+idx].transform,inner.draws[idx].transform)
  };
@@ -9513,6 +9594,10 @@ function mergeInterior(parent,child,width){
    watts:(l.color==='#84c7ff'||l.color==='#7ae0ff'?-3.9:l.size/49)*child.light}));
  function fillNestLights(cam){
    const center=[cam.x,cam.y,cam.z];
+   if(sources.length){
+     const bulb=sources.find(l=>l.position[1]<1.34&&Math.abs(l.position[2]-1.17)<.01);
+     if(bulb)bulb.position[0]=1.23+(child.live.alt&&child.live.phase>0?.153*(child.live.lift??0):0)
+   }
    const within=Monarch.lightCulling(sources,{center,radius:2.5});
    const score=i=>{let a=sources[i];return Math.abs(a.watts)/(3+a.position.reduce((d,n,k)=>d+(n-center[k])**2,0))};
    lamps.fill(0);

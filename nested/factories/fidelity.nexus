@@ -1,6 +1,6 @@
 {
   "id": "house.fidelity",
-  "revision": 6,
+  "revision": 10,
   "unit": "room metre",
   "tiles": {
     "damask": [

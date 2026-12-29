@@ -58,4 +58,4 @@ for(const [point,depth,pos] of [
 }
 results.cases=results.turns.reduce((n,x)=>n+x.cases,0);
 console.log(results);
-writeFileSync('evidence/bedside-curve.json',JSON.stringify(results,null,2)+'\n');
+writeFileSync('evidence/'+(process.argv[2]||'bedside-curve')+'.json',JSON.stringify(results,null,2)+'\n');

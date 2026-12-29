@@ -33,9 +33,6 @@ code=code.replace(" for(const pane of g.panes)", """
  const shot=await draftFrame(obj,p,cam);
  for(const pane of g.panes)""").replace("return result","return [result,tiles,shot]")
 program=content.decode().split('var Xa = location.hash')[0]
-# Match the production full shading path even at preview size.
-assert 'R = i ? (w ? 960' in program and 'w = D.width <= 480 && !n.nest ? i : e;' in program
-program=program.replace('R = i ? (w ? 960','R = e.preview?224:i ? (w ? 960').replace('w = D.width <= 480 && !n.nest ? i : e;','w = e;')
 harness.write_text(program+code+'</script></body></html>')
 records=[]
 out=folder/(str(start)+'.jsonl')

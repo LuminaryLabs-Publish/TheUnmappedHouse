@@ -25,7 +25,9 @@ const edgeFS="""+json.dumps(read("edges.glsl"))+";\n"+read("finish.js")+'\nfunct
  sub('o = cpu?416:A.drawingBufferWidth>=1280?1024:768,','o = quality.shadows,')
  sub('let lastShadow=-1,','let shadowFloor=null,westMap=null,westMatrix=null; let lastShadow=-1,')
  sub('E = w.geometryId + "/" + R.colorTexture;', '''small=!!n.nest&&N>=n.nest.offset,
-        E = w.geometryId + "/" + R.colorTexture+":"+Number(small);''')
+        size=small?nestScale:1,
+        cell=n.moving.has(N)?"moving":Math.floor(w.transform[12]/(size*4.5))+","+Math.floor(w.transform[14]/(size*4.5)),
+        E = w.geometryId + "/" + R.colorTexture+":"+Number(small)+":"+cell;''')
  sub('shape: w.geometryId.split("-")[0],','small,shape: w.geometryId.replace(/^west[.]/,"").split("-")[0],')
  sub('(M && !B.mesh.castsShadow) ||','(M && (!B.mesh.castsShadow || B.small!==(M===2))) ||')
  sub('in vec3 P;\nvoid main(){if(P.y>4.2)discard;}', '''in vec3 P;
@@ -42,7 +44,7 @@ void main(){if(P.y>ceiling.x || P.y<ceiling.y) discard;}''')
           A.uniform2f(t.ceiling,nestY+2.89*nestScale,nestY-.09*nestScale);
           k(t,smallProjectionInverse(westMatrix),2);
         }''')
- sub('westFeet outside bedWeather"','westFeet outside bedWeather ceiling smallShadow smallClip lampHue skyHue ceilingHue exposure contacts ground"')
+ sub('westFeet outside bedWeather"','westFeet outside bedWeather ceiling smallShadow smallClip lampHue skyHue ceilingHue exposure contacts ground rainTime"')
  sub('A.uniform3fv(w.key, N.lightDirection),','''A.uniform3fv(w.key, N.lightDirection),
         A.uniform3fv(w.skyHue,rig[0]),A.uniform3fv(w.lampHue,rig[1]),A.uniform3fv(w.ceilingHue,rig[2]),
         A.uniform1f(w.exposure,fidelity.exposure),
@@ -60,4 +62,26 @@ void main(){if(P.y>ceiling.x || P.y<ceiling.y) discard;}''')
  sub("(!cpu || refresh && (g-lastShadow>.46 || lastShadow<0 || g<lastShadow))","(refresh || g-lastShadow>(cpu?.24:.066) || lastShadow<0 || g<lastShadow)")
  sub('Math.min(4,A.getParameter(anisotropy.', 'Math.min(cpu?2:quality.lodBias?4:8,A.getParameter(anisotropy.')
  sub('float grain=mix(.5,noise(floor(coord*215.)),.26+.74*fine);','float grain=mix(.5,noise(floor(coord*215.)),.065+.935*fine);')
+ sub('A.uniform1f(w.clock, g),','A.uniform1f(w.clock, g),A.uniform1f(w.rainTime,g),')
+ sub('A.uniform1i(reflected.outside,3);','A.uniform1f(reflected.rainTime,g);A.uniform1i(reflected.outside,3);')
+ sub("instances: F,","instances: F, bounds:N.animated?null:drawExtent(w,E),")
+ sub("for (let B of l)\n      (M &&", """const planes=viewPlanes(D);
+    let skipped=0,submitted=0;
+    for (let B of l){
+      if(B.bounds&&!visibleBound(planes,B.bounds)){skipped+=B.ids.length;continue}
+      submitted+=B.ids.length;
+      (M &&""")
+ sub("B.ids.length,\n        ));","""B.ids.length,
+        ));
+    }
+    if(u===e||u===i){
+      A.canvas.dataset.visible=String(submitted);
+      A.canvas.dataset.culled=String(skipped)
+    }""")
+ sub("if(cpu && (N.shape===", "if((cpu||quality.lodBias>0) && (N.shape===")
+ sub("u===i?B.lite:B.full","(u===i||M||u===reflected)?B.lite:B.full")
+ sub("u===i && B.lite ?", "(u===i||M||u===reflected) && B.lite ?")
+ sub("R = i ? (w ? 960","R = e.preview&&e.previewWidth ? e.previewWidth : i ? (w ? 960")
+ sub("w = D.width <= 480 && !n.nest ? i : e;","w = D.width <= 480 && !n.nest && !n.inspect ? i : e;")
+ sub("field:!!C.countrySite","inspect:!!e.previewWidth,field:!!C.countrySite")
  return s

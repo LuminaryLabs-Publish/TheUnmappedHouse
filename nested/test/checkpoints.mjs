@@ -41,4 +41,4 @@ for(let d=0;d<500;d++){
  memories[m.kind]=m.word;memories.last=state.carry;
  if([19,199,299].includes(d))memories[({19:'thread',199:'light',299:'knocks'})[d]]=['left','centre','right'][m.key]
 }
-writeFileSync('evidence/checkpoints.json',JSON.stringify(result,null,2));console.log(result);
+writeFileSync('evidence/'+(process.argv[3]||'checkpoints')+'.json',JSON.stringify(result,null,2));console.log(result);

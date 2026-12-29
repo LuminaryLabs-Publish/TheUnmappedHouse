@@ -35,5 +35,5 @@ for(let d=2;d<20;d++){
 }
 assert.equal(new Set(rows.map(r=>r.signature)).size,18);
 const log={rows,hingeSamples:362,minimumLeafHalfGap:min,injectedOffset:.003,seat:pin.seat,protectedRejections:4,unchangedClean:true};
-write('evidence/bedside-joinery.json',JSON.stringify(log,null,1));
+write('evidence/visual-10-joinery.json',JSON.stringify(log,null,1));
 console.log('geometry checked',rows.length,'local assemblies',rows.reduce((a,b)=>a+b.parts,0),'draw records')

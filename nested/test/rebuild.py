@@ -33,5 +33,5 @@ for f in sorted((base/'models').glob('Bedside-*.glb')):
 assert allSlots==list(range(20))
 assert names==[x['name'] for x in json.loads((base/'factories/region.nexus').read_text())['places']]
 report.update(parts=parts,assemblies=names)
-(base/'evidence/bedside-rebuild.json').write_text(json.dumps(report,indent=1,ensure_ascii=False)+'\n')
+(base/'evidence/visual-rebuild.json').write_text(json.dumps(report,indent=1,ensure_ascii=False)+'\n')
 print(len(names),'assemblies',parts,'parts',prod)

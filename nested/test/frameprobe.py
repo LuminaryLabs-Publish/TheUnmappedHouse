@@ -15,9 +15,9 @@ with sync_playwright() as pp:
      await new Promise(resolve=>requestAnimationFrame(resolve));
      if(world.dataset.frame!==before){let now=performance.now();times.push(Math.round(now-previous));previous=now;before=world.dataset.frame}
     }
-    gl.finish();return {room:house.dataset.room,gpu:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),width:world.width,height:world.height,frames:times.length,intervalsMs:times,gl:gl.getError(),triangles:Number(world.dataset.triangles)}
+    gl.finish();return {submitted:world.dataset.visible,culled:world.dataset.culled,room:house.dataset.room,gpu:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),width:world.width,height:world.height,frames:times.length,intervalsMs:times,gl:gl.getError(),triangles:Number(world.dataset.triangles)}
    }""")
   g.keyboard.up('ArrowRight');assert v['frames']>0 and v['gl']==0
   print(v,flush=True);result['samples'].append(v);g.close()
  b.close()
-(base/'evidence/bedside-frameprobe.json').write_text(json.dumps(result,indent=1))
+(base/'evidence'/((sys.argv[1] if len(sys.argv)>1 else 'bedside-frameprobe')+'.json')).write_text(json.dumps(result,indent=1))

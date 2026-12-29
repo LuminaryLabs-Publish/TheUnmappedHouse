@@ -1,0 +1,172 @@
+{
+ "rows": [
+  {
+   "id": 2,
+   "name": "June at Midnight",
+   "parts": 513,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 31,
+   "signature": "67a437f1133f63f8d9efe61d3548cd32e0b2abbc911868c57d5c824367094982"
+  },
+  {
+   "id": 3,
+   "name": "The Second Pillow",
+   "parts": 436,
+   "lights": 6,
+   "surfaces": 26,
+   "motions": 15,
+   "signature": "724e4c7100810799b86815884e51546d980aec8a9eae7badebd824b2ec2ca6f7"
+  },
+  {
+   "id": 4,
+   "name": "Sparrow Nest",
+   "parts": 596,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 17,
+   "signature": "20ee222dfd460afb88b66bbf2b89faa7d304df5c642fc71d33000483cd94b97d"
+  },
+  {
+   "id": 5,
+   "name": "Red Eiderdown",
+   "parts": 1066,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 23,
+   "signature": "f6d22bd21de4e3a24dad72e3e44188715c37a1dc5a329063778aa93a304deba0"
+  },
+  {
+   "id": 6,
+   "name": "The Borrowed Bed",
+   "parts": 425,
+   "lights": 6,
+   "surfaces": 26,
+   "motions": 17,
+   "signature": "996ad3da502be29fbd841f954d2b591b5bb60c06046327cf01f496d653165b79"
+  },
+  {
+   "id": 7,
+   "name": "Moon Quilt",
+   "parts": 423,
+   "lights": 6,
+   "surfaces": 15,
+   "motions": 15,
+   "signature": "08f5eff942560b053cb48e59b9924dfc0a6f938b16358a849af95c07214960e7"
+  },
+  {
+   "id": 8,
+   "name": "Eight O’Clock",
+   "parts": 867,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 17,
+   "signature": "e51f8580d89842005ea5b08932bfcadf6d9e85c0edb731476158bc7280f600e3"
+  },
+  {
+   "id": 9,
+   "name": "The Fever Room",
+   "parts": 552,
+   "lights": 6,
+   "surfaces": 5,
+   "motions": 15,
+   "signature": "2cf8e87f606d9599bd1266cefd2d62921b870e86e3f26faa96c31ef0dfd3e1f4"
+  },
+  {
+   "id": 10,
+   "name": "Window Seat",
+   "parts": 665,
+   "lights": 6,
+   "surfaces": 5,
+   "motions": 18,
+   "signature": "446807097326f0a642734ddc3f9383d836f927c582f1dca8ac454cbc37b80d73"
+  },
+  {
+   "id": 11,
+   "name": "The Linen Sky",
+   "parts": 391,
+   "lights": 6,
+   "surfaces": 25,
+   "motions": 15,
+   "signature": "db1db83ebeba22735be609c420e4fb1b54bb097c963bc58e9bc1abba971e4d29"
+  },
+  {
+   "id": 12,
+   "name": "Last Sleepover",
+   "parts": 510,
+   "lights": 6,
+   "surfaces": 17,
+   "motions": 16,
+   "signature": "7a2169225a9c17d4d7d587ecc304c6f29eeb29b3782dd820b1854847975e37fe"
+  },
+  {
+   "id": 13,
+   "name": "Green Slippers",
+   "parts": 910,
+   "lights": 6,
+   "surfaces": 5,
+   "motions": 31,
+   "signature": "ccbd06edc519531c5f44bd4fbd193b1a68a3c0efb87ce0d39b4eaf318928d233"
+  },
+  {
+   "id": 14,
+   "name": "The Narrow Landing",
+   "parts": 645,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 15,
+   "signature": "0c1a5789bc9488c6e1259db32f56b9b5790ec90f0e22af10b15f50b34b4a2015"
+  },
+  {
+   "id": 15,
+   "name": "A Stranger’s Diary",
+   "parts": 669,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 16,
+   "signature": "fd7ff4f1debc9fa5d52cf4d3ae3f8d62a3a92ba66e4e2a047f641923bba07ad9"
+  },
+  {
+   "id": 16,
+   "name": "Night Nurse",
+   "parts": 714,
+   "lights": 6,
+   "surfaces": 6,
+   "motions": 18,
+   "signature": "097b309b0f0fbc964f489ded7f9483ef6377e0017c7fef32f5cc88754eec13c5"
+  },
+  {
+   "id": 17,
+   "name": "Under the Eaves",
+   "parts": 530,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 21,
+   "signature": "e1aa6691f538fa8991c8ca571485c41ae9e3af81b82f506ed17ab61eb28399ff"
+  },
+  {
+   "id": 18,
+   "name": "Two Winters",
+   "parts": 508,
+   "lights": 6,
+   "surfaces": 4,
+   "motions": 31,
+   "signature": "f12926e71263e84895928ec6ab5a426094d51a87c36f4a8804c029260e4873c5"
+  },
+  {
+   "id": 19,
+   "name": "The Spare Key",
+   "parts": 663,
+   "lights": 6,
+   "surfaces": 5,
+   "motions": 15,
+   "signature": "3e23c58d3935c3df0eed819253ed7b1344c47939c28167b480344d089e8fbfaf"
+  }
+ ],
+ "hingeSamples": 362,
+ "minimumLeafHalfGap": 0.07992705352538956,
+ "injectedOffset": 0.003,
+ "seat": 0.042,
+ "protectedRejections": 4,
+ "unchangedClean": true
+}

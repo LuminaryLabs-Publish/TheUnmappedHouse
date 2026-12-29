@@ -38,4 +38,4 @@ for(let k of ['cup','boat','bird','lamp']){
 }
 let r=b.restore({schema:1,done:{'999':true},pack:{blanket:'none'},home:[4],resume:99},0);
 assert(!r.done[999]&&!r.pack.blanket&&!b.open(r,20)&&!r.resume);
-writeFileSync('evidence/bedside-memory.json',JSON.stringify(stats,null,1));console.log(stats)
+writeFileSync('evidence/visual-10-memory.json',JSON.stringify(stats,null,1));console.log(stats)

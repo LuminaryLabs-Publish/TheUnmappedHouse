@@ -2,7 +2,7 @@
 // Each transparent layer continues beyond the frame so a sidestep uncovers new paint.
 function rainWindow(room,rand,dusk,grain){
  const [W,H]=rainSpec.extent,[w,h]=rainSpec.picture;
- const sampling=typeof innerWidth!=="undefined" && innerWidth<720 ? .5 : .7;
+ const sampling=typeof innerWidth!=="undefined" && innerWidth<760 ? .5 : .7;
  const pad=(W-w)/2;
  const planes=rainSpec.planes.map(()=>{
    const canvas=ga();

@@ -11,7 +11,7 @@ harness.write_text(program+"""
 await Fa();Jr();Zr();
 window.geometry=async({d,seed})=>{
  const id=atlas[d].id,data=await Ga(id,seed+'/'+d,{intro:d===0,depth:d,memories:{}});
- const obj={...data,live:{...Na(data)}},cam=obj.home||_E(obj);
+ const obj={...data,live:{...Na(data)}},cam=d<2?housePose(d?homePlan.entry:homePlan.spawn):d<20?{x:0,y:1,z:6.17,yaw:0,pitch:-.058,fov:72}:obj.home||_E(obj);
  if(d<20){
    obj.country=Bedside.restore(null,20);
    if(d>=2){

@@ -1,6 +1,11 @@
    // Varnished wood, open weave, brushed metal and cool glazed ceramics.
    float rough=layer.x, metal=layer.y;
    float roughNoise=(grain-.5)*.11;
+   // Broad satin highlights across a folded hem, softer at high incidence.
+   if(finishId==2.){
+     float nap=pow(1.-sat(dot(v,n)),3.);
+     base=mix(base,base*vec3(1.21,1.14,1.09)+vec3(.012,.007,.005),nap);
+   }
    vec3 wind=vec3(noise(floor(coord.zyx*228.)),noise(floor(coord.yxz*131.)),grain)-.5;
    if(finishId==1.){
      vec3 axis=abs(n.y)>.65?coord.zyx:coord.yxz;
