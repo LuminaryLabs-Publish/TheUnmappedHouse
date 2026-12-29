@@ -23,6 +23,7 @@ for(let depth=0;depth<route.length;depth++){
  if(original){
    const before=await original.Ga(id,key,{intro:depth===0,depth,memories:{}});
    const prior=[before,original.Na(before)];
+   if(before.home&&before.home.y!==room.home?.y){assert.equal(room.home.y,1);assert(before.home.y>=1.86&&before.home.y<=2.3);before.home.y=1}
    if(sig!==hash(JSON.stringify(prior)))copyChanges.push(depth+1);
    if(id===1){
     const priorShape=JSON.parse(compatible(prior).replaceAll(prior[0].mystery.start,room.mystery.start));
@@ -36,7 +37,7 @@ for(let depth=0;depth<route.length;depth++){
 }
 const result={source:hash(readFileSync('game.html')),seed,rooms:signatures.length,links:signatures.length-1,signature:hash(signatures.join('')),comparedWithOriginal:Boolean(original),copyChanges};
 if(!original){
- const expected=JSON.parse(readFileSync('evidence/atlas.json'));
+ const expected=JSON.parse(readFileSync('evidence/bedside-atlas.json'));
  assert.equal(result.signature,expected.signature)
-}else writeFileSync('evidence/atlas.json',JSON.stringify(result,null,2)+'\n');
+}else writeFileSync('evidence/bedside-atlas.json',JSON.stringify(result,null,2)+'\n');
 console.log(result)

@@ -1,1 +1,22 @@
-{"id": "house.spatialPortal", "version": "1", "plane": 2.1, "radius": 0.5, "scale": 0.11, "arrivalZ": 6.17, "arrivalY": 1.82, "eye": 0.92, "bounds": [0.32, 0.846, 1.066], "collisionRadius": 0.23, "cabinet": [0.54, 0.034, 0.765], "cabinetEye": 0.2342}
+{
+  "id": "house.spatialPortal",
+  "version": "1",
+  "plane": 2.1,
+  "radius": 1,
+  "scale": 0.11,
+  "arrivalZ": 6.17,
+  "arrivalY": 1,
+  "eye": 0.92,
+  "bounds": [
+    0.32,
+    0.846,
+    1.066
+  ],
+  "collisionRadius": 0.23,
+  "cabinet": [
+    0.54,
+    0.034,
+    0.765
+  ],
+  "cabinetEye": 0.2342
+}

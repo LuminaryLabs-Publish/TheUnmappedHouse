@@ -21,7 +21,7 @@ for(let j=from;j<from+count;j++){
  line([a,3.05],[a,2.1],homeWalk);line([x+a,nest.entranceZ],[x+a,z+a],hallWalk);line([x+a,z+a],[0,z+a],hallWalk);line([a*.6,3.84],[a*.6,2.1001],hallWalk);
  let prev=1;
  for(let k=0;k<=32;k++){
-    const v=roomFloor(a,2.6-k/64);
+    const v=roomFloor(a,3.1-k/32);
     assert(v.scale<=prev&&v.pace>0&&Number.isFinite(v.y));prev=v.scale
  }
  assert(Math.abs(prev-nest.scale)<1e-8);budget.roundTrips++;

@@ -3,7 +3,7 @@ let moveSet='wasd';
 function houseKey(code){let i=moveSet.indexOf(code.replace('Key','').toLowerCase());return i>=0?'Key'+'WASD'[i]:/^Key[WASD]$/.test(code)&&moveSet!=='wasd'?'Unmapped':code}
 function houseVisible(r,cam,p){
  if(!p||!cam)return false;
- if(r.id===1&&!r.kitchen)return cam.x<3.58&&cam.z<4.25&&cam.x>=-1.02&&(p[0]-cam.x)*Math.sin(cam.yaw)-(p[2]-cam.z)*Math.cos(cam.yaw)>.095;
+ if(r.id===1&&!r.kitchen)return cam.x<4.98&&cam.z<5.55&&cam.x>=-1.02&&(p[0]-cam.x)*Math.sin(cam.yaw)-(p[2]-cam.z)*Math.cos(cam.yaw)>.095;
  const dx=p[0]-cam.x,dz=p[2]-cam.z;
  if(dx*Math.sin(cam.yaw)-dz*Math.cos(cam.yaw)<=.16)return false;
  for (const item of r.items) {
@@ -38,14 +38,16 @@ function houseAngle(r,point,detail,step){
 }
 async function houseBoot(){
  await Fa();Jr();ji();Zr();
- const $=hb, saveKey='house.atlas.1', prior='house.atlas.0',notes=$('notes'),stage=$('house');
+ const classic=location.hash==='#classic',$=hb,saveKey=classic?'house.atlas.1':'house.bedside.1',prior=classic?'house.atlas.0':'house.atlas.1',notes=$('notes'),stage=$('house');
  quietHouse(stage);
  const fragments=['I drew a west wing so Mum would know where to find me after school.','The last light in the water is our kitchen window. I rubbed its pattern into this page.','Three taps. A pause. Three taps back. I know that little silver ring.','The girl asleep in the library is me. The rain has soaked through both sides of our drawing.','It was never a wall. Mum drew the other half of an open door.'];
  const acts=['The House Inside the Cabinet','Lights Left On','The Other Pencil','The Girl at the Desk','Leave a Light for Me'];
  let stable=true,room,display,busy=true,blocked=false,map=[],cycle=-1,hints=0,captionTimer=0;
- const validProfile=w=>w&&[2,3].includes(w.version)&&Number.isSafeInteger(w.depth)&&w.depth>=0&&w.depth<Number.MAX_SAFE_INTEGER-1&&typeof w.seed==='string'&&w.seed.trim().length&&w.seed.length<=48;
- function fresh(seed){return{version:3,seed,depth:0,state:null,memo:[],motion:matchMedia('(prefers-reduced-motion: reduce)').matches,volume:.7,captions:false,markers:false,assisted:false,keys:'wasd',facts:{}}}
- let saved=Oa(saveKey),old=Oa(prior);
+ const validProfile=w=>w&&[2,3,4].includes(w.version)&&Number.isSafeInteger(w.depth)&&w.depth>=0&&w.depth<Number.MAX_SAFE_INTEGER-1&&typeof w.seed==='string'&&w.seed.trim().length&&w.seed.length<=48;
+ function fresh(seed){return{version:classic?3:4,seed,depth:0,state:null,memo:[],motion:matchMedia('(prefers-reduced-motion: reduce)').matches,volume:.7,captions:false,markers:false,assisted:false,keys:'wasd',facts:{}}}
+ let saved=Oa(saveKey),old=Oa(saveKey+'.previous');
+ if(!validProfile(old))old=Oa(prior);
+ if(!validProfile(old))old=Oa('house.atlas.0');
  let input=validProfile(saved)?saved:validProfile(old)?old:null;
  let w=fresh(input?.seed||'rain-'+Math.random().toString(36).slice(2,8)),legacy=null;
  if(input){w.pose=input.pose;w.tea=Number.isInteger(input.tea)?input.tea&3:0;if(input.west&&typeof input.west.key==='string'&&input.west.state)w.west=input.west;w.depth=input.depth;w.returned=input.returned===true&&w.depth>0&&w.depth%500===0; w.memo=Array.isArray(input.memo)?input.memo.filter(v=>typeof v==='string').slice(-12):[];
@@ -55,8 +57,17 @@ async function houseBoot(){
    if(['wasd','esdf','ijkl'].includes(input.keys))w.keys=input.keys;
    if(input.facts&&typeof input.facts==='object'&&!Array.isArray(input.facts))w.facts=Object.fromEntries(Object.entries(input.facts).filter(([k,v])=>/^[A-Za-z]{2,16}$/.test(k)&&typeof v==='string'&&(k==='last'?v.length<=300:['left','centre','right','near','middle','far'].includes(v))));
  }
+ if(!classic){
+  w.country=Bedside.restore(input?.country,w.depth);
+  lookPrefs=w.country.look;
+  if(!input||input.version!==4)Bedside.visit(w.country,w.depth);
+  if(input?.version<4&&w.depth>=2&&w.depth<20&&w.state?.open)Bedside.finish(w.country,w.depth,0);
+  if(input?.version===4)w.fieldPose=input.fieldPose;
+ }
  moveSet=w.keys;document.querySelector('.walk span').textContent=w.keys.toUpperCase()+' to walk · Drag to look';
- function persist(){rememberWest();try{localStorage.setItem(saveKey,JSON.stringify(w));stable=true}catch{stable=false}stage.dataset.saved=String(stable);$('number').textContent='Room '+String(w.depth+1).padStart(3,'0')+'  /  '+room.house+(stable?'':'  /  unsaved')}
+ function persist(){rememberWest();try{const raw=JSON.stringify(w),last=localStorage.getItem(saveKey);
+ if(last!==raw){if(last&&validProfile(Oa(saveKey)))try{localStorage.setItem(saveKey+'.previous',last)}catch{}
+ localStorage.setItem(saveKey,raw)}stable=true}catch{stable=false}stage.dataset.saved=String(stable);if(w.country){stage.dataset.outings=w.country.home.join('');stage.dataset.finds=Object.keys(w.country.found).length}$('number').textContent='Room '+String(w.depth+1).padStart(3,'0')+'  /  '+room.house+(stable?'':'  /  unsaved')}
  const line=text=>{$('line').textContent=text};
  function add(parent,tag,id){const x=document.createElement(tag);if(id)x.id=id;parent.append(x);return x}
  let caption=add(stage,'div','caption');caption.setAttribute('role','status');
@@ -104,7 +115,7 @@ async function houseBoot(){
    const yaw=c.yaw+Math.PI;
    const tilt=(!w.motion&&c.z>=nest.lip)?cabinetApproach({...c,yaw},roomFloor(c.x,c.z)):0;
    const lookingOut=insideDoor(c.x,c.z)&&Math.cos(yaw)<-.5;
-   renderer.view({...c,yaw,pitch:lookingOut?.114:(inWest()?-.09:-.258+tilt),followTilt:tilt})
+   renderer.view({...c,yaw,pitch:lookingOut?.114:(inWest()?-.09:-.072+tilt),followTilt:tilt})
  };
  let lastSpot=0;
  function checkpoint(c,force=false){
@@ -127,7 +138,7 @@ async function houseBoot(){
    if(inWest()!==little)return;
    if(little&&available()){
      const q=dormerPose(c),s=threshold(q.x,q.z);
-     if(s.t>0)c.y=nestY+nestScale*(s.y-.16*(1-s.t))
+     if(s.t>0)c.y=nestY+nestScale*(s.y)
    }
    return c
  }
@@ -147,6 +158,7 @@ async function houseBoot(){
    if(enter){
      if(!suite.visited)w.memo=[...w.memo,room.title+' · '+current().exit].slice(-8);
      suite.visited=true;
+     if(region()){Bedside.finish(w.country,0,0);Bedside.visit(w.country,1)}
    }else{
      suite.westState=w.state;
      live=null;cache=null;scope++;delete stage.dataset.portal
@@ -156,6 +168,7 @@ async function houseBoot(){
    w.state=enter?suite.westState:suite.outerState;
    Object.assign(suite.controller.home,enter?smallPose(room.home):room.home);
    updateLabel();hints=0;caption.textContent='';
+   if(!enter&&region())Bedside.visit(w.country,0);
    sound.room(room);paint();
    sound.event('pass',enter?[0,.8,7.6]:[0,.24,2.1]);
  }
@@ -192,10 +205,10 @@ async function houseBoot(){
        // Implicit midpoint samples prevent a big step in and a short
        // step back across the same steep part of the scale field.
        let speed=roomFloor(c.x,c.z).pace;
-       if(c.z>=nest.lip-.02&&c.z<nest.lip+1.32){
+       if(c.z>=nest.lip-.02&&c.z<nest.lip+1.85){
          for(let n=0;n<3;n++)speed=roomFloor(c.x+dx*speed/(2*pieces),c.z+dz*speed/(2*pieces)).pace;
        }
-       const here=dormerPose(c),inGate=inWest()&&available()&&here.z<2.74&&here.z>2.08&&Math.abs(here.x)<.71;
+       const here=dormerPose(c),inGate=inWest()&&available()&&here.z<3.11&&here.z>2.08&&Math.abs(here.x)<.71;
        if(inGate)speed*=threshold(here.x,here.z).scale;
        const X=c.x+dx*speed/pieces;
        let Z=c.z+dz*speed/pieces;
@@ -205,7 +218,7 @@ async function houseBoot(){
         const center=Math.sign(c.x)*Math.max(0,Math.abs(c.x)-Math.abs(c.z-Z)*1.33);
         if(allowedFloor(parent,child,center,Z))c.x=center
        }
-       if(inWest()&&available()&&Math.abs(c.x-nestX)<.71*nestScale&&here.z>=2.08&&here.z<2.74){
+       if(inWest()&&available()&&Math.abs(c.x-nestX)<.71*nestScale&&here.z>=2.08&&here.z<3.11){
          Z=Math.max(Z,nestZ+nestScale*(Math.abs(c.x-nestX)<.17*nestScale&&live?2.1001:2.19));
          c.z=Z
        }else if(allowedFloor(parent,child,c.x,Z))c.z=Z;
@@ -220,13 +233,13 @@ async function houseBoot(){
      const zone=zoneAt(c);if(stage.dataset.zone!==zone)stage.dataset.zone=zone;
      if(zone==='Kitchen'){
        const q=inWest()?dormerPose(c):c,flag=inWest()?2:1;
-       if(!(w.tea&flag)&&Math.hypot(q.x-1.38,q.z-7.39)<1.54){w.tea=(w.tea||0)|flag;persist()}
+       if(!(w.tea&flag)&&Math.hypot(q.x-1.38,q.z-10.19)<1.54){w.tea=(w.tea||0)|flag;persist()}
      }
      if(inWest()&&available()){
        const local=dormerPose(c);
        const t=threshold(local.x,local.z);
        if(t.t>0){
-        c.y=nestY+nestScale*(t.y-.16*(1-t.t));q.scale*=t.scale;
+        c.y=nestY+nestScale*(t.y);q.scale*=t.scale;
         if(local.z<2.101&&Math.abs(local.x)<.17&&live&&!inactive())void go(true)
        }
      }
@@ -243,7 +256,7 @@ async function houseBoot(){
      const dx=x-prev.x,dz=z-prev.z,span=Math.hypot(dx,dz);
      const angle=heading??Math.atan2(dx,-dz),off=angle-prev.yaw;
      const yawDiff=Math.atan2(Math.sin(off),Math.cos(off));
-     await tween(Math.max(320,span*389,Math.abs(yawDiff)*295),t=>{
+     await tween(Math.max(320,span*556,Math.abs(yawDiff)*295),t=>{
        const c={...prev,x:prev.x+dx*t,z:prev.z+dz*t,yaw:prev.yaw+yawDiff*ease(t*Math.max(1,span*1.5)),pitch:prev.pitch+(-.136-prev.pitch)*ease(t*3)};
        c.y=mini?nest.height:roomFloor(c.x,c.z).y;
        renderer.view(mini?smallPose(c):c,!w.motion);
@@ -256,13 +269,13 @@ async function houseBoot(){
      if(start.z>2.73||Math.abs(start.x)>.426)await walkLegs(routeTo([start.x,start.z],[0,3.146],homeWalk));
      const from=renderer.pose(),span=from.z-nest.lip,samples=[0],steps=512;
      for(let j=1;j<=steps;j++)samples.push(samples[j-1]+span/steps/roomFloor(0,from.z-span*(j-.5)/steps).pace);
-     await tween(Math.max(500,405*samples[steps]),t=>{
+     await tween(Math.max(500,556*samples[steps]),t=>{
        let j=1,d=t*samples[steps];
        while(j<steps&&samples[j]<d)j++;
        const u=(j-1+(d-samples[j-1])/(samples[j]-samples[j-1]||1))/steps;
        const z=from.z-span*u,x=from.x*(1-ease(u*2)),q=roomFloor(x,z);
        const yaw=Math.atan2(Math.sin(from.yaw),Math.cos(from.yaw))*(1-ease(t*3));
-       const pitch=-.258+cabinetApproach({x,z,yaw:0},q)+(from.pitch+.258-cabinetApproach(from,roomFloor(from.x,from.z)))*(1-ease(t*3));
+       const pitch=-.072+cabinetApproach({x,z,yaw:0},q)+(from.pitch+.072-cabinetApproach(from,roomFloor(from.x,from.z)))*(1-ease(t*3));
        renderer.view({x,y:q.y,z,yaw,pitch,fov:from.fov},!w.motion);stage.dataset.scale=q.scale.toFixed(4)
      })
    }
@@ -295,16 +308,17 @@ async function houseBoot(){
     const size=roomFloor(g.pose.x,g.pose.z).scale;
     if(!inWest()&&stage.dataset.scale!==size.toFixed(4))stage.dataset.scale=size.toFixed(4)
    }
+   if(region())fieldFrame(g);else pointer.hidden=true;
    for(const button of $('targets').children){
     let [x,y]=g.project(inWest()?smallPoint(button.site):button.site);
-    const show=Number.isFinite(x+y)&&x>20&&x<1580&&y>60&&y<825&&houseVisible(room,storyCamera(g.pose),button.site);
+    const show=Number.isFinite(x+y)&&x>20&&x<1580&&y>60&&y<825&&(button.field?fieldVisible(button,storyCamera(g.pose)):houseVisible(room,storyCamera(g.pose),button.site));
     button.hidden=!show;
     if(show){button.style.left=x/16+'%';button.style.top=y/9+'%'}
    }
  }
  function point(cmd,step,detail=false){
    let target=cmd[2]; if(!target)return;
-   if(inWest()){setView(step===3?room.home:{x:1.979,y:1.52,z:3.814,yaw:.248,pitch:-.26,fov:52});return}
+   if(inWest()){setView(step===3?room.home:{x:1.979,y:1,z:3.814,yaw:.248,pitch:-.001,fov:52});return}
    const config=houseAngle(room,target,detail,step);
    if(room.station&&step>0){
     const st=room.station;
@@ -316,6 +330,8 @@ async function houseBoot(){
  }
  function paint(focus=false){
    let s=w.state,m=room.mystery;
+   if(room.countrySite)syncCountry(s);
+   if(region()&&inWest()&&s.open)Bedside.finish(w.country,1,0);
    Object.assign(room.live,s);renderer.state();
    let describe=false;
    if(s.phase===2&&s.choice<0){
@@ -330,6 +346,11 @@ async function houseBoot(){
    const root=$('targets'),bar=$('verbs');bar.replaceChildren();root.replaceChildren();
    function make(label,action,parent=bar){
      let b=add(parent,'button');b.type='button';b.textContent=label;b.onclick=action;return b;
+   }
+   if(region())fieldPins(make,root,bar);
+   if(room.countrySite){
+    if(s.open)preheat();
+    line(fieldMessage||'');project(display);persist();return
    }
    const revision=s.revision;
    if(w.returned){
@@ -356,7 +377,7 @@ async function houseBoot(){
     if(describe){let a=make('Describe',()=>{line(inWest()?m.clue.replaceAll('{at}',m.word):s.line);a.setAttribute('aria-pressed','true')});a.id='describe';a.title='Describe the physical evidence'}
     if(s.phase>0){let r=make('↶',()=>act({op:'reset',rev:revision}));r.setAttribute('aria-label','Repeat experiment');r.title='Repeat experiment'}
    }
-   if(first())line('');
+   if(first())line(fieldMessage||'');
    else if(room.id===1&&s.phase===0)line('');
    if(s.open&&!first()){
      line(w.depth%20===19?leaves[Math.floor(w.depth%500/20)]:'');
@@ -392,7 +413,7 @@ async function houseBoot(){
   }catch(err){console.error(err);line('That action was interrupted. Try again.')}finally{busy=false}
  }
  async function load(){
-  busy=true;suite=null;stage.dataset.layout='single';live=null;scope++;delete stage.dataset.portal;display=null;renderer.suspend();caption.textContent='';hints=0;
+  busy=true;fieldMessage='';focusedField=null;suite=null;stage.dataset.layout='single';live=null;scope++;delete stage.dataset.portal;display=null;renderer.suspend();caption.textContent='';hints=0;
   try{
    let run=Math.floor(w.depth/500);
    if(cycle!==run){map=Ya(w.seed,run);cycle=run}
@@ -406,7 +427,14 @@ async function houseBoot(){
      Object.assign(w.state,{open:true,phase:4,mark:data.mystery.stamp,choice:data.mystery.key,line:'This passage was already unlocked in my notebook.'})
     }else if(incomplete)w.state.line='Your notes are safe. Look again here. '+w.state.line;
    }
-   legacy=null;room=staged?.obj??adopt(data,w.state);bindRoom();if(landing){room.landing=landing;landing=null}
+   legacy=null;room=staged?.obj??adopt(data,w.state);
+   if(room.countrySite){syncCountry(w.state);Object.assign(room.live,w.state);
+    const c=w.fieldPose;
+    if(!landing&&c&&c.depth===w.depth&&[c.x,c.z,c.yaw,c.pitch,c.fov].every(Number.isFinite)&&room.limit(c.x,c.z)){
+      landing={x:c.x,z:c.z,y:1+Bedside.height(w.country,w.depth,c.x,c.z),yaw:c.yaw,pitch:Dr(c.pitch,-1.29,1.29),fov:Dr(c.fov,40,84)}
+    }
+   }
+   bindRoom();if(landing){room.landing=landing;landing=null}
    const paired=!w.returned&&(id===0||id===1);
    const target=paired?await makeInterior():room;
    display=await renderer.load(target);
@@ -416,7 +444,7 @@ async function houseBoot(){
    sound.room(room);paint();
    stage.dataset.room=id;
    stage.dataset.depth=w.depth;
-   if(w.state.phase===0&&!first()&&id!==1){
+   if(!room.countrySite&&w.state.phase===0&&!first()&&id!==1){
      const d=w.depth%500;
      line((d%100===0?fragments[Math.floor(d/100)-1]+' ':d%20===0?current().section+' · ':'')+w.state.line)
    }
@@ -429,12 +457,13 @@ async function houseBoot(){
  const first=()=>w.depth%500===0;
  const available=()=>!w.returned&&(first()||w.state?.open);
  function preheat(){
-   const d=w.depth+1,key=w.seed+'/'+d;
+   const d=region()?Bedside.next(w.depth):w.depth+1,key=w.seed+'/'+d;
    if(cache?.key===key)return; const serial=++scope;
    const facts={...w.facts};
    cache={key,value:Ga(atlas[d%500].id,key,{depth:d,memories:facts}).then(async data=>{
     let obj=adopt(data,Na(data));
-    if(d%500===0){obj.kitchen=true;obj.home={x:0,y:1.91,z:6.35,pitch:-.22,yaw:0,fov:52}}
+    if(d===0){obj.home=housePose(homePlan.spawn)}
+    else if(d%500===0){obj.kitchen=true;obj.home={x:0,y:1.91,z:6.35,pitch:-.22,yaw:0,fov:52}}
     const p=xt(obj.home??_E(obj));
     if(serial!==scope)return null;
     const prepared=pa(obj,p.project,$('world').width);obj.prepared=prepared;
@@ -446,6 +475,15 @@ async function houseBoot(){
  }
  function adopt(data,state){
   let obj={...data,live:{...state}};
+  if(!classic&&data.depth>=0&&data.depth<20&&!w.returned){
+    obj.country=w.country;
+    if(obj.id>=2){
+     obj.countrySite=true;obj.grid=Bedside.layout(obj.id,w.seed);
+     obj.home={x:0,y:1,z:6.17,yaw:0,pitch:-.058,fov:72};
+     obj.limit=(x,z)=>Bedside.walk(obj.grid,x,z,w.country,obj.id);
+     if(w.country.done[obj.id]!==undefined)Object.assign(obj.live,{phase:4,open:true})
+    }
+  }
   if(w.returned&&obj.id===0){obj.kitchen=true;obj.home={x:0,y:1.91,z:6.35,pitch:-.22,yaw:0,fov:52};return obj}
   if(obj.id===0)obj.home=housePose(homePlan.spawn);
   return obj
@@ -454,7 +492,7 @@ async function houseBoot(){
  // forward-only players a clear sightline at standing height without any UI.
  function alignAfterPuzzle(){
    if(room.id<=1)return;
-   Object.assign(room.home,{x:0,y:1.82,yaw:0,pitch:-.209});
+   Object.assign(room.home,{x:0,y:nest.height,yaw:0,pitch:-.209});
    room.speed=1;stage.dataset.scale='1'
  }
  function bindRoom(){
@@ -465,7 +503,7 @@ async function houseBoot(){
   Object.defineProperties(room,{
    track:{value:(cam,dx,dz)=>{
     if(!available())return false;
-    if(Math.abs(cam.x)<.7&&cam.z>=2.09&&cam.z<2.68){
+    if(Math.abs(cam.x)<.7&&cam.z>=2.09&&cam.z<3.11){
       const q=threshold(cam.x,cam.z,eye()),limit=.32-seamSpec.collisionRadius*q.scale;
       const clearance=.69;
       cam.x=Dr(cam.x+dx,-Math.max(clearance,Math.abs(cam.x)),Math.max(clearance,Math.abs(cam.x)));
@@ -476,6 +514,7 @@ async function houseBoot(){
     return false
    }},
    approach:{value:cam=>{
+    if(room.countrySite&&cam.z<1.9)cam.y=1+Bedside.height(w.country,w.depth,cam.x,cam.z);
     if(!available()||inactive()||crossing)return;
     const q=threshold(cam.x,cam.z,eye());
     if(q.t>0||room.speed<1){
@@ -503,7 +542,7 @@ async function houseBoot(){
  async function go(walked=false){
    if(inactive()||crossing||!available())return;
    crossing=true;busy=true;stage.dataset.travel='true';
-   const old={...w,facts:{...w.facts},memo:[...w.memo]};
+   const old={...w,country:w.country?structuredClone(w.country):undefined,facts:{...w.facts},memo:[...w.memo]};
    try{
     if(suite&&first()){await followCabinet();return}
     if(!cache)preheat();
@@ -525,8 +564,17 @@ async function houseBoot(){
     sound.event('pass',[0,eye(),2.1]);
     w.memo=[...w.memo,room.title+' · '+current().exit].slice(-8);
     if(w.depth%500===499)w.returned=true;
-    w.pose=null;w.depth++;w.state=null;
-    await load();
+    const target=region()?Bedside.next(w.depth):w.depth+1;
+    let message='';
+    if(region()){
+      if(target===0){
+       message=Bedside.returning(w.country,w.depth);cache=null;landing=null;
+       w.country.resume=0
+      }
+      Bedside.visit(w.country,target)
+    }
+    w.pose=null;w.fieldPose=null;w.depth=target;w.state=null;
+    await load();if(message)notice(message);
     if(!display)throw Error('restore');
    }catch(err){console.error(err);w=old;cache=null;await load()}
    finally{crossing=false;busy=false;stage.dataset.travel='false';if(w.returned)$('staff').hidden=false;}
@@ -546,6 +594,8 @@ async function houseBoot(){
  $('hint').onclick=()=>{
   if(notes.open)notes.close();
   if(w.returned){$('book').click();return}if(inactive())return;const s=w.state,m=room.mystery;
+  if(room.countrySite){fieldHint();return}
+  if(region()&&first()&&w.country.home.length){notice(nextClue());return}
   if(available()){
    if(first()&&insideDoor(renderer.pose().x,renderer.pose().z))line('Follow the lamps to the last picture. Turn right.');
    else if(first())line(hints++===0?'Something low in the room has a different light.':'Walk close to the gap between the lower dresser doors.');
@@ -595,15 +645,17 @@ async function houseBoot(){
    }
    add(journey,'p').textContent=returned?'The last page smells of tea.':room.title+'. '+(first()?'Rain keeps time on the glass.':'I mark this page for later.');
    if(returned)$('map').textContent='Mum opens the door. Two warm cups, one silver ring, the stripe of light across my bed. “I left it open for you.” The rain stops.';
+   if(w.country)notebook();
    notes.showModal();notes.scrollTop=0
  };
  $('close').onclick=()=>notes.close();$('credits').onclick=()=>{$('staff').hidden=!$('staff').hidden};
  $('volume').oninput=()=>{w.volume=Number($('volume').value)/100;sound.level(w.volume);persist()};
  $('keys').onchange=()=>{moveSet=w.keys=$('keys').value;document.querySelector('.walk span').textContent=w.keys.toUpperCase()+(suite?' to walk · T to turn around':' to walk · Drag to look');persist()};
- for(const [id,k] of [['assisted','assisted'],['motion','motion'],['captionToggle','captions'],['markers','markers']])$(id).onchange=()=>{w[k]=$(id).checked;caption.textContent='';paint()};
- $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,tea:0,pose:null,returned:false,depth:0,state:null,facts:{},memo:[]};cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
+ for(const [id,k] of [['assisted','assisted'],['motion','motion'],['captionToggle','captions'],['markers','markers']])$(id).onchange=()=>{w[k]=$(id).checked;caption.textContent='';paint();if(w.country&&notes.open)notebook()};
+ $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,tea:0,pose:null,returned:false,depth:0,state:null,facts:{},memo:[]};if(w.country){w.country=Bedside.stock();Bedside.visit(w.country,0);lookPrefs=w.country.look;w.fieldPose=null}cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
  window.addEventListener('keydown',ev=>{
-  if(ev.repeat||ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.matches('input,select'))return;
+  if(ev.repeat||ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.matches('input,select,textarea'))return;
+  if(ev.code==='KeyF'&&focusedField&&!inactive()&&moveSet!=='esdf'){focusedField.click();return}
   if(ev.code==='KeyG'&&w.assisted&&!notes.open){assist();return}
   if(ev.code==='KeyT'&&suite&&!inactive()){turnButton.click();return}
   if(ev.code==='KeyN')notes.open?notes.close():$('book').click();

@@ -1,0 +1,9 @@
+{
+  "id": "house.child",
+  "body": 1.1,
+  "eyes": 1,
+  "speed": 1.8,
+  "collision": 0.17,
+  "reach": 1,
+  "grip": 1.24
+}

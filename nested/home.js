@@ -1,6 +1,8 @@
 // Architectural plan in house metres. Both homes evaluate these exact same joints.
 function buildHome(room,mesh,palette,group,surface,lights,display){
- const {box:B,pole:P,ring:R,ball:N}=mesh,mini=room.id===1,pi=Math.PI,both=[-1,1];
+ let ax=0,az=0;
+ const anchored=fn=>(x,y,z,...v)=>fn(x+ax,y,z+az,...v);
+ const B=anchored(mesh.box),N=anchored(mesh.ball),P=anchored(mesh.pole),R=anchored(mesh.ring),mini=room.id===1,pi=Math.PI,both=[-1,1];
  const H=homePlan.height,[L,F,U,Z]=homePlan.envelope;
  const wood='#88472f@wood',dark='#542d27@wood',gold='#dfac59@brass',pale='#f4dfbd@paper',tea='#463236@wood',green='#305357@paint',red='#9d3935@cloth',blue='#38536b@cloth',linen='#ead2a7@cloth',milk='#ecdbb2@porcelain';
  const W=(x,y,z,w,h,d,c=wood)=>B(x,y,z,w,h,d,c,palette.wood);
@@ -9,7 +11,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  const hoop=(x,y,z,r,b,c=gold)=>R(x,y,z,r,b,c,pi/2);
  const parts=display.models=[];
  function model(name,fn){
-   const a=mesh.drawCount();fn();parts.push([name,a,mesh.drawCount()-a])
+   const a=mesh.drawCount();ax=az=0;fn();ax=az=0;parts.push([name,a,mesh.drawCount()-a])
  }
  const finish=(name,fn)=>model(name,fn);
  function shade(x,y,z,r){
@@ -98,17 +100,17 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
   B((L+U)/2,-.06,(F+Z)/2,U-L,.12,Z-F,'#99604b@floorboard',palette.wood);
   A((L+U)/2,H+.066,(F+Z)/2,U-L+.14,.132,Z-F+.14,'#d9baa7@paper');
   for(let i of both){
-    A(4.38,H+.899,4.95+2.186*i,11.346,.172,4.716,'#473541@wood',i*.343);
-    W(4.38,H+.029,4.95+4.314*i,11.491,.19,.185,dark)
+    A(6.18,H+1.07,6.35+2.805*i,14.95,.172,6.06,'#473541@wood',i*.343);
+    W(6.18,H+.029,6.35+5.659*i,15.02,.19,.185,dark)
   }
-  W(4.38,H+1.744,4.95,11.42,.13,.205,wood);
+  W(6.18,H+2.104,6.35,14.98,.13,.205,wood);
   const horizontal=(a,b,z)=>wall((a+b)/2,z,b-a);
   function vertical(a,b,x){wall(x,(b+a)*.5,b-a,1)}
   vertical(F,Z,U);
   if(mini){vertical(F,hallPlan.arrival-.815,L);vertical(hallPlan.arrival+.815,Z,L);A(L,2.776,hallPlan.arrival,.117,.65,1.64,wood)}
   else vertical(F,Z,L);
   for(const [x,a,b] of homePlan.partitions)vertical(a,b,x);
-  for(let z of [4.25,5.65]){
+  for(let z of [5.55,7.45]){
    let prev=L;
    for(const [_,x,w] of homePlan.doors.filter(k=>k[0]===z)){
     horizontal(prev,x-w/2,z);prev=x+w/2;A(x,2.738,z,w,.728,.109,'#c99b82');
@@ -119,9 +121,9 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
   }
   horizontal(L,-.57,F);W(0,1.84,F,1.14,2.52,.09,dark);
   if(mini)W(0,.292,F,1.14,.585,.104,dark);
-  horizontal(.57,.988,F);sash(2.017,F,2.058);horizontal(3.046,4.225,F);sash(4.753,F,1.056);
-  horizontal(5.281,7.054,F);sash(8.093,F,2.078);horizontal(9.132,U,F);
-  horizontal(L,-.11,Z);sash(.916,Z,2.052,-1);horizontal(1.942,5.88,Z);sash(7.429,Z,3.098,-1);horizontal(8.978,U,Z);
+  horizontal(.57,.988,F);sash(2.017,F,2.058);horizontal(3.046,6.025,F);sash(6.553,F,1.056);
+  horizontal(7.081,10.404,F);sash(11.443,F,2.078);horizontal(12.482,U,F);
+  horizontal(L,-.11,Z);sash(.916,Z,2.052,-1);horizontal(1.942,9.48,Z);sash(11.029,Z,3.098,-1);horizontal(12.578,U,Z);
   for(const [wall,x,width] of homePlan.doors){
     for(const i of both){
       W(x+width*.5*i,1.134,wall,.114,2.297,.188,dark);
@@ -129,10 +131,10 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
     }
     for(let y of [.242,1.14,2.087])P(x-width*.5+.061,y,wall,.013,.015,.084,gold)
   }
-  for(let k=0;k<3;k++)hanging(.62+k*3.68,4.95);
-  for(let x of [4.72,7.59,1.18,7.02])hanging(x,x===4.72||x===7.59?3.06:7.318);
-  B(4.38,.011,4.95,9.42,.016,.904,'#bc7753@cloth',palette.rug);
-  B(7.17,.01,7.5,3.77,.018,2.675,'#d39464@cloth',palette.rug)
+  for(let k=0;k<3;k++)hanging(.74+k*5.35,6.49);
+  for(let x of [6.52,10.94,1.18,10.62])hanging(x,x===6.52||x===10.94?3.06:10.118);
+  B(6.18,.011,6.5,13.2,.016,.904,'#bc7753@cloth',palette.rug);
+  B(10.77,.01,10.3,3.77,.018,2.675,'#d39464@cloth',palette.rug)
  });
  model('dresser and joinery',()=>{
     crossingArt(room,mesh,palette,group,surface,lights);
@@ -195,14 +197,14 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    B(.748,.014,3.39,2.56,.023,1.221,'#c99673@cloth',palette.rug);
    portrait(3.293,1.968,.87,.385,.678)
  });
- model('bath and study',()=>{
+ model('bath and study',()=>{ax=1.8;
    A(4.75,.305,1.418,1.939,.573,.806,milk);A(4.75,.588,1.418,1.772,.023,.649,'#81bbc2@glass');
-   A(5.552,.404,2.55,.622,.807,.985,green);N(5.524,.883,2.55,.331,.126,.394,milk);
+   ax=2.2;A(5.552,.404,2.55,.622,.807,.985,green);N(5.524,.883,2.55,.331,.126,.394,milk);
    W(6.35,1.38,2.396,.501,2.748,2.695,dark);
    for(let j=0;j<6;j++)W(6.61,.32+.43*j,2.396,.077,.056,2.687,wood);
-   table(8.19,1.592,2,.931);lamp(7.511,.8,1.534);books(8.704,.802,1.63);plant(9.34,0,3.709,1.41)
+   ax=3.35;table(8.19,1.592,2,.931);lamp(7.511,.8,1.534);books(8.704,.802,1.63);ax=3.6;plant(9.34,0,3.709,1.41)
  });
- model('kitchen and entry',()=>{
+ model('kitchen and entry',()=>{az=2.8;
    W(-.614,.45,7.36,.636,.908,2.994,green);W(.831,.45,8.771,3.185,.908,.601,green);
    W(-.614,.934,7.36,.704,.067,3.069);W(.789,.934,8.791,3.411,.068,.684);
    table(1.08,7.38,1.464,.881);cup(.746,.8,7.41);
@@ -214,12 +216,12 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
      hoop(1.406,.809,7.39,.108,.003,'#d38e64@glass');
      for(let i=0;i<3;i++)N(1.531+.047*i,.808,7.437+.042*i,.015-.003*i,.005,.021,'#cf9965@glass')
    }
-   table(2.92,7.19,.486,1.534,.467);
-   W(3.671,1.197,9.065,1.148,2.398,.105,dark);
+   ax=1.1;table(2.92,7.19,.486,1.534,.467);
+   ax=1.65;W(3.671,1.197,9.065,1.148,2.398,.105,dark);
    for(let h of [.58,1.759])W(3.67,h,8.993,.894,.96,.045);
    N(4.104,1.031,8.93,.049,.053,.043,gold)
  });
- model('fireside',()=>{
+ model('fireside',()=>{ax=3.6;az=2.8;
    W(9,.297,7.58,1,.438,2.388,dark);
    A(9.342,.782,7.58,.307,1.014,2.324,blue);
    for(let i of [-1,0,1]){
@@ -228,7 +230,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    }
    for(let k of [-1,0,1])N(8.859,.544,7.58+.691*k,.486,.146,.437,blue);
    for(let k of both)N(8.952,.633,7.58+1.136*k,.531,.314,.16,red);
-   table(6.99,7.62,.978,1.338,.57);books(6.93,.571,7.327,3);plant(5.34,0,8.75,1.46)
+   table(6.99,7.62,.978,1.338,.57);books(6.93,.571,7.327,3);ax=2.2;plant(5.34,0,8.75,1.46)
  });
  const iron='#47393b@iron',chalk='#ede2c5@chalk';
  function paper(x,y,z,n=4){
@@ -248,7 +250,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
   for(let i=0;i<3;i++)W(x,.718+i*.093,z+.17,.448,.055,.027);
   A(x,.518,z,.465,.068,.433,green)
  }
- model('bedroom writing table',()=>{
+ model('bedroom writing table',()=>{ax=1.4;az=1.3;
   table(2.828,3.933,.64,.416,.745);
   paper(2.908,.748,3.904);plant(2.656,.749,3.937,.616);chair(2.814,3.579);
   W(2.828,.585,3.711,.537,.129,.042,dark);N(2.828,.586,3.678,.027,.025,.024,gold);
@@ -256,31 +258,31 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
   for(let i=0;i<7;i++){const a=pi*i*2/7;N(2.741+.042*Math.cos(a),1.228+.042*Math.sin(a),3.94,.03,.031,.014,'#f5b090@cloth')}
   N(2.741,1.221,3.912,.036,.036,.026,gold)
  });
- model('study shelves and pens',()=>{
+ model('study shelves and pens',()=>{ax=2.2;
   for(let j=0;j<5;j++)for(let i=0;i<19;i++){
    let h=.207+.112*(.51+.49*Math.sin(i*7.52+j*4)),z=1.218+i*.13,y=.35+.43*j;
    W(6.652,y+h*.5,z,.191,h,.111,[red,blue,dark,green,linen][(i*3+j)%5]);
    for(let b of [.041,h-.054])A(6.75,y+b,z,.008,.009,.095,gold)
   }
   for(let i of [1.049,2.624,3.735])W(6.667,1.35,i,.192,2.675,.055);
-  paper(8.088,.805,1.664);chair(8.139,2.18);
+  ax=3.35;paper(8.088,.805,1.664);chair(8.139,2.18);
   P(8.428,.89,1.471,.087,.072,.18,blue);
   for(let i of [-1,0,1])P(8.428+i*.047,1.013,1.47,.01,.011,.246,gold,-.267*i);
   portrait(9.217,1.819,.843,.604,.797,2)
  });
- model('bath fixtures',()=>{
-  tap(5.274,.594,1.216);tap(5.6,.972,2.28);
+ model('bath fixtures',()=>{ax=1.8;
+  tap(5.274,.594,1.216);ax=2.2;tap(5.6,.972,2.28);
   W(5.904,1.674,2.529,.077,.937,.707,wood);
   A(5.856,1.671,2.529,.027,.859,.619,'#90bac4@glass');
   for(let i of both)W(5.821,1.67+.428*i,2.531,.057,.035,.666,gold);
-  P(3.757,1.603,2.738,.026,.026,.974,gold,0,pi*.5);
+  ax=1.4;P(3.757,1.603,2.738,.026,.026,.974,gold,0,pi*.5);
   for(let i of both){
     W(3.673,1.603,2.738+.461*i,.171,.052,.067,gold);
     for(let j=0;j<7;j++)A(3.779+.021*Math.cos(2*j),1.216,2.738+.209*i+.048*(j-3),.063,.799,.059,i===1?blue:linen)
   }
-  for(let i of both)for(let j of both)N(4.75+i*.826,.081,1.418+j*.306,.077,.072,.082,gold)
+  ax=1.8;for(let i of both)for(let j of both)N(4.75+i*.826,.081,1.418+j*.306,.077,.072,.082,gold)
  });
- model('stove sink and tea set',()=>{
+ model('stove sink and tea set',()=>{az=2.8;
   A(.594,.978,8.759,.781,.02,.469,iron);
   A(.594,.99,8.759,.679,.014,.376,'#86acb1@glass');
   P(.54,1.114,8.984,.025,.029,.258,gold);P(.54,1.226,8.891,.024,.024,.198,gold,0,pi/2);
@@ -303,7 +305,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
     N(1.113+i*.045,.819,7.298,.036,.013,.056,gold)
   }
  });
- model('boots and coat pegs',()=>{
+ model('boots and coat pegs',()=>{ax=1.1;az=2.8;
    W(2.676,1.794,7.197,.069,.163,1.791,dark);
    for(let j of [-1,0,1]){
      const z=7.197+j*.621;
@@ -316,7 +318,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    for(let i=-3;i<=3;i++)A(2.849+.021*Math.sin(2*i),1.243,7.192+i*.063,.141,1.016,.081,blue,0,0,-.024*i);
    N(2.869,1.683,7.192,.131,.148,.275,green)
  });
- model('fireside lamps and cushions',()=>{
+ model('fireside lamps and cushions',()=>{ax=3.6;az=2.8;
    for(let j of both){
     table(8.996,7.535+1.384*j,.599,.537,.641);lamp(8.996,.641,7.535+1.384*j);
     N(8.929,.891,7.574+.729*j,.211,.31,.345,j===1?green:linen,.314);

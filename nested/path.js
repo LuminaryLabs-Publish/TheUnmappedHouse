@@ -1,21 +1,9 @@
 const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
-// Integral of a smoothstep at each shoulder. Value, velocity and acceleration
-// are continuous at rest and across the straight part of the curve.
-const shoulder=.235;
-function softProgress(u){
- if(u<=0)return 0;
- if(u>=1)return 1;
- const edge=Math.min(u,1-u);
- if(edge>=shoulder)return (u-shoulder*.5)/(1-shoulder);
- const v=edge/shoulder,k=shoulder*v*v*v*(1-.5*v)/(1-shoulder);
- return u>.5?1-k:k
-}
-function softSlope(u){
- return ease(Math.min(u,1-u)/shoulder)/(1-shoulder)
-}
+function softProgress(u){u=Math.max(0,Math.min(1,u));return u*u*u*(10+u*(6*u-15))}
+function softSlope(u){return u>0&&u<1?30*u*u*(1-u)*(1-u):0}
 function threshold(x,z,eye=.92){
- const distance=Math.hypot(Math.max(0,Math.abs(x)-.18),z-2.1),t=softProgress(1-distance/.5);
- return {distance,t,scale:1-.89*t,y:1.82+(eye-1.82)*t}
+ const distance=Math.hypot(Math.max(0,Math.abs(x)-.18),z-2.1),t=softProgress(1-distance/nest.reach);
+ return {distance,t,scale:1-.89*t,y:nest.height+(eye-nest.height)*t}
 }
 function crossingArt(room,mesh,palette,group,surface,lights){
  const {box,pole,ball,ring}=mesh,side=room.shell.side;

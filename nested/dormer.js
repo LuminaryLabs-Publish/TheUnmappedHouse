@@ -93,8 +93,8 @@ function approachScale(x,z){
  const dt=softSlope(u)/nest.reach;
  const vertical=drop*dt;
  const angular=dt?((run*vertical-rise)/(rise*rise+run*run)-.09*dt):0;
- const brake=3.2*ease((.93-Math.abs(x))/.5)*ease(1+(nest.reach-distance)/.78)*(1-t);
- const pace=1/Math.hypot(1/scale,brake,vertical*1.94,1.58*angular*t);
+ const brake=1.95*ease((.93-Math.abs(x))/.5)*ease(1+(nest.reach-distance)/.78)*(1-t);
+ const pace=1/Math.hypot(1/scale,brake,vertical*1.42,.34*angular*t);
  return {scale,t,y,pace,distance,aim}
 }
 function insideDoor(x,z){
@@ -102,14 +102,14 @@ function insideDoor(x,z){
 }
 function roomFloor(x,z){
  if(insideDoor(x,z))return {t:1,scale:nestScale,y:nestY+nest.height*nestScale,pace:nestScale,aim:-.09};
- if(z<nest.lip||Math.abs(x)>.96)return {t:0,scale:1,y:nest.height,pace:1,aim:-.258};
+ if(z<nest.lip||Math.abs(x)>.90)return {t:0,scale:1,y:nest.height,pace:1,aim:-.258};
  return approachScale(x,z)
 }
 function cabinetApproach(cam,q){
- if(insideDoor(cam.x,cam.z))return .168*ease((cam.z-1.86)/.24)*ease((Math.cos(cam.yaw)-.4)/.57);
+ if(insideDoor(cam.x,cam.z))return -.00666*ease((cam.z-1.86)/.24)*ease((Math.cos(cam.yaw)-.4)/.57);
  const facing=ease((Math.cos(cam.yaw)-.4)/.57);
  const centered=ease((.94-Math.abs(cam.x))/.54);
- return facing*centered*ease((3.65-cam.z)/1.05)*(.258+q.aim)
+ return facing*centered*ease((3.95-cam.z)/1.65)*(.072+q.aim)*.37
 }
 function housePose([x,y,z,yaw,pitch,fov]){return {x,y,z,yaw,pitch,fov}}
 function zoneAt(c){
@@ -118,10 +118,10 @@ function zoneAt(c){
 }
 function homeWalk(x,z,mini=false){
  const [a,b,u,v]=homePlan.envelope;
- const rad=.165;
+ const rad=nest.walkingRadius;
  if(x<a+rad&&!(mini&&x>=a&&Math.abs(z-hz)<.602)||x>u-rad||z<b+rad||z>v-rad)return false;
  if(homePlan.partitions.some(([p,f,k])=>Math.abs(x-p)<.221&&z>f-.185&&z<k+.185))return false;
- for(const wall of [4.25,5.65]){
+ for(const wall of [5.55,7.45]){
   if(Math.abs(z-wall)<.222&&!homePlan.doors.some(([q,c,w])=>q===wall&&Math.abs(x-c)<w*.5-.203))return false
  }
  if(homePlan.obstacles.some(([i,j,w,d])=>Math.abs(x-i)<w+rad&&Math.abs(z-j)<d+rad))return false;

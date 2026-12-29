@@ -1,0 +1,302 @@
+{
+  "id": "bedside.workshop",
+  "revision": 1,
+  "pin": {
+    "length": 0.084,
+    "seat": 0.042,
+    "radius": 0.008,
+    "gap": 0.001,
+    "tolerance": 0.0002,
+    "maxRepair": 0.0031
+  },
+  "rail": 0.044,
+  "hem": 0.024,
+  "wick": 0.033,
+  "edge": 0.052,
+  "spokes": 12,
+  "wing": 0.126,
+  "trim": 0.022,
+  "cap": 0.074,
+  "finds": [
+    [
+      [
+        "A warmer board runs toward the pantry. Where does the steam end?",
+        "Kettle",
+        "Window",
+        "The kettle hums under my hand. There is a little jar behind it."
+      ],
+      [
+        "A wet crescent breaks the dusty tabletop. Which rim fits?",
+        "The saucer",
+        "The lid",
+        "The saucer fits perfectly. Next to it the table is cold."
+      ]
+    ],
+    [
+      [
+        "In the big kitchen there are two cups. Here I can only find…",
+        "One",
+        "Three",
+        "The wet ring is exactly the same size as my cup."
+      ],
+      [
+        "One clock, two shadows. Which light goes out when I cover the window?",
+        "The blue one",
+        "The amber one",
+        "The second hand moves in the light from the big room."
+      ]
+    ],
+    [
+      [
+        "The ripples are running away from the gutter. Where should I set the petal?",
+        "By the gutter",
+        "At the drain",
+        "It settles on the dry edge and opens into a paper boat."
+      ],
+      [
+        "Three drops slide down the panes, getting smaller. In what order do they sound?",
+        "Deep to high",
+        "High to deep",
+        "The last, tiny tap comes from the other side of the wall."
+      ]
+    ],
+    [
+      [
+        "Only one print has a nick in its heel. Which is its pair?",
+        "A nick on the other side",
+        "Two nicks",
+        "Ione tied these shoes together with a ribbon."
+      ],
+      [
+        "A crease makes a valley. Where do the corners meet?",
+        "At the centre",
+        "Along the back",
+        "The paper boat is whole again. I can keep a model at home."
+      ]
+    ],
+    [
+      [
+        "The eggs lift when the curtain stirs. What will hold one safely?",
+        "A soft loop",
+        "A paper sail",
+        "A tiny date is written on the shell."
+      ],
+      [
+        "The last twig points straight down. Which part of the day is missing?",
+        "Noon",
+        "Midnight",
+        "The calendar marks the day the tram went away."
+      ]
+    ],
+    [
+      [
+        "The pencil keeps tipping toward the metal band. Where do the reels belong?",
+        "One on either side",
+        "Together at the tip",
+        "The ferrule hums instead of rattling."
+      ],
+      [
+        "The wind comes from the seam. Which way should I weave?",
+        "Across the gap",
+        "Along the draught",
+        "Down settles like snow on the bed."
+      ]
+    ],
+    [
+      [
+        "A brass 6 looks upside down beside the upright handle. What was the number?",
+        "Nine",
+        "Six",
+        "Number nine was once an upstairs flat."
+      ],
+      [
+        "Which shape will roll under the cot?",
+        "An empty reel",
+        "A pillow pin",
+        "The little bed remembers how to travel."
+      ]
+    ],
+    [
+      [
+        "A blue star returns every other stitch. Which follows blue, white, blue?",
+        "White",
+        "Blue",
+        "It is a map of every bedroom above this one."
+      ],
+      [
+        "The crescent is in the spoon. Where do I aim it?",
+        "The dark seam",
+        "The bright sky",
+        "The thread turns silver."
+      ]
+    ],
+    [
+      [
+        "The clock runs fast. How can the swing take longer?",
+        "Lower the weight",
+        "Lift the weight",
+        "A tin pendulum ticks in time with the kettle."
+      ],
+      [
+        "The tram has a return ticket punched with a star. Where will it stop?",
+        "The observatory",
+        "The mill",
+        "The last passenger was carrying a lamp."
+      ]
+    ],
+    [
+      [
+        "Dust covers everything except a long rectangle. What was here?",
+        "A bed",
+        "A basin",
+        "The mark left by the pillow is still warm."
+      ],
+      [
+        "The moth presses toward a hot pane. What will free it?",
+        "A cool shadow",
+        "More light",
+        "Paper wings fold into a tiny coat."
+      ]
+    ],
+    [
+      [
+        "An embroidered river meets the tram tracks twice. Where is the bridge?",
+        "At the crossings",
+        "Upstream",
+        "A whole street uncurls beneath the stitches."
+      ],
+      [
+        "All but one tower blink when I blink. Which is alive?",
+        "The late one",
+        "The others",
+        "A child behind a curtain waves back."
+      ]
+    ],
+    [
+      [
+        "A low bell keeps ringing below the wind. Which line stays level?",
+        "The bell line",
+        "The laundry",
+        "The real horizon is just above the basket."
+      ],
+      [
+        "A loose kite pulls against the sheet. How do I land it?",
+        "Ease the string",
+        "Pull it tight",
+        "There is a tram ticket tied to the tail."
+      ]
+    ],
+    [
+      [
+        "Two long shadows meet at a point. How should the chairs face?",
+        "Back to back",
+        "Side by side",
+        "The fort smells of biscuits and clean socks."
+      ],
+      [
+        "The chalk stars spell I O N _. Which letter was smudged?",
+        "E",
+        "A",
+        "She was here for the last sleepover."
+      ]
+    ],
+    [
+      [
+        "A smaller print sits inside a larger one. How many walkers?",
+        "Three",
+        "Two",
+        "A child rode home on someone’s feet."
+      ],
+      [
+        "There is a crescent worn in the heel. Which patch fits?",
+        "A curved one",
+        "A flat square",
+        "The left slipper pads softly away."
+      ]
+    ],
+    [
+      [
+        "The step squeaks only under my heel. Where should the felt go?",
+        "Under the back",
+        "Over the toe",
+        "The floor keeps my secret."
+      ],
+      [
+        "Which way does yesterday open?",
+        "Against the clock",
+        "With the clock",
+        "I watch myself counting the wrong steps."
+      ]
+    ],
+    [
+      [
+        "The corner has a five-petalled mark. What matches it?",
+        "The cuff",
+        "The clock",
+        "It is the flower Mum stitched on my coat."
+      ],
+      [
+        "One corner has faded in sunlight. Where does the photograph belong?",
+        "By the window",
+        "Inside the fold",
+        "A young Ione is holding a very large pencil."
+      ]
+    ],
+    [
+      [
+        "Three loops, one loose end. Whose stitching is it?",
+        "Mina’s",
+        "Senn’s",
+        "Ione pins the tag to the spare bed."
+      ],
+      [
+        "Two little bells are etched into the jug. How many calls for warm milk?",
+        "Two",
+        "One",
+        "A white moustache appears on my reflection."
+      ]
+    ],
+    [
+      [
+        "The rain chain has an open link. How can I keep the next cup below it?",
+        "Close the link",
+        "Tip the cup",
+        "A stream runs all the way down to the garden."
+      ],
+      [
+        "Which way does a roof shadow fall?",
+        "Away from the lamp",
+        "Toward the lamp",
+        "A miniature street fits inside the shutter."
+      ]
+    ],
+    [
+      [
+        "The snow drawing melts at my touch. How do I save it?",
+        "Trace its shadow",
+        "Press the page down",
+        "Two tiny houses share a single chimney."
+      ],
+      [
+        "One coat is dripping wet. Where was it hanging?",
+        "The thaw",
+        "The frost",
+        "A paper moth is asleep in the pocket."
+      ]
+    ],
+    [
+      [
+        "The key has three short teeth. Which rubbing fits?",
+        "Three close marks",
+        "One long line",
+        "The locksmith drew the shape of our front door."
+      ],
+      [
+        "A single upright line is hidden on the key. Which initial is it?",
+        "I",
+        "N",
+        "Ione was keeping my key safe."
+      ]
+    ]
+  ]
+}

@@ -52,7 +52,7 @@ import atlas
 s=atlas.patch(s)
 change("const scene=mesh.scene();","crossingArt(room,mesh,palette,group,surface,lights);const scene=mesh.scene();")
 change("let I = a;\n        return ((a = !1), { p: i", "if(t?.approach)t.approach(i);let I = a;\n        return ((a = !1), { p: i")
-change("D = (2.65 * m)", "D = (2.65 * m * (t.speed||1))")
+change("D = (2.65 * m)", "D = (childSpecs.speed * m * (t.speed||1))")
 change("function n(m, p) {\n    (Ls(t,", "function n(m, p) {\n    if(t.track?.(i,m,p)){a=true;return} (Ls(t,")
 change("m.gate = e.open() ? 2 : h.id===0 || h.sign === 0 && h.source === 0 ? 1 : 0;", "m.gate=0;")
 change("let y = (e.build ?? pa)(C, p.project, b);","let y = C.prepared??(e.build ?? pa)(C,p.project,b);delete C.prepared;")
@@ -71,7 +71,13 @@ cfg=json.loads(read('factories/hallway.nexus'))
 offset=(cfg['leg']-json.loads(read('factories/home.nexus'))['envelope'][0])*json.loads(read('factories/dormer.nexus'))['scale']
 s=s.replace('vec3(houseX,','vec3('+str(offset)+',')
 
-Path('test/logic.mjs').write_text(s.split('var Xa = location.hash')[0]+'''\nawait Fa(); Jr(); export {atlas,threshold,HM,qualifyDressing,Ga,Ma,Ya,Da,me,Na,pa,xt,ht,kr,Ls,ui,ca,va,ct,homePlan,hallPlan,nest,housePose,insideDoor,smallPose,dormerPose,homeWalk,hallWalk,roomFloor,allowedFloor,zoneAt,cabinetApproach,routeTo,clearLine};\n''')
+s=s.replace('const homePlan=', 'const childSpecs='+read("factories/player.nexus")+';const homePlan=')
+s=s.replace('o.yaw - (p * 2.35)', 'o.yaw + (p * 2.35 * lookPrefs.gain * (lookPrefs.x?-1:1))').replace('o.pitch + (I * 1.34)', 'o.pitch - (I * 1.34 * lookPrefs.gain * (lookPrefs.y?-1:1))')
+s=s.replace('let moveSet=', 'let lookPrefs={gain:1,x:false,y:false};let moveSet=')
+s=s.replace('y: 2.12 + (A.plan % 3) * 0.084','y: childSpecs.eyes').replace('y: 1.87,','y: childSpecs.eyes,')
+import country_build
+s=country_build.install(s,read)
+Path('test/logic.mjs').write_text(s.split('var Xa = location.hash')[0]+'''\nawait Fa(); Jr(); export {atlas,threshold,HM,qualifyDressing,Ga,Ma,Ya,Da,me,Na,pa,xt,ht,kr,Ls,ui,ca,va,ct,homePlan,hallPlan,nest,housePose,insideDoor,smallPose,dormerPose,homeWalk,hallWalk,roomFloor,allowedFloor,zoneAt,cabinetApproach,routeTo,clearLine,Bedside,bedside,craftPlan,childSpecs,buildCountry};\n''')
 change('Xa ? await wa().then(() => Yy) : await Va().then(() => Wy);','Xa ? await wa() : await houseBoot();')
 change('Wa.textContent = qa.css;', 'Wa.textContent = qa.css + (Xa ? "" : '+json.dumps(read('game.css',''))+');')
 cut('<button id="pass" hidden>', '</footer>', '<div id="verbs"></div>\n')

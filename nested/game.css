@@ -124,3 +124,17 @@ footer,header,#targets,.walk,.shade{transition:opacity .32s ease}
 
 #house[data-room="1"]:not([data-zone="Bedroom"]) footer:has(#line:empty),#house[data-room="1"]:not([data-zone="Bedroom"]) #verbs,#house[data-room="1"]:not([data-zone="Bedroom"]) #targets{display:none}
 #house[data-room="1"] .brand{visibility:hidden}
+
+#fieldBook{margin:.8rem 0 1.25rem;text-align:left}
+#fieldBook details{border-top:1px solid #99826856;padding:.6rem 0;font:16px/1.42 Georgia;color:#efdab5}
+#fieldBook summary{cursor:pointer;font:600 17px/1.4 Georgia;color:#ffd391}
+#fieldBook h3{font-size:18px;margin:.9em 0 .2em}
+#fieldBook p{font:16px/1.4 Georgia;letter-spacing:0;text-transform:none;margin:.55em 0;color:#efe4d0}
+#fieldBook button,#touchField{width:auto;min-height:39px;display:inline-block;background:#1c2330;border:1px solid #a48355aa;border-radius:7px;padding:.46em .75em;font:15px/1.3 Georgia;letter-spacing:0;text-transform:none;color:#fae1b6;margin:.23rem .32rem .12rem 0}
+#fieldBook button:hover,#fieldBook button:focus-visible{background:#6a4534}
+#fieldBook textarea{background:#192430;color:#fff1da;width:100%;min-height:4em;padding:.75em;border:1px solid #95826f;font:16px Georgia}
+#touchField{position:absolute;z-index:5;bottom:21%;left:50%;transform:translateX(-50%);background:#140f19c7;backdrop-filter:blur(8px)}
+#touchField[hidden],#house[data-moving=true] #touchField,#house[data-travel=true] #touchField,#house:has(#verbs [data-field]) #touchField{display:none}
+#house[data-room="1"]:not([data-zone="Bedroom"]) #verbs:has([data-field]){display:flex}
+@media(max-aspect-ratio:1/1){#touchField{bottom:33%;font-size:14px}}
+

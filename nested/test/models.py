@@ -1,12 +1,20 @@
 """Export a static, rescaled inspection copy of the two editable Nexus homes."""
 from browser import *
 import struct,json,base64,hashlib,math
+country='--bedside' in sys.argv
+span=list(map(int,sys.argv[2:])) if country else [0,1]
+if country and not span:span=list(range(20))
 code=(base/'game.html').read_text().split('var Xa = location.hash')[0]
 temp=base/'qa'/'catalog.html'
-temp.write_text(code+"""
+temp.write_text(code+"const usingCountry="+json.dumps(country)+";"+"""
 await Fa();Jr();ji();Zr();
 window.collect=async d=>{
  let data=await Ga(d,'crossing/'+d,{intro:!d,depth:d,memories:{}}),obj={...data,live:Na(data)},cam=housePose(d?homePlan.entry:homePlan.spawn);
+ if(usingCountry){
+  obj.country=Bedside.restore(null,20);obj.country.pip='with';obj.country.time=(4-d%4)%4;
+  obj.country.decor={cup:'table',bird:'shelf',boat:'alcove'};
+  if(d>=2){obj.countrySite=true;obj.grid=Bedside.layout(d,'crossing')}
+ }
  const {scene:s,display:g}=pa(obj,xt(cam).project,960);
  g.animate(0,s,cam,true);
  const records=[];
@@ -24,7 +32,7 @@ window.collect=async d=>{
 </script></body></html>""")
 with sync_playwright() as pp:
  b=launch(pp);p=b.new_page();p.on('pageerror',lambda e:print(e));p.goto(temp.as_uri());p.wait_for_function('!!window.collect')
- rooms=[p.evaluate('d=>collect(d)',d) for d in [0,1]];b.close()
+ rooms=[p.evaluate('d=>collect(d)',d) for d in span];b.close()
 temp.unlink()
 doc=dict(asset=dict(version='2.0',generator='The Unmapped House / NexusGL static model review'),scene=0,scenes=[dict(nodes=[])],nodes=[],buffers=[],bufferViews=[],accessors=[],meshes=[],textures=[],images=[],materials=[])
 buf=bytearray()
@@ -40,9 +48,9 @@ def acc(v,n,typ):
  return push('accessors',s)
 groups=[];geo={};textures={};surfaces={};links={};numhidden=0
 def node(**data):return push('nodes',dict(**data))
-for d,room in enumerate(rooms):
+for d,room in zip(span,rooms):
  x,y,z,scale=room['nest']
- root=node(name=room['name'],children=[],translation=[x,y,z] if d else [0,0,0],scale=[scale]*3 if d else [1]*3)
+ root=node(name=room['name'],children=[],translation=[x,y,z] if d==1 else [((d-2)%5)*17,0,20+((d-2)//5)*17] if d>1 else [0,0,0],scale=[scale]*3 if d==1 else [1]*3)
  doc['scenes'][0]['nodes'].append(root)
  table={r['id']:r['data'] for r in room['records']}
  for r in room['records']:
@@ -76,7 +84,7 @@ for d,room in enumerate(rooms):
     for k in range(3):
      val=M[12+k]+a*M[k]+b*M[4+k]+c*M[8+k];high[k]=max(high[k],val);low[k]=min(low[k],val)
   if total:
-   groups.append(dict(id=key,parent=room['name'],source='home.js / '+name,localMin=[round(v,5) for v in low],dimensions=[round(a-b,5) for a,b in zip(high,low)],materials=sorted(styles),solids=total,triangles=faces,movingParts=moving,glbGroup=slot))
+   groups.append(dict(id=key,parent=room['name'],source=('country_art.js / ' if d>1 or name=='heirlooms' else 'home.js / ')+name,localMin=[round(v,5) for v in low],dimensions=[round(a-b,5) for a,b in zip(high,low)],materials=sorted(styles),solids=total,triangles=faces,movingParts=moving,glbGroup=slot))
   else:
    doc['nodes'][root]['children'].remove(slot);doc['nodes'][slot].pop('children')
 while len(buf)%4:buf.append(0)
@@ -84,7 +92,7 @@ doc['buffers']=[dict(byteLength=len(buf))]
 meta=json.dumps(doc,separators=(',',':'),allow_nan=False).encode()
 while len(meta)%4:meta+=b' '
 size=28+len(meta)+len(buf)
-dest=base/'models';dest.mkdir(exist_ok=True);f=dest/'Nested-House.glb'
+dest=base/'models';dest.mkdir(exist_ok=True);stem='Bedside-'+str(span[0]+1).zfill(3) if country else 'Nested-House';f=dest/(stem+'.glb')
 f.write_bytes(struct.pack('<4sIIII',b'glTF',2,size,len(meta),0x4e4f534a)+meta+struct.pack('<II',len(buf),0x004e4942)+buf)
 raw=f.read_bytes();assert len(raw)==size
 review=json.loads(raw[20:20+struct.unpack_from('<I',raw,12)[0]])
@@ -95,6 +103,6 @@ for mesh in review['meshes']:
    assert v['byteOffset']+v['byteLength']<=len(buf) and a['count']>0
 assert all(min(g['dimensions'])>0 for g in groups)
 catalog=dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),inspection=hashlib.sha256(raw).hexdigest(),units="metres before uniform parent scale",miniature=rooms[1]['nest'],collision=rooms[0]['collision'],doorPivots=rooms[0]['doors'],groups=groups,parts=sum(g['solids'] for g in groups),meshMaterialPairs=len(links),omittedHidden=numhidden,static=True)
-(base/'evidence/models.json').write_text(json.dumps(catalog,indent=2))
+(base/'evidence'/('bedside-models-'+str(span[0]+1).zfill(3)+'.json' if country else 'models.json')).write_text(json.dumps(catalog,indent=2))
 print(len(groups),catalog['parts'],size)
 

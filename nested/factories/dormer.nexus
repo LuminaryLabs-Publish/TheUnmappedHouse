@@ -9,11 +9,11 @@
   "depth": 1.28,
   "scale": 0.096,
   "width": 1.12,
-  "reach": 0.5,
+  "reach": 1,
   "floor": 0.048,
-  "height": 1.66,
+  "height": 1,
   "entranceZ": 31.36,
   "spawnZ": 3.84,
-  "eye": 0.20736,
-  "walkingRadius": 0.196
+  "eye": 0.144,
+  "walkingRadius": 0.17
 }

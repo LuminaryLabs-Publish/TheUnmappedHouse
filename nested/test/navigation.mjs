@@ -24,7 +24,7 @@ for(let i=-15;i<=15;i++){
 result.westApproaches=31;
 let size=0;
 for(let i=0;i<=500;i++){
- const t=roomFloor(0,2.1+i*.001);
+ const t=roomFloor(0,2.1+i*.002);
  assert(t.scale>=size&&t.pace>0&&Number.isFinite(t.aim));size=t.scale;
  if(i%10===0)result.scale.push([i,t.scale,t.pace,t.y])
 }
@@ -41,7 +41,7 @@ assert.equal(zoneAt(p),'Bedroom');assert.equal(zoneAt(smallPose(p)),'Bedroom');
 assert.equal(allowedFloor(null,null,p.x,p.z),true)
 assert(Math.abs(dormerPose(smallPose(p)).x-p.x)<1e-9);
 assert.equal(hallPlan.run+z,nest.entranceZ);
-result.timing=[22,28,34].map(m=>({metres:m,seconds:(m+hallPlan.leg)/2.65}));
+result.timing=[22,28,34].map(m=>({metres:m,seconds:(m+hallPlan.leg)/1.8}));
 result.seconds=result.timing[1].seconds;
 console.log('open samples',result.zones.reduce((n,z)=>n+z.count,0),'zones',result.zones.length,'rays',result.rays);
 write('evidence/'+(process.argv[2]||'navigation')+'.json',JSON.stringify(result,null,2))

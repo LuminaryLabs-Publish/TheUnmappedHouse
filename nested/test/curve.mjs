@@ -27,15 +27,15 @@ assert.equal(softSlope(0),0);assert.equal(softSlope(1),0);
 for(const dt of [1/144,1/90,1/60,1/30,.046]){
  let cases=0,maxDistanceError=0,minZ=10;
  for(const x of [-.15,0,.15])for(let i=1;i<=32;i++){
-  const p={x,y:nest.height,z:2.68,yaw:0,pitch:-.258,fov:76};
-  const dz=2.65*dt,steps=Math.ceil(2.1*i/32/dt);
+  const p={x,y:nest.height,z:3.18,yaw:0,pitch:-.258,fov:76};
+  const dz=1.8*dt,steps=Math.ceil(2.96*i/32/dt);
   for(let j=0;j<steps;j++)controller.track(p,0,-dz);
   const stayed={...p};
   assert(allowedFloor(null,null,p.x,p.z));minZ=Math.min(minZ,p.z);
   controller.track(p,0,0);assert.deepEqual(stayed,p);
   p.yaw=Math.PI;p.pitch=.114;
   for(let j=0;j<steps;j++)controller.track(p,0,dz);
-  maxDistanceError=Math.max(maxDistanceError,Math.abs(p.z-2.68));
+  maxDistanceError=Math.max(maxDistanceError,Math.abs(p.z-3.18));
   assert.equal(p.y,nest.height);assert.equal(p.pitch,.114);
   assert.equal(p.x,x);cases++;
  }
@@ -58,4 +58,4 @@ for(const [point,depth,pos] of [
 }
 results.cases=results.turns.reduce((n,x)=>n+x.cases,0);
 console.log(results);
-writeFileSync('evidence/curve.json',JSON.stringify(results,null,2)+'\n');
+writeFileSync('evidence/bedside-curve.json',JSON.stringify(results,null,2)+'\n');

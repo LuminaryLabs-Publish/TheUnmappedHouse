@@ -1,0 +1,582 @@
+{
+  "id": "bedside.region",
+  "version": 1,
+  "places": [
+    {
+      "name": "The Rain Bedroom",
+      "stations": [
+        "floorboard",
+        "kettle",
+        "saucer"
+      ],
+      "goal": "Find the cuff flower in the dresser grain and walk into the long hall.",
+      "side": [
+        "Trace a warm floorboard to the kettle",
+        "Find the missing saucer by its ring."
+      ],
+      "echo": "Use the listening cup under the bed to locate a miniature kitchen.",
+      "clue": "The wood is warm beneath my toes. A spoon taps twice under the house.",
+      "choices": [
+        "Follow the taps"
+      ],
+      "key": 0,
+      "gift": "cup",
+      "reward": "Two places set. One person waiting.",
+      "tint": "#778880",
+      "shape": "quilt"
+    },
+    {
+      "name": "West Dormer",
+      "stations": [
+        "pillow",
+        "tea ring",
+        "clock hands"
+      ],
+      "goal": "Compare the pillows, lift the pressed seam and turn the small brass key.",
+      "side": [
+        "Match the two kitchen settings",
+        "Work out why the same clock casts two shadows."
+      ],
+      "echo": "Let Pip tap the giant bedroom window and follow its answering rhythm.",
+      "clue": "One kitchen is missing a cup. The hollow of a head is still warm.",
+      "choices": [
+        "Lift the seam"
+      ],
+      "key": 0,
+      "gift": "key",
+      "reward": "Someone left this key under my pillow.",
+      "tint": "#708399",
+      "shape": "clock"
+    },
+    {
+      "name": "June at Midnight",
+      "stations": [
+        "rain jar",
+        "petal bowl",
+        "three chimes"
+      ],
+      "goal": "Catch summer rain falling inside a dark windowsill and reveal a folded cuff.",
+      "side": [
+        "Float a petal to the dry side",
+        "Match three rain sounds to the panes."
+      ],
+      "echo": "Pour the bottled hour into the dry basin to reveal a hidden courtyard.",
+      "clue": "A dry island on the sill. The rain runs UP the middle pane. Where can I catch it?",
+      "choices": [
+        "Under the sill",
+        "Above the glass",
+        "In the sink"
+      ],
+      "key": 1,
+      "gift": "rain",
+      "reward": "June rings against the lid. A loose cuff lifts in the draught.",
+      "tint": "#407480",
+      "shape": "rain"
+    },
+    {
+      "name": "The Second Pillow",
+      "stations": [
+        "pocket",
+        "two prints",
+        "paper boat"
+      ],
+      "goal": "Repair a torn pocket with a safe fabric loop. Follow the new quilt valley home.",
+      "side": [
+        "Identify a paired footprint",
+        "Rebuild a paper boat from its creases."
+      ],
+      "echo": "Dream under the repaired pillow and meet the boat’s first passenger.",
+      "clue": "One stitch comes loose when I pull. The pocket has no bottom. What will hold?",
+      "choices": [
+        "A single pin",
+        "A long cut",
+        "A closed loop"
+      ],
+      "key": 2,
+      "gift": "patch",
+      "reward": "A folded valley smells of home. There is a cup wrapped up in the hem.",
+      "tint": "#9b6061",
+      "shape": "pocket"
+    },
+    {
+      "name": "Sparrow Nest",
+      "stations": [
+        "nest",
+        "paper egg",
+        "nest calendar"
+      ],
+      "goal": "Climb the stitched wall by following the direction of the nap. Offer Pip a perch.",
+      "side": [
+        "Rescue a paper egg from a draft",
+        "Read the nest calendar from its shadow."
+      ],
+      "echo": "Use the lantern shutter to cast the missing wing on the wall.",
+      "clue": "The nap resists my hand on the way down. Which way can I climb?",
+      "choices": [
+        "Against the nap",
+        "Slide with it",
+        "Along the hem"
+      ],
+      "key": 0,
+      "gift": "climb",
+      "reward": "The wall takes my weight. Pip has tucked a feather into my sleeve.",
+      "tint": "#7a8267",
+      "shape": "nest"
+    },
+    {
+      "name": "Red Eiderdown",
+      "stations": [
+        "Mina’s pencil",
+        "two bobbins",
+        "windbreak"
+      ],
+      "goal": "Work with Mina, the mender, to span a torn seam with a pencil.",
+      "side": [
+        "Balance its ferrule on two thread reels",
+        "Wind a windbreak for the down fields."
+      ],
+      "echo": "Return in rain and use the pencil as a downspout for Mina’s garden.",
+      "clue": "“If the lead breaks we both go over.” Mina points out a wide silver band.",
+      "choices": [
+        "Rest the point",
+        "Seat the ferrule",
+        "Cross on the wood"
+      ],
+      "key": 1,
+      "gift": "bridge",
+      "reward": "“Hold steady, Nara.” The two reels turn together. A path over red down.",
+      "tint": "#934849",
+      "shape": "pencil"
+    },
+    {
+      "name": "The Borrowed Bed",
+      "stations": [
+        "loose blanket",
+        "house plate",
+        "cot wheel"
+      ],
+      "goal": "Choose to lend a blanket to the sleepers or line their alcove with spare felt.",
+      "side": [
+        "Find the bed’s original house number",
+        "Make a wheel for the travelling cot."
+      ],
+      "echo": "Enter a blanket dream to hear how the bed arrived. The chosen lining changes the scene.",
+      "clue": "Mina left a blanket for me. A cold little bed shivers in the middle of the room.",
+      "choices": [
+        "Lend my blanket",
+        "Line the cot with felt"
+      ],
+      "key": -1,
+      "gift": "lining",
+      "reward": "The name tag stops shivering. A pair of slippers noses out from underneath.",
+      "tint": "#736984",
+      "shape": "cot"
+    },
+    {
+      "name": "Moon Quilt",
+      "stations": [
+        "moon tiles",
+        "constellation",
+        "silver spoon"
+      ],
+      "goal": "Fit loose quilt squares into the moon’s reflection. Wind the recovered spool.",
+      "side": [
+        "Chart a moving constellation",
+        "Use a spoon to redirect light to the seam."
+      ],
+      "echo": "Use the borrowed hour to witness a second moon. Sketch its route for Mina.",
+      "clue": "The moon in the water is upside down. Only one square shows the whole moon.",
+      "choices": [
+        "Crescent",
+        "Quarter",
+        "Full moon"
+      ],
+      "key": 2,
+      "gift": "spool",
+      "reward": "A spool rolls out of the last square, trailing a thread all the way to my desk.",
+      "tint": "#405989",
+      "shape": "moon"
+    },
+    {
+      "name": "Eight O’Clock",
+      "stations": [
+        "Senn’s clock",
+        "pendulum",
+        "toy tram"
+      ],
+      "goal": "Learn the rhythm of Senn’s clock. Let the second hand pass through its own shadow.",
+      "side": [
+        "Restore a tin pendulum",
+        "Trace the route of a departing clockwork tram."
+      ],
+      "echo": "Send Pip above the dial to discover the lost minute hand.",
+      "clue": "Senn taps twice, pauses, then once. “Let it fall where my hand is dark.”",
+      "choices": [
+        "Two, rest, one",
+        "One, rest, two",
+        "Three together"
+      ],
+      "key": 0,
+      "gift": "torch",
+      "reward": "The second hand slips behind itself. Senn gives me his signal torch.",
+      "tint": "#547982",
+      "shape": "clock"
+    },
+    {
+      "name": "The Fever Room",
+      "stations": [
+        "hot glass",
+        "linen mark",
+        "paper moth"
+      ],
+      "goal": "Cool one warm pane with rain. Recognise which window still remembers daylight.",
+      "side": [
+        "Find the clean patch left by a vanished bed",
+        "Free a paper moth from hot glass."
+      ],
+      "echo": "Use a darkened lantern to find where the moth rested in winter.",
+      "clue": "All three panes are foggy except for a warm circle at the right. Which pane remembers the sun?",
+      "choices": [
+        "Left",
+        "Right",
+        "Middle"
+      ],
+      "key": 1,
+      "gift": "pane",
+      "reward": "Summer rain hisses. A tiny street appears in the cool patch.",
+      "tint": "#995849",
+      "shape": "window"
+    },
+    {
+      "name": "Window Seat",
+      "stations": [
+        "shutter",
+        "stitched street",
+        "blinking tower"
+      ],
+      "goal": "Open and close the light shutter to expose a solid path in its shadow.",
+      "side": [
+        "Turn an embroidered view into a city map",
+        "Find the building that blinks back."
+      ],
+      "echo": "Climb behind the curtain and watch an earlier expedition reflected below.",
+      "clue": "The tram casts a long shadow across the gap. Where should my test button go?",
+      "choices": [
+        "In the light",
+        "On the shadow",
+        "Over the edge"
+      ],
+      "key": 1,
+      "gift": "shade",
+      "reward": "The button rolls to the opposite bank. The shadow has weight.",
+      "tint": "#455977",
+      "shape": "city"
+    },
+    {
+      "name": "The Linen Sky",
+      "stations": [
+        "paper sail",
+        "horizon bell",
+        "stray kite"
+      ],
+      "goal": "Sail between hanging sheets and capture the lost hour in the clock’s empty case.",
+      "side": [
+        "Identify the true horizon by sound",
+        "Guide a stray kite into the laundry basket."
+      ],
+      "echo": "Stretch the spool between pegs and hear a message carried by the wind.",
+      "clue": "The sheets billow to the east. The hour is caught behind the last one.",
+      "choices": [
+        "Into the wind",
+        "Let go",
+        "Fill the sail"
+      ],
+      "key": 2,
+      "gift": "hour",
+      "reward": "A warm minute hand settles in my watch. The drawer is open on the other side.",
+      "tint": "#467386",
+      "shape": "sail"
+    },
+    {
+      "name": "Last Sleepover",
+      "stations": [
+        "place cards",
+        "chair fort",
+        "chalk stars"
+      ],
+      "goal": "Return place cards to an empty fort. Learn to step into a dream with a blanket.",
+      "side": [
+        "Rebuild a chair fort from its shadows",
+        "Find chalk stars that remember a name."
+      ],
+      "echo": "Revisit with Ione’s lantern and see who folded the last blanket.",
+      "clue": "Three empty chairs and one small one. The shortest card has a drawing of our kitchen.",
+      "choices": [
+        "Set my place low",
+        "Throw the card away",
+        "Set it high"
+      ],
+      "key": 0,
+      "gift": "dream",
+      "reward": "A patch of the bedroom is sewn to the tent. I can step beneath the seam.",
+      "tint": "#807183",
+      "shape": "fort"
+    },
+    {
+      "name": "Green Slippers",
+      "stations": [
+        "slipper pair",
+        "third footprint",
+        "loose sole"
+      ],
+      "goal": "Read a pair of walking slippers. Choose whether to follow the sleepy or wakeful trail.",
+      "side": [
+        "Find the print left by a third foot",
+        "Mend the left sole for its owner."
+      ],
+      "echo": "At the borrowed hour, walk the opposite trail to receive the other account.",
+      "clue": "Two paths leave the slippers. One foot was dreaming, one awake.",
+      "choices": [
+        "Follow the sleeper",
+        "Follow the watcher"
+      ],
+      "key": -1,
+      "gift": "trail",
+      "reward": "They walked in circles so the boards would stay warm for someone else.",
+      "tint": "#537b63",
+      "shape": "slippers"
+    },
+    {
+      "name": "The Narrow Landing",
+      "stations": [
+        "tilting frame",
+        "squeaky board",
+        "old window"
+      ],
+      "goal": "Use footsteps and picture frames to measure which landing is growing.",
+      "side": [
+        "Quiet a squeaking step",
+        "Discover the window that opens onto yesterday’s hallway."
+      ],
+      "echo": "Reflect a pool of rain onto the ceiling and trace the landing from above.",
+      "clue": "The pictures are a step apart. There are two steps between the last pair. Which landing grew?",
+      "choices": [
+        "First",
+        "Middle",
+        "Last"
+      ],
+      "key": 2,
+      "gift": "measure",
+      "reward": "Six steps have become seven. A notebook slides into the extra one.",
+      "tint": "#996e51",
+      "shape": "frames"
+    },
+    {
+      "name": "A Stranger’s Diary",
+      "stations": [
+        "diary",
+        "ink flower",
+        "photograph"
+      ],
+      "goal": "Restore a pressure mark from a closed diary. Decide to seal the letter or let its writer read it aloud.",
+      "side": [
+        "Identify the margin flower",
+        "Return a loose photograph to its proper corner."
+      ],
+      "echo": "Bring the spare key to open a writing box, revealing a second version of the letter.",
+      "clue": "Ione pressed so hard her words went through three pages. “Please leave me one light.”",
+      "choices": [
+        "Seal her letter",
+        "Let her read aloud"
+      ],
+      "key": -1,
+      "gift": "letter",
+      "reward": "The last page is addressed to the woman who kept the kettle warm.",
+      "tint": "#68678b",
+      "shape": "diary"
+    },
+    {
+      "name": "Night Nurse",
+      "stations": [
+        "Ione’s desk",
+        "name tag",
+        "milk bell"
+      ],
+      "goal": "Meet Ione at her night desk. Use the letter and cup to recognise her rounds.",
+      "side": [
+        "Return a name tag by its stitch pattern",
+        "Learn the bell call for warm milk."
+      ],
+      "echo": "Visit with the lit guest lamp. A quiet conversation changes with the letter choice.",
+      "clue": "“I was doing my rounds the night your cup went missing.” She rubs a round mark on the table.",
+      "choices": [
+        "Offer the watch",
+        "Hand her the cup",
+        "Open the window"
+      ],
+      "key": 1,
+      "gift": "lamp",
+      "reward": "“I took it to hear your feet when the hall got too long.” Ione lends me her lamp.",
+      "tint": "#47767a",
+      "shape": "nurse"
+    },
+    {
+      "name": "Under the Eaves",
+      "stations": [
+        "roof mirror",
+        "copper chain",
+        "roof shadow"
+      ],
+      "goal": "Climb a sloping roof and reflect a bedside lamp across a missing rafter.",
+      "side": [
+        "Repair the copper rain chain",
+        "Catch a rooftop shadow in the lantern shutter."
+      ],
+      "echo": "Ask Pip to follow the repaired chain home. Find a rain garden below.",
+      "clue": "One rafter stops halfway. Below it, a mirrored tile reflects my shoe.",
+      "choices": [
+        "Turn it to the lamp",
+        "Point it down",
+        "Cover the lamp"
+      ],
+      "key": 0,
+      "gift": "rafter",
+      "reward": "The missing beam appears in the reflection. Below, I can see our house twice.",
+      "tint": "#526985",
+      "shape": "roof"
+    },
+    {
+      "name": "Two Winters",
+      "stations": [
+        "ice bowl",
+        "snow drawing",
+        "coat hook"
+      ],
+      "goal": "Carry the sound of thawing water between two winters occupying the same attic.",
+      "side": [
+        "Save a snow drawing in the notebook",
+        "Find the coat that belongs in the other winter."
+      ],
+      "echo": "Bring a cup from the furnished kitchen and listen to the two winters answer each other.",
+      "clue": "The left winter is dripping. The right one is silent. Which sound will thaw it?",
+      "choices": [
+        "A latch",
+        "A heartbeat",
+        "Melting ice"
+      ],
+      "key": 2,
+      "gift": "thaw",
+      "reward": "I carry the sound in the cup. Something brass falls from the other winter.",
+      "tint": "#50758d",
+      "shape": "ice"
+    },
+    {
+      "name": "The Spare Key",
+      "stations": [
+        "spare key",
+        "lampshade",
+        "chalk sketch"
+      ],
+      "goal": "Turn the spare key once. Decide where Ione’s lamp belongs and follow the seam home.",
+      "side": [
+        "Piece together the locksmith’s rubbing",
+        "Find the initial on the key’s hidden face."
+      ],
+      "echo": "After the first chalk mark appears, visit again to see who left a second school satchel.",
+      "clue": "The key fits my own front door. Ione stands at the last lit window. Where shall I leave the light?",
+      "choices": [
+        "Set a place for tea",
+        "Carry it to school"
+      ],
+      "key": -1,
+      "gift": "ending",
+      "reward": "The seam opens on my bedroom. A chalk mark on the pillow is still fresh.",
+      "tint": "#977146",
+      "shape": "lamp"
+    }
+  ],
+  "routes": [
+    {
+      "id": "A",
+      "name": "The second cup",
+      "start": 0,
+      "via": "Start at the corner dresser. Follow the open cabinet to West Dormer. The quilt valley returns Nara to her own bed.",
+      "returning": "A second cup appears on the kitchen shelf. A low hum in its handle makes it useful for listening through floorboards. A feather in the quilt and a ticking pillow open B and C independently.",
+      "budget": [
+        80,
+        60,
+        40
+      ]
+    },
+    {
+      "id": "B",
+      "name": "The village of lost nests",
+      "start": 4,
+      "via": "Fold down Nara’s quilt. Travel through the valley to a community tucked between down feathers. Come home through a pillow seam.",
+      "returning": "Pip learns the kitchen window. A spool rolls into the study drawer, and climbing loops appear on a high shelf.",
+      "budget": [
+        90,
+        90,
+        60
+      ]
+    },
+    {
+      "id": "C",
+      "name": "The stolen hour",
+      "start": 8,
+      "via": "Press an ear to Nara’s pillow. Follow the ticking through the seam into a rainlit street. Return through the study drawer.",
+      "returning": "The clock now keeps a spare hour. A wet outline appears on the drawer. The spool and hour together expose the latch.",
+      "budget": [
+        90,
+        90,
+        60
+      ]
+    },
+    {
+      "id": "D",
+      "name": "The last sleepover",
+      "start": 12,
+      "via": "Lay the spool beside the study clock and open the desk drawer during the borrowed hour. A brass keyhole brings Nara to the hall box.",
+      "returning": "The landing gains a reading nook. A letter to Ione is waiting in the brass box. The blanket now opens remembered versions of old places.",
+      "budget": [
+        100,
+        90,
+        70
+      ]
+    },
+    {
+      "id": "E",
+      "name": "The spare key",
+      "start": 16,
+      "via": "Step through the brass box. Find who has kept the kettle warm. The last pillow seam returns Nara to the bedroom.",
+      "returning": "Keep a place for the guest or carry the lamp to the school. Both choices preserve the house and open 021 from a chalk-marked pillow seam.",
+      "budget": [
+        120,
+        90,
+        70
+      ]
+    }
+  ],
+  "tools": {
+    "rain": [
+      "Glass jar",
+      "Copper lid",
+      "Rain jar"
+    ],
+    "bridge": [
+      "Red pencil",
+      "Two reels",
+      "Pencil bridge"
+    ],
+    "shade": [
+      "Pocket torch",
+      "Paper shutter",
+      "Shadow lantern"
+    ],
+    "dream": [
+      "Blanket",
+      "Familiar patch",
+      "Dream quilt"
+    ]
+  }
+}
