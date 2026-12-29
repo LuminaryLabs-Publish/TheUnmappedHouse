@@ -38,6 +38,7 @@ Each audit rebuilt the game in an empty directory, checked the same 15 productio
 ## What the checks establish
 
 - [10,000 seeded cases](evidence/seeds.json) checked every route's 500 IDs, the shrink curve and bidirectional clearance through the nested passage. Each case also generated one room, giving 20 per room, 20 openings and 9,980 puzzle completions. The test repeated 345 cases for determinism.
+- [Dresser scale](evidence/curve.json) passed 10,001 distance samples and 480 reversals across five simulated frame intervals. The production checkpoint reader restored seven positions including the sill, both sides of the bend and the solved West Dormer. These are controller simulations.
 - [Movement](evidence/navigation.json) covered 274 walkable points in 14 spaces, 101 paths at different offsets and 31 approaches to the keyhole. [Keyboard controls](evidence/controls.json) covered withdrawal, a reload in the hall and the same WebGL context. [Touch controls](evidence/package.json) used a portrait browser viewport.
 - [All 500 scene builders](evidence/geometry-release.json) ran in a browser harness. [26 campaign captures](evidence/sections.json) covered all 25 sections with zero WebGL errors. The [opening tour](evidence/release.json) used fixed camera positions and the in-game controller. [The keyhole close-up](captures/brass.jpg) shows room 003 through the opening.
 - [Checkpoint migration](evidence/checkpoints.json) accepted 3,488 valid states and rejected 3,488 malformed ones. [The unmodified build](evidence/package.json) covered a wrong answer, restart, the last two rooms and replay. [Campaign comparison](evidence/atlas.json) retained the earlier room order and puzzle answers.
@@ -46,7 +47,7 @@ Each audit rebuilt the game in an empty directory, checked the same 15 productio
 
 ## Open measurements
 
-Chromium used SwiftShader. The triangle reduction in pass 9 compares two snapshots of the same view. Frame rate on physical desktop and mobile GPUs is unmeasured. The [external catalog check](evidence/baseline.json) read 14 manifests and matched 511 of 519 entries. Eight entries in an unused inference kit differed. The game builds from its embedded Monarch 0.0.7 source without a full external kit checkout.
+Discovery was evaluated by inspecting sightlines and the initial absence of prompts. We have no independent first-time player observations. Chromium used SwiftShader. The triangle reduction in pass 9 compares two snapshots of the same view. Frame rate on physical desktop and mobile GPUs is unmeasured. The [external catalog check](evidence/baseline.json) read 14 manifests and matched 511 of 519 entries. Eight entries in an unused inference kit differed. The game builds from its embedded Monarch 0.0.7 source without a full external kit checkout.
 
 ## Reproduce
 
@@ -55,6 +56,7 @@ Run from the directory containing this report with Python 3 and Node 22 or newer
 ```sh
 python build.py
 node test/navigation.mjs replay-navigation
+node test/curve.mjs
 node test/journey.mjs replay rain 1
 node test/seeds.mjs
 python test/audit.py
