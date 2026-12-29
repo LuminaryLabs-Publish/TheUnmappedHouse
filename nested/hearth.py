@@ -6,6 +6,14 @@ def install(s,read):
   s=s.replace(a,b,1)
  patch("M = ht(n, (C, Q, y) => {","M = ht(n, (C, Q, y) => {if(A.id<=1&&!A.kitchen)return [.884,.883,.956];")
  patch("memoryBudgetBytes: 192 * 1024 ** 2,","memoryBudgetBytes: (e.preview?144:320) * 1024 ** 2,")
+ # Preserve the silhouette on hero pieces. Tiny hardware uses a compact profile.
+ patch('function yg(A, e, i, t, o) {','function yg(A, e, i, t, o,compact=false) {')
+ patch('h(16, 10, (n, g) => {','h(compact?9:16, compact?6:10, (n, g) => {')
+ patch('h(36, 6, (n, g) => {','h(compact?16:36, compact?4:6, (n, g) => {')
+ patch('b = [l, ...h, ...R, Number(w)].join("-");','''compact=l==="sphere"&&Math.max(p,I,k)<.122||l==="ring"&&h[0]<.154,
+      b = [compact?"detail"+l:l,...h,...R,Number(w)].join("-");''')
+ patch('let L = yg(l, ...h, R);','let L = yg(l, ...h, R,compact);')
+ patch('let Q = Math.min(g?.nest ? .046 : .09,','let Q = Math.min(g?.nest ? (w ? .085 : .052) : .09,')
  recipe=json.loads(read('factories/interior.nexus'))
  assert len(recipe['sections'])==(1 if recipe['scope']==2 else 25)
  patch('const rainSpec=',"const interiors="+json.dumps(recipe)+";\n"+read("objects.js")+"\nconst rainSpec=")

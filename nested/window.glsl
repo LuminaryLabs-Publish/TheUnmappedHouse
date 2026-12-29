@@ -22,7 +22,7 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
    vec2 tap=vec2(.5)+pos*vec2(@extent@);
    // There is only one moon. Branches thin out beyond the painted margin.
    if(j==0)tap.x=clamp(tap.x,.002,.998);
-   vec4 c=texture(outside,vec3(tap,float(j+(west?7:0))));
+   vec4 c=texture(outside,vec3(tap,float(j+(west&&textureSize(outside,0).z>7?7:0))));
    if(j==4||j==5)c*=1.-smoothstep(.43,.5,abs(tap.x-.5));
    col=c.rgb+col*(1.-c.a);
  }

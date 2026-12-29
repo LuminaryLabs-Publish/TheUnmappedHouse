@@ -437,7 +437,7 @@ class HouseSound {
       name =
         { bed: "echo", hall: "glassTap", rain: "leak" }[hero] || "evidence";
     const effects = {
-      unlock: ["Brass turns in the glass", "key", "bolt", "rush"],
+      unlock: [this.current?.id===1?"The brass key turns":"Brass turns in the glass", "key", "bolt", "rush"],
       bell: ["The latch lifts. A school bell rings", "bolt", "hinge", "bell"],
       unfold: ["Wet paper peels from the wall", "page", "paper", "rush"],
       rebound: ["The pillow springs back", "cloth", "spring"],

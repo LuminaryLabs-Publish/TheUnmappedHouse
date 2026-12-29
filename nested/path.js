@@ -91,7 +91,8 @@ function crossingArt(room,mesh,palette,group,surface,lights){
    for(let j=0;j<2;j++)ring(0,1.85,4.09-.16*j,2.09,.17,gold)
   }
  }
- group(()=>{
+ const arrange=first?(build=>build()):group;
+ arrange(()=>{
  if(!first){
  const water=/water|wet|soap|drip|rain|tide|pool|bath|dew|bubble|glass|moon|star|lens|sky|window|paint|tile|mirror/.test(label);
  const round=/ring|keyhole|eye|loop|hinge|clock|coil|bubble|dial|knob|lens|gear|pipe|rim|cup|mouth|core|shell|bell/.test(label);
@@ -215,53 +216,6 @@ group(()=>{
    B(0,.056,2.067,.862,.006,.028,honey);
    return
  }
- // Long sight line back to the rainy window, framed by curtains and wainscot.
- const blue='#394151@paint';
- B(0,-.024,2.22,8,.026,10.425,oak);
- B(.12,2.52,7.332,3.7,3.69,.12,oak);
- box(.12*side,2.53,7.25,3.43,3.42,.047,'#f7faff',palette.sky,0,0,0,true);
- for(let j=-2;j<=2;j++){
-    B(.12+.841*j,2.53,7.214,.052,3.43,.075,blue);
-    B(.12,2.53+.84*j,7.21,3.4,.057,.071,blue);
- }
- B(.12,.435,7.267,3.55,.774,.071,oak);
- for(let k=-2;k<=2;k++){B(.12+k*.661,.438,7.213,.54,.55,.049,maple);B(.12+k*.661,.438,7.18,.49,.5,.032,pine)}
- B(.12,.825,7.128,3.902,.122,.411,maple);
- for(let j of [-1,1]){
-   for(let i=0;i<10;i++)pole((.12+j*(1.557+i*.083))*side,2.306,7.055+.04*Math.cos(i*3),.09,.092,4.14,i%2?'#873d3e@cloth':'#a85443@cloth');
-   B(.12+j*1.932,1.62,6.945,.985,.128,.115,honey);
-   for(let i=0;i<4;i++){
-     const x=2.812+i*.66;
-     B(j*x,.651,7.199,.64,1.29,.125,oak);
-     B(j*x,.631,7.11,.51,.921,.091,pine);
-   }
-   B(j*4,1.276,7.106,2.975,.105,.16,maple);
- }
- point(.2,2.31,6.59,142,'#84c7ff');
- // An armchair on the return sight line.
- panel(2,.384,4.792,1.36,.48,1.205,.167,velour);
- panel(2,1.03,5.313,1.35,1.41,.39,.176,velour);
- panel(2,.664,4.691,1.171,.194,.882,.092,'#628084@cloth');
- for(const j of [-1,1]){
-   panel(2+j*.605,.722,4.763,.241,.713,1.214,.113,velour);
-   for(let z of [4.37,5.17])pole((2+j*.49)*side,.146,z,.047,.069,.279,oak);
-   for(let k=0;k<3;k++)ball((2+.264*(k-1))*side,1.326+.212*j,5.107,.032,.032,.016,honey)
- }
- panel(1.82,1.022,4.934,.598,.521,.245,.114,'#c47739@cloth');
- for(let i=0;i<4;i++){
-   const x=-1.758+.054*Math.sin(5*i),h=.084+i*.17;
-   panel(x,h,4.365,1.21,.171,.941,.031,[ink,pine,velour,'#853e38@cloth'][i]);
-   B(x+.034,h,3.895,1.084,.106,.016,'#debb81@paper');
-   for(let l=-2;l<=2;l++)B(x+.034,h+l*.019,3.884,1.06,.002,.004,'#97734e@paper');
-   for(let j of [-1,1])B(x-.566,h+j*.057,3.889,.058,.007,.006,goldwork);
- }
- pole(-1.762*side,.756,4.322,.31,.196,.176,goldwork);
- ball(-1.762*side,.991,4.322,.242,.312,.242,'#738789@paint');
- pole(-1.762*side,1.297,4.322,.032,.032,.31,gold);
- pole(-1.762*side,1.632,4.322,.256,.521,.596,'#ffc885',0,0,true);
- ring(-1.762*side,1.34,4.322,.527,.018,honey,Math.PI/2);
- point(-1.762,1.295,4.201,119);
- point(.75,.992,2.931,31);
  },(m,b,v)=>{if(!first&&!v.open)m[13]=-40})
 }
 const leaves=[

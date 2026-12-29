@@ -1,0 +1,846 @@
+{
+  "source": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "inspection": "14505489d700dc8d5dc6560114c9e7e0bad4e2ed5227c5449cb463913de0306a",
+  "units": "metres before uniform parent scale",
+  "miniature": [
+    0.67392,
+    0.048,
+    -0.9105599999999998,
+    0.096
+  ],
+  "collision": [
+    [
+      2.51,
+      2.05,
+      0.841,
+      1.157
+    ],
+    [
+      1.23,
+      1.21,
+      0.334,
+      0.36
+    ],
+    [
+      4.76,
+      1.34,
+      0.944,
+      0.482
+    ],
+    [
+      5.52,
+      2.55,
+      0.316,
+      0.49
+    ],
+    [
+      6.34,
+      2.39,
+      0.407,
+      1.31
+    ],
+    [
+      8.16,
+      1.58,
+      1.04,
+      0.75
+    ],
+    [
+      9.31,
+      3.7,
+      0.277,
+      0.262
+    ],
+    [
+      -0.6,
+      7.36,
+      0.33,
+      1.48
+    ],
+    [
+      0.8,
+      8.79,
+      1.63,
+      0.302
+    ],
+    [
+      1.08,
+      7.38,
+      0.74,
+      0.508
+    ],
+    [
+      2.91,
+      7.16,
+      0.254,
+      0.765
+    ],
+    [
+      6.99,
+      7.62,
+      0.517,
+      0.716
+    ],
+    [
+      9,
+      7.58,
+      0.553,
+      1.21
+    ],
+    [
+      5.34,
+      8.75,
+      0.245,
+      0.21
+    ],
+    [
+      2.828,
+      3.933,
+      0.32,
+      0.208
+    ],
+    [
+      2.814,
+      3.579,
+      0.252,
+      0.23
+    ],
+    [
+      8.139,
+      2.18,
+      0.252,
+      0.231
+    ],
+    [
+      8.996,
+      6.151,
+      0.3,
+      0.269
+    ],
+    [
+      8.996,
+      8.919,
+      0.3,
+      0.27
+    ]
+  ],
+  "doorPivots": [
+    [
+      4.25,
+      1.29,
+      1.14
+    ],
+    [
+      4.25,
+      4.75,
+      1.08
+    ],
+    [
+      4.25,
+      7.83,
+      1.18
+    ],
+    [
+      5.65,
+      1.09,
+      1.16
+    ],
+    [
+      5.65,
+      3.68,
+      2.2
+    ],
+    [
+      5.65,
+      6.51,
+      1.13
+    ]
+  ],
+  "groups": [
+    {
+      "id": "1-interior-casework",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / interior casework",
+      "localMin": [
+        -1.3655,
+        -0.12,
+        0.51443
+      ],
+      "dimensions": [
+        11.491,
+        5.029,
+        8.87114
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "floorboard",
+        "paint",
+        "paper",
+        "rainWindow",
+        "wood"
+      ],
+      "solids": 564,
+      "triangles": 18128,
+      "movingParts": 0,
+      "glbGroup": 1
+    },
+    {
+      "id": "1-dresser-and-joinery",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / dresser and joinery",
+      "localMin": [
+        -0.785,
+        0.0,
+        0.76
+      ],
+      "dimensions": [
+        1.57,
+        2.1315,
+        1.79078
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 221,
+      "triangles": 26664,
+      "movingParts": 90,
+      "glbGroup": 566
+    },
+    {
+      "id": "1-rain-bed",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / rain bed",
+      "localMin": [
+        -0.532,
+        0.0,
+        0.83791
+      ],
+      "dimensions": [
+        4.0175,
+        2.307,
+        3.16259
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 110,
+      "triangles": 9460,
+      "movingParts": 37,
+      "glbGroup": 788
+    },
+    {
+      "id": "1-bath-and-study",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / bath and study",
+      "localMin": [
+        3.7805,
+        0.0,
+        1.015
+      ],
+      "dimensions": [
+        5.83856,
+        2.754,
+        2.95062
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 61,
+      "triangles": 5892,
+      "movingParts": 0,
+      "glbGroup": 899
+    },
+    {
+      "id": "1-kitchen-and-entry",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / kitchen and entry",
+      "localMin": [
+        -0.966,
+        -0.004,
+        5.8255
+      ],
+      "dimensions": [
+        5.211,
+        2.4,
+        3.3075
+      ],
+      "materials": [
+        "brass",
+        "paint",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 42,
+      "triangles": 2552,
+      "movingParts": 0,
+      "glbGroup": 961
+    },
+    {
+      "id": "1-fireside",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / fireside",
+      "localMin": [
+        4.9748,
+        0.0,
+        6.284
+      ],
+      "dimensions": [
+        4.5252,
+        1.47069,
+        2.73172
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 53,
+      "triangles": 6736,
+      "movingParts": 0,
+      "glbGroup": 1004
+    },
+    {
+      "id": "1-bedroom-writing-table",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / bedroom writing table",
+      "localMin": [
+        2.50191,
+        -0.001,
+        3.3475
+      ],
+      "dimensions": [
+        0.64609,
+        1.30095,
+        0.7935
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "iron",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 53,
+      "triangles": 4124,
+      "movingParts": 0,
+      "glbGroup": 1058
+    },
+    {
+      "id": "1-study-shelves-and-pens",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / study shelves and pens",
+      "localMin": [
+        6.5565,
+        -0.001,
+        0.812
+      ],
+      "dimensions": [
+        2.9625,
+        2.6885,
+        2.9505
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "iron",
+        "paint",
+        "paper",
+        "wood"
+      ],
+      "solids": 315,
+      "triangles": 4196,
+      "movingParts": 0,
+      "glbGroup": 1112
+    },
+    {
+      "id": "1-bath-fixtures",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / bath fixtures",
+      "localMin": [
+        3.5875,
+        0.009,
+        1.03495
+      ],
+      "dimensions": [
+        2.355,
+        2.1335,
+        2.19755
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 39,
+      "triangles": 1664,
+      "movingParts": 0,
+      "glbGroup": 1428
+    },
+    {
+      "id": "1-stove-sink-and-tea-set",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / stove sink and tea set",
+      "localMin": [
+        -0.9015,
+        0.0825,
+        5.968
+      ],
+      "dimensions": [
+        3.271,
+        1.60832,
+        3.045
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "iron",
+        "paint",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 57,
+      "triangles": 6048,
+      "movingParts": 0,
+      "glbGroup": 1468
+    },
+    {
+      "id": "1-boots-and-coat-pegs",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / boots and coat pegs",
+      "localMin": [
+        2.6415,
+        0.024,
+        6.3015
+      ],
+      "dimensions": [
+        0.6265,
+        1.8515,
+        1.791
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "wood"
+      ],
+      "solids": 27,
+      "triangles": 2958,
+      "movingParts": 0,
+      "glbGroup": 1526
+    },
+    {
+      "id": "1-fireside-lamps-and-cushions",
+      "parent": "The Rain Bedroom",
+      "source": "home.js / fireside lamps and cushions",
+      "localMin": [
+        6.924,
+        0.0,
+        5.716
+      ],
+      "dimensions": [
+        2.3715,
+        2.1105,
+        3.481
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 47,
+      "triangles": 5372,
+      "movingParts": 0,
+      "glbGroup": 1554
+    },
+    {
+      "id": "2-interior-casework",
+      "parent": "West Dormer",
+      "source": "home.js / interior casework",
+      "localMin": [
+        -1.3655,
+        -0.12,
+        0.51443
+      ],
+      "dimensions": [
+        11.491,
+        5.029,
+        8.87114
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "floorboard",
+        "paint",
+        "paper",
+        "rainWindow",
+        "wood"
+      ],
+      "solids": 570,
+      "triangles": 18200,
+      "movingParts": 0,
+      "glbGroup": 1603
+    },
+    {
+      "id": "2-dresser-and-joinery",
+      "parent": "West Dormer",
+      "source": "home.js / dresser and joinery",
+      "localMin": [
+        -0.785,
+        0.0,
+        0.76
+      ],
+      "dimensions": [
+        1.57,
+        2.1315,
+        1.481
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 221,
+      "triangles": 26664,
+      "movingParts": 90,
+      "glbGroup": 2174
+    },
+    {
+      "id": "2-rain-bed",
+      "parent": "West Dormer",
+      "source": "home.js / rain bed",
+      "localMin": [
+        -0.532,
+        0.0,
+        0.83791
+      ],
+      "dimensions": [
+        4.0175,
+        2.307,
+        3.16259
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 110,
+      "triangles": 9460,
+      "movingParts": 37,
+      "glbGroup": 2396
+    },
+    {
+      "id": "2-bath-and-study",
+      "parent": "West Dormer",
+      "source": "home.js / bath and study",
+      "localMin": [
+        3.7805,
+        0.0,
+        1.015
+      ],
+      "dimensions": [
+        5.83856,
+        2.754,
+        2.95062
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 61,
+      "triangles": 5892,
+      "movingParts": 0,
+      "glbGroup": 2507
+    },
+    {
+      "id": "2-kitchen-and-entry",
+      "parent": "West Dormer",
+      "source": "home.js / kitchen and entry",
+      "localMin": [
+        -0.966,
+        -0.004,
+        5.8255
+      ],
+      "dimensions": [
+        5.211,
+        2.4,
+        3.3075
+      ],
+      "materials": [
+        "brass",
+        "glass",
+        "paint",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 39,
+      "triangles": 2348,
+      "movingParts": 0,
+      "glbGroup": 2569
+    },
+    {
+      "id": "2-fireside",
+      "parent": "West Dormer",
+      "source": "home.js / fireside",
+      "localMin": [
+        4.9748,
+        0.0,
+        6.284
+      ],
+      "dimensions": [
+        4.5252,
+        1.47069,
+        2.73172
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 53,
+      "triangles": 6736,
+      "movingParts": 0,
+      "glbGroup": 2609
+    },
+    {
+      "id": "2-bedroom-writing-table",
+      "parent": "West Dormer",
+      "source": "home.js / bedroom writing table",
+      "localMin": [
+        2.50191,
+        -0.001,
+        3.3475
+      ],
+      "dimensions": [
+        0.64609,
+        1.30095,
+        0.7935
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "iron",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 53,
+      "triangles": 4124,
+      "movingParts": 0,
+      "glbGroup": 2663
+    },
+    {
+      "id": "2-study-shelves-and-pens",
+      "parent": "West Dormer",
+      "source": "home.js / study shelves and pens",
+      "localMin": [
+        6.5565,
+        -0.001,
+        0.812
+      ],
+      "dimensions": [
+        2.9625,
+        2.6885,
+        2.9505
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "iron",
+        "paint",
+        "paper",
+        "wood"
+      ],
+      "solids": 315,
+      "triangles": 4196,
+      "movingParts": 0,
+      "glbGroup": 2717
+    },
+    {
+      "id": "2-bath-fixtures",
+      "parent": "West Dormer",
+      "source": "home.js / bath fixtures",
+      "localMin": [
+        3.5875,
+        0.009,
+        1.03495
+      ],
+      "dimensions": [
+        2.355,
+        2.1335,
+        2.19755
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 39,
+      "triangles": 1664,
+      "movingParts": 0,
+      "glbGroup": 3033
+    },
+    {
+      "id": "2-stove-sink-and-tea-set",
+      "parent": "West Dormer",
+      "source": "home.js / stove sink and tea set",
+      "localMin": [
+        -0.9015,
+        0.0825,
+        5.968
+      ],
+      "dimensions": [
+        3.271,
+        1.60832,
+        3.045
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "glass",
+        "iron",
+        "paint",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 57,
+      "triangles": 6048,
+      "movingParts": 0,
+      "glbGroup": 3073
+    },
+    {
+      "id": "2-boots-and-coat-pegs",
+      "parent": "West Dormer",
+      "source": "home.js / boots and coat pegs",
+      "localMin": [
+        2.6415,
+        0.024,
+        6.3015
+      ],
+      "dimensions": [
+        0.6265,
+        1.8515,
+        1.791
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "wood"
+      ],
+      "solids": 27,
+      "triangles": 2958,
+      "movingParts": 0,
+      "glbGroup": 3131
+    },
+    {
+      "id": "2-fireside-lamps-and-cushions",
+      "parent": "West Dormer",
+      "source": "home.js / fireside lamps and cushions",
+      "localMin": [
+        6.924,
+        0.0,
+        5.716
+      ],
+      "dimensions": [
+        2.3715,
+        2.1105,
+        3.481
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper",
+        "porcelain",
+        "wood"
+      ],
+      "solids": 47,
+      "triangles": 5372,
+      "movingParts": 0,
+      "glbGroup": 3159
+    },
+    {
+      "id": "2-lantern-passage",
+      "parent": "West Dormer",
+      "source": "home.js / lantern passage",
+      "localMin": [
+        -11.36346,
+        -0.086,
+        2.3615
+      ],
+      "dimensions": [
+        12.13096,
+        5.59462,
+        29.07143
+      ],
+      "materials": [
+        "brass",
+        "floorboard",
+        "iron",
+        "paint",
+        "paper",
+        "wood"
+      ],
+      "solids": 375,
+      "triangles": 12632,
+      "movingParts": 0,
+      "glbGroup": 3208
+    }
+  ],
+  "parts": 3556,
+  "meshMaterialPairs": 389,
+  "omittedHidden": 28,
+  "static": true,
+  "blenderImport": {
+    "version": "4.3.2",
+    "meshNodes": 3556,
+    "status": "passed"
+  }
+}

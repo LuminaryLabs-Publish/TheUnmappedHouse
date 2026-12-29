@@ -92,7 +92,7 @@ function Eg(A, e, i, t, o, a, d, s, c) {
     1,
   ];
 }
-function yg(A, e, i, t, o) {
+function yg(A, e, i, t, o,compact=false) {
   let a = [],
     d = [],
     s = [],
@@ -132,13 +132,13 @@ function yg(A, e, i, t, o) {
       ]);
     }
   else if (A === "sphere")
-    h(16, 10, (n, g) => {
+    h(compact?9:16, compact?6:10, (n, g) => {
       let m = tr * (g - 0.5),
         p = [he(XA * n) * qA(m), he(m), qA(XA * n) * qA(m)];
       return [p, p];
     });
   else if (A === "ring")
-    h(36, 6, (n, g) => {
+    h(compact?16:36, compact?4:6, (n, g) => {
       let m = qA(XA * n),
         p = he(XA * n),
         I = e + i * qA(XA * g);
@@ -213,9 +213,10 @@ function ht(A = 1, e = () => [1, 1, 1]) {
     d = 0;
   function s(l, h, n, g, m, p, I, k, u, D, M, B, N, w) {
     let R = D?.repeat || [1, 1],
-      b = [l, ...h, ...R, Number(w)].join("-");
+      compact=l==="sphere"&&Math.max(p,I,k)<.122||l==="ring"&&h[0]<.154,
+      b = [compact?"detail"+l:l,...h,...R,Number(w)].join("-");
     if (!i.has(b)) {
-      let L = yg(l, ...h, R);
+      let L = yg(l, ...h, R,compact);
       ((L.castsShadow = !w), i.set(b, { id: b, kind: "geometry", data: L }));
     }
     if (D && !t.has(D)) {
@@ -25442,7 +25443,7 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
    vec2 tap=vec2(.5)+pos*vec2(0.5,0.8);
    // There is only one moon. Branches thin out beyond the painted margin.
    if(j==0)tap.x=clamp(tap.x,.002,.998);
-   vec4 c=texture(outside,vec3(tap,float(j+(west?7:0))));
+   vec4 c=texture(outside,vec3(tap,float(j+(west&&textureSize(outside,0).z>7?7:0))));
    if(j==4||j==5)c*=1.-smoothstep(.43,.5,abs(tap.x-.5));
    col=c.rgb+col*(1.-c.a);
  }
@@ -25541,7 +25542,7 @@ void main(){
     let M = new Map(),
       B = new Map();
     const anisotropy = A.getExtension("EXT_texture_filter_anisotropic");
-    exterior=outsideTexture(A,n.nest?[n.panes,n.nest.panes]:[n.panes]);
+    exterior=outsideTexture(A,n.nest&&n.panes!==n.nest.panes?[n.panes,n.nest.panes]:[n.panes]);
     const oldSky=exterior;
     h.push(()=>A.deleteTexture(oldSky));
     (A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, null));
@@ -25802,7 +25803,7 @@ vec3 rainPaint(vec3 v,vec3 normal,vec3 local,float unit,bool west){
    vec2 tap=vec2(.5)+pos*vec2(0.5,0.8);
    // There is only one moon. Branches thin out beyond the painted margin.
    if(j==0)tap.x=clamp(tap.x,.002,.998);
-   vec4 c=texture(outside,vec3(tap,float(j+(west?7:0))));
+   vec4 c=texture(outside,vec3(tap,float(j+(west&&textureSize(outside,0).z>7?7:0))));
    if(j==4||j==5)c*=1.-smoothstep(.43,.5,abs(tap.x-.5));
    col=c.rgb+col*(1.-c.a);
  }
@@ -30760,7 +30761,7 @@ function zt(A, e) {
   function x(C) {if(e.preview)return;
     if (D || !h) return;
     if(g?.nest && L()){l=requestAnimationFrame(x);return}
-    let Q = Math.min(g?.nest ? .046 : .09, Math.max(0, (C-I)*.001));
+    let Q = Math.min(g?.nest ? (w ? .085 : .052) : .09, Math.max(0, (C-I)*.001));
     if (((I = C), !document.hidden && !e.paused())) {
       let { p: y, changed: S } = a.update(Q);
       if (
@@ -31850,7 +31851,8 @@ function crossingArt(room,mesh,palette,group,surface,lights){
    for(let j=0;j<2;j++)ring(0,1.85,4.09-.16*j,2.09,.17,gold)
   }
  }
- group(()=>{
+ const arrange=first?(build=>build()):group;
+ arrange(()=>{
  if(!first){
  const water=/water|wet|soap|drip|rain|tide|pool|bath|dew|bubble|glass|moon|star|lens|sky|window|paint|tile|mirror/.test(label);
  const round=/ring|keyhole|eye|loop|hinge|clock|coil|bubble|dial|knob|lens|gear|pipe|rim|cup|mouth|core|shell|bell/.test(label);
@@ -31974,53 +31976,6 @@ group(()=>{
    B(0,.056,2.067,.862,.006,.028,honey);
    return
  }
- // Long sight line back to the rainy window, framed by curtains and wainscot.
- const blue='#394151@paint';
- B(0,-.024,2.22,8,.026,10.425,oak);
- B(.12,2.52,7.332,3.7,3.69,.12,oak);
- box(.12*side,2.53,7.25,3.43,3.42,.047,'#f7faff',palette.sky,0,0,0,true);
- for(let j=-2;j<=2;j++){
-    B(.12+.841*j,2.53,7.214,.052,3.43,.075,blue);
-    B(.12,2.53+.84*j,7.21,3.4,.057,.071,blue);
- }
- B(.12,.435,7.267,3.55,.774,.071,oak);
- for(let k=-2;k<=2;k++){B(.12+k*.661,.438,7.213,.54,.55,.049,maple);B(.12+k*.661,.438,7.18,.49,.5,.032,pine)}
- B(.12,.825,7.128,3.902,.122,.411,maple);
- for(let j of [-1,1]){
-   for(let i=0;i<10;i++)pole((.12+j*(1.557+i*.083))*side,2.306,7.055+.04*Math.cos(i*3),.09,.092,4.14,i%2?'#873d3e@cloth':'#a85443@cloth');
-   B(.12+j*1.932,1.62,6.945,.985,.128,.115,honey);
-   for(let i=0;i<4;i++){
-     const x=2.812+i*.66;
-     B(j*x,.651,7.199,.64,1.29,.125,oak);
-     B(j*x,.631,7.11,.51,.921,.091,pine);
-   }
-   B(j*4,1.276,7.106,2.975,.105,.16,maple);
- }
- point(.2,2.31,6.59,142,'#84c7ff');
- // An armchair on the return sight line.
- panel(2,.384,4.792,1.36,.48,1.205,.167,velour);
- panel(2,1.03,5.313,1.35,1.41,.39,.176,velour);
- panel(2,.664,4.691,1.171,.194,.882,.092,'#628084@cloth');
- for(const j of [-1,1]){
-   panel(2+j*.605,.722,4.763,.241,.713,1.214,.113,velour);
-   for(let z of [4.37,5.17])pole((2+j*.49)*side,.146,z,.047,.069,.279,oak);
-   for(let k=0;k<3;k++)ball((2+.264*(k-1))*side,1.326+.212*j,5.107,.032,.032,.016,honey)
- }
- panel(1.82,1.022,4.934,.598,.521,.245,.114,'#c47739@cloth');
- for(let i=0;i<4;i++){
-   const x=-1.758+.054*Math.sin(5*i),h=.084+i*.17;
-   panel(x,h,4.365,1.21,.171,.941,.031,[ink,pine,velour,'#853e38@cloth'][i]);
-   B(x+.034,h,3.895,1.084,.106,.016,'#debb81@paper');
-   for(let l=-2;l<=2;l++)B(x+.034,h+l*.019,3.884,1.06,.002,.004,'#97734e@paper');
-   for(let j of [-1,1])B(x-.566,h+j*.057,3.889,.058,.007,.006,goldwork);
- }
- pole(-1.762*side,.756,4.322,.31,.196,.176,goldwork);
- ball(-1.762*side,.991,4.322,.242,.312,.242,'#738789@paint');
- pole(-1.762*side,1.297,4.322,.032,.032,.31,gold);
- pole(-1.762*side,1.632,4.322,.256,.521,.596,'#ffc885',0,0,true);
- ring(-1.762*side,1.34,4.322,.527,.018,honey,Math.PI/2);
- point(-1.762,1.295,4.201,119);
- point(.75,.992,2.931,31);
  },(m,b,v)=>{if(!first&&!v.open)m[13]=-40})
 }
 const leaves=[
@@ -32500,6 +32455,15 @@ const HM = (() => {
  function resolve(input) {
    const row=me[input.id], act=Math.floor(input.depth%500/100);
    let book=pilots[row.family] || chapterDesign(row,input,act);
+   if(input.id===1)book={...book,
+    start:'One pillow has a hollow in it.',
+    compare:'Compare the pillows',finish:'Turn the brass key',
+    found:'The bed sighs. Only one pillow springs back.',
+    clue:'The {at} pillow stays pressed down. Something catches the light in its seam.',
+    wrong:'That one filled with air. Look for the hollow.',
+    reward:'A little brass key, warm from the pillow. It fits the upper doors of the dresser.',
+    done:'The key turned. Beyond the brass rim, I saw a room lit by a different moon.',
+    hint:['Watch how the pillows settle.','Find the one that stays pressed down.']};
    const n=book.answers.length, key=input.force??ni(input,'evidence')%n;
    if(pilots[row.family]&&input.depth%20!==0){
     const variant=input.depth%4,roman=i=>['I','II','III'][i],other=(key+1)%n;
@@ -33502,7 +33466,7 @@ class HouseSound {
       name =
         { bed: "echo", hall: "glassTap", rain: "leak" }[hero] || "evidence";
     const effects = {
-      unlock: ["Brass turns in the glass", "key", "bolt", "rush"],
+      unlock: [this.current?.id===1?"The brass key turns":"Brass turns in the glass", "key", "bolt", "rush"],
       bell: ["The latch lifts. A school bell rings", "bolt", "hinge", "bell"],
       unfold: ["Wet paper peels from the wall", "page", "paper", "rush"],
       rebound: ["The pillow springs back", "cloth", "spring"],
@@ -34216,11 +34180,12 @@ async function houseBoot(){
    let describe=false;
    if(s.phase===2&&s.choice<0){
      const prompt={bed:'One pillow keeps its shape in the glass. Which one?',hall:'Look for chalk on the outside. Which locker faces that pane?',rain:'One pipe is drinking the rain. Where should the bucket go?',compare:'Find the changed object. Its seal is written below.',isolate:'Disconnect both still objects. Leave the moving one alone.',parallax:'Mark the moving object. Then choose its place as seen from behind.'};
-     const question=m.pattern&&['bed','hall','rain'].includes(m.kind)?null:prompt[m.kind]||prompt[m.skill];
+     const question=inWest()?"Which pillow stayed pressed down?":m.pattern&&['bed','hall','rain'].includes(m.kind)?null:prompt[m.kind]||prompt[m.skill];
      describe=!!question&&!w.captions;
      if(describe)line(question+(m.skill==='compare'&&m.sigils?' '+m.sigils.join('  ·  '):''));
    }
    if(!describe)line(s.line);
+   if(inWest()&&s.phase===1&&/mirror|glass/i.test(s.line))line(m.found);
    stage.dataset.step=s.phase;stage.dataset.section=current().section;stage.dataset.still=String(w.motion);
    const root=$('targets'),bar=$('verbs');bar.replaceChildren();root.replaceChildren();
    function make(label,action,parent=bar){
@@ -34243,12 +34208,12 @@ async function houseBoot(){
      let [op,label,site,index=0]=cmd;
      const action=()=>act({op,index,rev:revision},cmd);
      const b=make(label,action);b.dataset.verb=op;b.dataset.index=index;
-     if(!site||op==='probe'&&index===1)continue;
+     if(!site||!inWest()&&op==='probe'&&index===1)continue;
      let dot=make('',()=>{if(houseVisible(room,storyCamera(renderer.pose()),site))action()},root);
      dot.className='pin'+(w.markers?'':' clear');dot.setAttribute('aria-label',label);dot.tabIndex=-1;dot.site=site;
      add(dot,'span').textContent=label
     }
-    if(describe){let a=make('Describe',()=>{line(s.line);a.setAttribute('aria-pressed','true')});a.id='describe';a.title='Describe the physical evidence'}
+    if(describe){let a=make('Describe',()=>{line(inWest()?m.clue.replaceAll('{at}',m.word):s.line);a.setAttribute('aria-pressed','true')});a.id='describe';a.title='Describe the physical evidence'}
     if(s.phase>0){let r=make('↶',()=>act({op:'reset',rev:revision}));r.setAttribute('aria-label','Repeat experiment');r.title='Repeat experiment'}
    }
    if(first())line('');
@@ -34861,7 +34826,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    for(let d of both){
     for(let k=0;k<5;k++){
      const a=x+d*(w*.5-.114+.061*k);
-     R(a,2.79,z+sign*.172,.062,.007,gold,0);
+     A(a,2.786,z+sign*.172,.023,.108,.029,gold);
      P(a,1.766,z+sign*(.133+.032*Math.sin(2*k)),.066,.071,1.963,k%2?'#964333@cloth':'#73303a@cloth',0,0,false,9)
     }
     W(x+d*w*.5,1.38,z+sign*.227,.331,.061,.049,gold)
@@ -34943,7 +34908,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    const pillow=(j,t)=>group(()=>{
      N(x+.395*j,.878,1.386,.403,.176,.374,linen,j*.045);
      N(x+.395*j,.964,1.41,.142,.091,.141,'#cbc097@cloth');
-    },(m,b,v)=>{if(mini&&v.phase>=1&&t!==key)m[13]+=.235*v.echo});
+    },(m,b,v)=>{if(mini&&v.phase>=1){m[13]+=(t!==key?.129:-.041)*v.echo;m[5]*=1+(t!==key?.175:-.31)*v.echo}});
    pillow(-1,0);pillow(1,1);
    group(()=>{
     surface(x,.842,2.219,32,28,(u,v)=>[(u-.5)*1.77,.026*Math.sin(48*u+6*v)+.018*Math.sin(13*v+8*u)-.308*Math.pow(Math.abs(u*2-1),14)-.182*Math.pow(1-v,10),(.5-v)*1.652],red,palette.rug);
@@ -34952,7 +34917,19 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
     for(let i=0;i<21;i++)A(x+.072*(i-10),.875+.023*Math.sin(48*(i*.041+.094)+4.35),1.847,.049,.014,.021,gold)
 
    },(m,b,v)=>{if(mini)m[13]+=.117*v.lift});
-   table(1.225,1.223,.647,.637,.818);lamp(1.23,.818,1.17);
+   table(1.225,1.223,.647,.637,.818);
+   group(()=>lamp(1.23,.818,1.17),(m,b,v)=>{
+    if(mini&&v.alt&&v.phase>0)m[12]+=.153*v.lift
+   });
+   if(mini)group(()=>{
+    const a=key===0?2.114:2.906;
+    R(a,.969,1.717,.05,.011,gold,pi/2);
+    P(a+.138,.969,1.717,.015,.014,.193,gold,pi/2);
+    for(let g of [.202,.229])A(a+g,.967,1.711,.017,.024,.053,gold)
+   },(m,b,v)=>{
+    if(v.phase<2||v.open)m[13]=-48;
+    else m[13]+=-.106+.077*v.release
+   });
    B(.748,.014,3.39,2.56,.023,1.221,'#c99673@cloth',palette.rug);
    portrait(3.293,1.968,.87,.385,.678)
  });
@@ -35079,7 +35056,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  });
  model('fireside lamps and cushions',()=>{
    for(let j of both){
-    table(8.996,7.535+1.384*j,.599,.537,.641);lamp(8.996,.641,7.574+1.507*j);
+    table(8.996,7.535+1.384*j,.599,.537,.641);lamp(8.996,.641,7.535+1.384*j);
     N(8.929,.891,7.574+.729*j,.211,.31,.345,j===1?green:linen,.314);
    }
    cup(7.07,.574,7.951);portrait(8.541,1.739,5.747,.972,.743,3)
@@ -35088,6 +35065,10 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  if(mini){
   display.sites={probe:[2.46,.924,2.27],alt:[1.22,1.3,1.23],compare:[2.49,1.08,1.396],answers:[[2.12,1.142,1.419],[2.89,1.142,1.419]],final:[0,1.02,2.188]};
   model('keyhole',()=>group(()=>{
+    for(let i=0;i<20;i++){
+      const t=i*pi/10;
+      A(.349*Math.sin(t),1.012+.349*Math.cos(t),2.112,.021,.021,.011,wood,0,0,-t)
+    }
     for(const z of [2.035,2.075])R(0,1.012,z,.335,.038,gold);
     for(let i of both)A(i*.143,.838,2.076,.089,.297,.036,gold,0,0,i*.29)
   },(m,b,v)=>{if(!v.open)m[13]=-40}));
@@ -35106,10 +35087,21 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
  }
  function deck(a,b,c,d){
    B((a+c)/2,-.043,(b+d)/2,c-a,.086,d-b,'#aa7047@floorboard',palette.wood);
-   A((a+c)/2,h+.04,(b+d)/2,c-a,.08,d-b,'#ccad8d')
+   if(d!==end)A((a+c)/2,h+.04,(b+d)/2,c-a,.08,d-b,'#ccad8d')
  }
  deck(x-r-.05,z-r-.05,x+r+.05,j);deck(x+r+.05,z-r-.05,l,z+r+.05);
  deck(x-4.26,j,x+4.26,end);
+ // The oak soffit slopes up to the drawer rail.
+ const lift=2.76, slope=Math.atan2(lift,throat);
+ A(x,h+lift/2+.055,j+throat/2,8.524,.106,Math.hypot(throat,lift),dark,-slope);
+ for(const sign of [-1,1]){
+   const side=sign*(4.26-r);
+   A(x+sign*(r+4.26)*.5,h+lift*.5,(j+end)*.5,.11,lift+.07,Math.hypot(throat,side),wood,0,Math.atan2(side,throat))
+ }
+ for(let k=1;k<4;k++){
+   const at=k/4;
+   A(x,h+at*lift-.013,j+at*throat,(r+(4.26-r)*at)*2,.081,.111,wood,-slope)
+ }
  panel(x-r,z-r,x-r,j);panel(x+r,z+r,x+r,j);
  panel(x-r,z-r,l,z-r);panel(x+r,z+r,l,z+r);
  for(const i of [-1,1])panel(x+i*r,j,x+i*4.26,end);
@@ -35124,7 +35116,7 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
    }
  }
  for(const a of lamps){const v=end-a;
-   P(x,h-.12,v,.015,.017,.24,gold);shade(x,2.306,v,.286)
+   const extra=Math.max(0,(v-j)/throat)*lift;P(x,h-.12+extra/2,v,.015,.017,.24+extra,gold);shade(x,2.306,v,.286)
  }
  shade(x+3.6,2.306,z,.28);P(x+3.6,h-.12,z,.015,.017,.24,gold);
  // Close boards across the grain. Leave the centre clear.
@@ -35161,7 +35153,11 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
  N(l+1.639,1.087,z+.679,.053,.053,.048,gold);
  for(let k=0;k<4;k++){
    const X=x+1.53+k*1.138;
-   for(let s of [-1,1])W(X,1.26,z+s*.832,.102,2.524,.095,wood);
+   for(let s of [-1,1]){
+     W(X,1.26,z+s*.832,.102,2.524,.095,wood);
+     W(X,.474,z+s*.809,.148,.748,.106,green);
+     W(X,.867,z+s*.809,.164,.046,.124,gold)
+   }
    W(X,h-.113,z,.135,.151,width,dark)
  }
  portrait(x,1.68,z-r+.061,.814,1.024,1);W(x,1.061,z-r+.108,1.083,.047,.136,wood)
@@ -35834,7 +35830,7 @@ function rainWindow(room,rand,dusk,grain){
  return plate
 }
 
-// One mipmapped array per resident scene, including a separate sky for West Dormer.
+// Instances of the same home share one seven-plane sky.
 function outsideTexture(gl,sets){
  const tex=gl.createTexture(),first=sets[0][0];
  const target=gl.TEXTURE_2D_ARRAY;
@@ -36021,8 +36017,8 @@ function hallWalk(x,z){
  const w=hallPlan.width/2, L=homePlan.envelope[0],taper=Math.max(0,z-(nest.entranceZ-hallPlan.throat))/hallPlan.throat;
  const r=w-.341+3.35*taper;
 
- if(z>nest.entranceZ+.00001||z<hz-.553)return false;
  if(x>=L)return homeWalk(x,z,true);
+ if(z>nest.entranceZ+.00001||z<hz-.553)return false;
  if(x>hx&&Math.abs(z-hz)<(w-.342))return true;
  return Math.abs(x-hx)<r
 }

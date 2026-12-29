@@ -137,8 +137,8 @@ function hallWalk(x,z){
  const w=hallPlan.width/2, L=homePlan.envelope[0],taper=Math.max(0,z-(nest.entranceZ-hallPlan.throat))/hallPlan.throat;
  const r=w-.341+3.35*taper;
 
- if(z>nest.entranceZ+.00001||z<hz-.553)return false;
  if(x>=L)return homeWalk(x,z,true);
+ if(z>nest.entranceZ+.00001||z<hz-.553)return false;
  if(x>hx&&Math.abs(z-hz)<(w-.342))return true;
  return Math.abs(x-hx)<r
 }

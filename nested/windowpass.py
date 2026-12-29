@@ -17,7 +17,7 @@ def install(s,read):
  once('nest:g.nest,portalIndex: g.portalIndex','panes:g.panes,nest:g.nest,portalIndex: g.portalIndex')
  once('silver nestFrame westLights westFeet','silver nestFrame westLights westFeet outside')
  once('function wr(A) {','function wr(A) {\n  let exterior;')
- once('(A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, null));','''exterior=outsideTexture(A,n.nest?[n.panes,n.nest.panes]:[n.panes]);
+ once('(A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, null));','''exterior=outsideTexture(A,n.nest&&n.panes!==n.nest.panes?[n.panes,n.nest.panes]:[n.panes]);
     const oldSky=exterior;
     h.push(()=>A.deleteTexture(oldSky));
     (A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, null));''')

@@ -88,7 +88,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    for(let d of both){
     for(let k=0;k<5;k++){
      const a=x+d*(w*.5-.114+.061*k);
-     R(a,2.79,z+sign*.172,.062,.007,gold,0);
+     A(a,2.786,z+sign*.172,.023,.108,.029,gold);
      P(a,1.766,z+sign*(.133+.032*Math.sin(2*k)),.066,.071,1.963,k%2?'#964333@cloth':'#73303a@cloth',0,0,false,9)
     }
     W(x+d*w*.5,1.38,z+sign*.227,.331,.061,.049,gold)
@@ -170,7 +170,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    const pillow=(j,t)=>group(()=>{
      N(x+.395*j,.878,1.386,.403,.176,.374,linen,j*.045);
      N(x+.395*j,.964,1.41,.142,.091,.141,'#cbc097@cloth');
-    },(m,b,v)=>{if(mini&&v.phase>=1&&t!==key)m[13]+=.235*v.echo});
+    },(m,b,v)=>{if(mini&&v.phase>=1){m[13]+=(t!==key?.129:-.041)*v.echo;m[5]*=1+(t!==key?.175:-.31)*v.echo}});
    pillow(-1,0);pillow(1,1);
    group(()=>{
     surface(x,.842,2.219,32,28,(u,v)=>[(u-.5)*1.77,.026*Math.sin(48*u+6*v)+.018*Math.sin(13*v+8*u)-.308*Math.pow(Math.abs(u*2-1),14)-.182*Math.pow(1-v,10),(.5-v)*1.652],red,palette.rug);
@@ -179,7 +179,19 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
     for(let i=0;i<21;i++)A(x+.072*(i-10),.875+.023*Math.sin(48*(i*.041+.094)+4.35),1.847,.049,.014,.021,gold)
 
    },(m,b,v)=>{if(mini)m[13]+=.117*v.lift});
-   table(1.225,1.223,.647,.637,.818);lamp(1.23,.818,1.17);
+   table(1.225,1.223,.647,.637,.818);
+   group(()=>lamp(1.23,.818,1.17),(m,b,v)=>{
+    if(mini&&v.alt&&v.phase>0)m[12]+=.153*v.lift
+   });
+   if(mini)group(()=>{
+    const a=key===0?2.114:2.906;
+    R(a,.969,1.717,.05,.011,gold,pi/2);
+    P(a+.138,.969,1.717,.015,.014,.193,gold,pi/2);
+    for(let g of [.202,.229])A(a+g,.967,1.711,.017,.024,.053,gold)
+   },(m,b,v)=>{
+    if(v.phase<2||v.open)m[13]=-48;
+    else m[13]+=-.106+.077*v.release
+   });
    B(.748,.014,3.39,2.56,.023,1.221,'#c99673@cloth',palette.rug);
    portrait(3.293,1.968,.87,.385,.678)
  });
@@ -306,7 +318,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  });
  model('fireside lamps and cushions',()=>{
    for(let j of both){
-    table(8.996,7.535+1.384*j,.599,.537,.641);lamp(8.996,.641,7.574+1.507*j);
+    table(8.996,7.535+1.384*j,.599,.537,.641);lamp(8.996,.641,7.535+1.384*j);
     N(8.929,.891,7.574+.729*j,.211,.31,.345,j===1?green:linen,.314);
    }
    cup(7.07,.574,7.951);portrait(8.541,1.739,5.747,.972,.743,3)
@@ -315,6 +327,10 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  if(mini){
   display.sites={probe:[2.46,.924,2.27],alt:[1.22,1.3,1.23],compare:[2.49,1.08,1.396],answers:[[2.12,1.142,1.419],[2.89,1.142,1.419]],final:[0,1.02,2.188]};
   model('keyhole',()=>group(()=>{
+    for(let i=0;i<20;i++){
+      const t=i*pi/10;
+      A(.349*Math.sin(t),1.012+.349*Math.cos(t),2.112,.021,.021,.011,wood,0,0,-t)
+    }
     for(const z of [2.035,2.075])R(0,1.012,z,.335,.038,gold);
     for(let i of both)A(i*.143,.838,2.076,.089,.297,.036,gold,0,0,i*.29)
   },(m,b,v)=>{if(!v.open)m[13]=-40}));
@@ -333,10 +349,21 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
  }
  function deck(a,b,c,d){
    B((a+c)/2,-.043,(b+d)/2,c-a,.086,d-b,'#aa7047@floorboard',palette.wood);
-   A((a+c)/2,h+.04,(b+d)/2,c-a,.08,d-b,'#ccad8d')
+   if(d!==end)A((a+c)/2,h+.04,(b+d)/2,c-a,.08,d-b,'#ccad8d')
  }
  deck(x-r-.05,z-r-.05,x+r+.05,j);deck(x+r+.05,z-r-.05,l,z+r+.05);
  deck(x-4.26,j,x+4.26,end);
+ // The oak soffit slopes up to the drawer rail.
+ const lift=2.76, slope=Math.atan2(lift,throat);
+ A(x,h+lift/2+.055,j+throat/2,8.524,.106,Math.hypot(throat,lift),dark,-slope);
+ for(const sign of [-1,1]){
+   const side=sign*(4.26-r);
+   A(x+sign*(r+4.26)*.5,h+lift*.5,(j+end)*.5,.11,lift+.07,Math.hypot(throat,side),wood,0,Math.atan2(side,throat))
+ }
+ for(let k=1;k<4;k++){
+   const at=k/4;
+   A(x,h+at*lift-.013,j+at*throat,(r+(4.26-r)*at)*2,.081,.111,wood,-slope)
+ }
  panel(x-r,z-r,x-r,j);panel(x+r,z+r,x+r,j);
  panel(x-r,z-r,l,z-r);panel(x+r,z+r,l,z+r);
  for(const i of [-1,1])panel(x+i*r,j,x+i*4.26,end);
@@ -351,7 +378,7 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
    }
  }
  for(const a of lamps){const v=end-a;
-   P(x,h-.12,v,.015,.017,.24,gold);shade(x,2.306,v,.286)
+   const extra=Math.max(0,(v-j)/throat)*lift;P(x,h-.12+extra/2,v,.015,.017,.24+extra,gold);shade(x,2.306,v,.286)
  }
  shade(x+3.6,2.306,z,.28);P(x+3.6,h-.12,z,.015,.017,.24,gold);
  // Close boards across the grain. Leave the centre clear.
@@ -388,7 +415,11 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
  N(l+1.639,1.087,z+.679,.053,.053,.048,gold);
  for(let k=0;k<4;k++){
    const X=x+1.53+k*1.138;
-   for(let s of [-1,1])W(X,1.26,z+s*.832,.102,2.524,.095,wood);
+   for(let s of [-1,1]){
+     W(X,1.26,z+s*.832,.102,2.524,.095,wood);
+     W(X,.474,z+s*.809,.148,.748,.106,green);
+     W(X,.867,z+s*.809,.164,.046,.124,gold)
+   }
    W(X,h-.113,z,.135,.151,width,dark)
  }
  portrait(x,1.68,z-r+.061,.814,1.024,1);W(x,1.061,z-r+.108,1.083,.047,.136,wood)

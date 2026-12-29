@@ -1,0 +1,31 @@
+{
+  "source": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "authority": "Authorized main on LuminaryLabs-Publish/TheUnmappedHouse. No workflow edits.",
+  "before": "bb3f78949609229e6be183bf2ca454d192e788be",
+  "workflowGitBlob": "9461fdbeb8985b3a5d3b406e0c9238b8eeedf5f4",
+  "hearth": "9ad9d2dc07885a90067da509796063fad7141754ef135706426b9ffd94fbcef4",
+  "monarch": "b0c9a050de2e0d48a18defb4bacfafa8b18ad0ed74c9757ebd4acd4dd42c540d",
+  "framework": [
+    "Master Document",
+    "Strategic Direction",
+    "Master Guide Tracker"
+  ],
+  "guides": [
+    11,
+    33,
+    140,
+    150,
+    199,
+    200,
+    201,
+    203
+  ],
+  "catalog": {
+    "kits": 14,
+    "manifestReads": 14,
+    "inventory": 519,
+    "exact": 511,
+    "exceptions": "Eight records in an unrelated inference package have drifted from its catalog. Compared metadata and read manifests. No full kit checkout or installation claimed."
+  },
+  "runtime": "Embedded Monarch 0.0.7 and nine factory recipes. No external kit at runtime."
+}

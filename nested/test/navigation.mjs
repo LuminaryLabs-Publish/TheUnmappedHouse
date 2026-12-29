@@ -6,17 +6,22 @@ const result={source:createHash("sha256").update(read("game.html")).digest('hex'
 const p=housePose(homePlan.spawn), h=homePlan.envelope[0]-hallPlan.leg, z=hallPlan.arrival;
 const clear=(x,z)=>allowedFloor(null,null,x,z);
 for(const mini of [false,true]){
- const free=(x,z)=>homeWalk(x,z,mini);
+ const free=(x,z)=>{const c=mini?smallPose({x,z,y:nest.height}):{x,z}; return clear(c.x,c.z)};
  for(const [name,a,b,c,d] of homePlan.rooms){
    let count=0;
    for(let x=a+.26;x<c;x+=.597)for(let y=b+.289;y<d;y+=.587)if(free(x,y)){
-    let point=[x,y];
+    let point=[x,y];assert(homeWalk(x,y,mini));
     for(const target of routeTo(point,[0,3.146],free)){assert(clearLine(point,target,free));point=target}
     count++
    }
    assert(count,[name,mini].join());result.zones.push({mini,name,count})
  }
 }
+for(let i=-15;i<=15;i++){
+   const m=i/100;
+   assert(clearLine([m,3.84],[m,2.1001],hallWalk));
+}
+result.westApproaches=31;
 let size=0;
 for(let i=0;i<=500;i++){
  const t=roomFloor(0,2.1+i*.001);

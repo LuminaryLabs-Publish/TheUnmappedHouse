@@ -1,0 +1,4 @@
+{"pos": 0, "id": 0, "name": "The Rain Bedroom"}
+{"pos": 1, "id": 1, "name": "West Dormer", "line": "The left pillow stays pressed down. Something catches the light in its seam.", "seq": [0], "delivery": "webgl2", "triangles": 51676}
+{"pos": 2, "id": 2, "name": "June at Midnight", "line": "The mark has reached I. Touch its old position, then its new one.", "seq": [1, 0], "delivery": "webgl2", "triangles": 52716}
+{"pos": 3, "id": 3, "name": "The Second Pillow", "line": "From here I moves with me. Mark it, then mark its place seen from behind.", "seq": [0, 1], "delivery": "webgl2", "triangles": 58818}

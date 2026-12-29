@@ -88,7 +88,7 @@ function rainWindow(room,rand,dusk,grain){
  return plate
 }
 
-// One mipmapped array per resident scene, including a separate sky for West Dormer.
+// Instances of the same home share one seven-plane sky.
 function outsideTexture(gl,sets){
  const tex=gl.createTexture(),first=sets[0][0];
  const target=gl.TEXTURE_2D_ARRAY;

@@ -1,0 +1,11 @@
+{
+  "source": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "seed": "crossing",
+  "rooms": 500,
+  "links": 499,
+  "signature": "a5204f564817ca42d3bdf247958931c154bd76590a6473b2fba8cda5d9c9824b",
+  "comparedWithOriginal": true,
+  "copyChanges": [
+    2
+  ]
+}

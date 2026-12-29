@@ -320,11 +320,12 @@ async function houseBoot(){
    let describe=false;
    if(s.phase===2&&s.choice<0){
      const prompt={bed:'One pillow keeps its shape in the glass. Which one?',hall:'Look for chalk on the outside. Which locker faces that pane?',rain:'One pipe is drinking the rain. Where should the bucket go?',compare:'Find the changed object. Its seal is written below.',isolate:'Disconnect both still objects. Leave the moving one alone.',parallax:'Mark the moving object. Then choose its place as seen from behind.'};
-     const question=m.pattern&&['bed','hall','rain'].includes(m.kind)?null:prompt[m.kind]||prompt[m.skill];
+     const question=inWest()?"Which pillow stayed pressed down?":m.pattern&&['bed','hall','rain'].includes(m.kind)?null:prompt[m.kind]||prompt[m.skill];
      describe=!!question&&!w.captions;
      if(describe)line(question+(m.skill==='compare'&&m.sigils?' '+m.sigils.join('  ·  '):''));
    }
    if(!describe)line(s.line);
+   if(inWest()&&s.phase===1&&/mirror|glass/i.test(s.line))line(m.found);
    stage.dataset.step=s.phase;stage.dataset.section=current().section;stage.dataset.still=String(w.motion);
    const root=$('targets'),bar=$('verbs');bar.replaceChildren();root.replaceChildren();
    function make(label,action,parent=bar){
@@ -347,12 +348,12 @@ async function houseBoot(){
      let [op,label,site,index=0]=cmd;
      const action=()=>act({op,index,rev:revision},cmd);
      const b=make(label,action);b.dataset.verb=op;b.dataset.index=index;
-     if(!site||op==='probe'&&index===1)continue;
+     if(!site||!inWest()&&op==='probe'&&index===1)continue;
      let dot=make('',()=>{if(houseVisible(room,storyCamera(renderer.pose()),site))action()},root);
      dot.className='pin'+(w.markers?'':' clear');dot.setAttribute('aria-label',label);dot.tabIndex=-1;dot.site=site;
      add(dot,'span').textContent=label
     }
-    if(describe){let a=make('Describe',()=>{line(s.line);a.setAttribute('aria-pressed','true')});a.id='describe';a.title='Describe the physical evidence'}
+    if(describe){let a=make('Describe',()=>{line(inWest()?m.clue.replaceAll('{at}',m.word):s.line);a.setAttribute('aria-pressed','true')});a.id='describe';a.title='Describe the physical evidence'}
     if(s.phase>0){let r=make('↶',()=>act({op:'reset',rev:revision}));r.setAttribute('aria-label','Repeat experiment');r.title='Repeat experiment'}
    }
    if(first())line('');

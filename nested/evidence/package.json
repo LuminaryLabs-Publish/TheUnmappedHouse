@@ -1,0 +1,39 @@
+{
+  "source": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "resume": true,
+  "keyhole": "June at Midnight",
+  "touch": "West Dormer",
+  "ending": [
+    {
+      "pos": 498,
+      "id": 498,
+      "name": "Under the Roof",
+      "line": "The marks read III \u2192 II \u2192 I \u2192 II. Repeat them from left to right.",
+      "seq": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "delivery": "webgl2",
+      "triangles": 45262
+    },
+    {
+      "pos": 499,
+      "id": 499,
+      "name": "The Way Home",
+      "line": "Knocks I \u00b7 light II \u00b7 flower III \u00b7 door III. Fold in that order.",
+      "seq": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "delivery": "webgl2",
+      "triangles": 45842
+    }
+  ],
+  "pages": 25,
+  "replay": true,
+  "errors": []
+}

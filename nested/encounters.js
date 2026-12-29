@@ -31,6 +31,15 @@ const HM = (() => {
  function resolve(input) {
    const row=me[input.id], act=Math.floor(input.depth%500/100);
    let book=pilots[row.family] || chapterDesign(row,input,act);
+   if(input.id===1)book={...book,
+    start:'One pillow has a hollow in it.',
+    compare:'Compare the pillows',finish:'Turn the brass key',
+    found:'The bed sighs. Only one pillow springs back.',
+    clue:'The {at} pillow stays pressed down. Something catches the light in its seam.',
+    wrong:'That one filled with air. Look for the hollow.',
+    reward:'A little brass key, warm from the pillow. It fits the upper doors of the dresser.',
+    done:'The key turned. Beyond the brass rim, I saw a room lit by a different moon.',
+    hint:['Watch how the pillows settle.','Find the one that stays pressed down.']};
    const n=book.answers.length, key=input.force??ni(input,'evidence')%n;
    if(pilots[row.family]&&input.depth%20!==0){
     const variant=input.depth%4,roman=i=>['I','II','III'][i],other=(key+1)%n;
