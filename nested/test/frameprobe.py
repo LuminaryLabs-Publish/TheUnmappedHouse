@@ -1,7 +1,7 @@
 """Instrument the actual RAF submission rate during a turn. ANGLE software results are diagnostic only."""
 from browser import *
 import json,hashlib
-result=dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),context='Sandbox ANGLE SwiftShader, concurrent production checks. Not a device benchmark.',samples=[])
+result=dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),context='Sandbox ANGLE SwiftShader, '+('isolated check' if 'isolated' in sys.argv[-1] else 'concurrent production checks')+'. Not a device benchmark.',samples=[])
 with sync_playwright() as pp:
  b=launch(pp)
  for d in (0,10):

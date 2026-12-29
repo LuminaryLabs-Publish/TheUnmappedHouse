@@ -1,6 +1,6 @@
 {
-  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
-  "inspection": "9ee9216dd504ed97e6745731256b41a44c94d2a845f3ff4131c113a0d6a367e9",
+  "source": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+  "inspection": "7b21e08d3c039dedb07358e407cfb728bfe223442fd7138c24212864f6c2b7c0",
   "units": "metres before uniform parent scale",
   "miniature": null,
   "indices": [
@@ -33,7 +33,7 @@
         "wood"
       ],
       "solids": 220,
-      "triangles": 7808,
+      "triangles": 16640,
       "movingParts": 0,
       "glbGroup": 1
     },
@@ -57,7 +57,7 @@
         "wood"
       ],
       "solids": 25,
-      "triangles": 3068,
+      "triangles": 3260,
       "movingParts": 2,
       "glbGroup": 222
     },
@@ -84,7 +84,7 @@
         "wood"
       ],
       "solids": 48,
-      "triangles": 3554,
+      "triangles": 3746,
       "movingParts": 48,
       "glbGroup": 248
     },
@@ -110,7 +110,7 @@
         "wood"
       ],
       "solids": 33,
-      "triangles": 1604,
+      "triangles": 1796,
       "movingParts": 33,
       "glbGroup": 297
     },
@@ -136,7 +136,7 @@
         "wood"
       ],
       "solids": 33,
-      "triangles": 1616,
+      "triangles": 1808,
       "movingParts": 33,
       "glbGroup": 331
     },
@@ -161,7 +161,7 @@
         "wood"
       ],
       "solids": 23,
-      "triangles": 1444,
+      "triangles": 1828,
       "movingParts": 23,
       "glbGroup": 365
     },
@@ -219,12 +219,12 @@
       "localMin": [
         -2.86,
         0.01,
-        3.34532
+        3.34646
       ],
       "dimensions": [
         0.48,
         1.186,
-        0.41968
+        0.41854
       ],
       "materials": [
         "brass",
@@ -234,7 +234,7 @@
         "wood"
       ],
       "solids": 14,
-      "triangles": 1620,
+      "triangles": 1812,
       "movingParts": 12,
       "glbGroup": 444
     },
@@ -257,7 +257,7 @@
         "wood"
       ],
       "solids": 60,
-      "triangles": 720,
+      "triangles": 3600,
       "movingParts": 0,
       "glbGroup": 459
     },
@@ -284,7 +284,7 @@
         "wood"
       ],
       "solids": 209,
-      "triangles": 7676,
+      "triangles": 15164,
       "movingParts": 0,
       "glbGroup": 521
     },
@@ -333,7 +333,7 @@
         "wood"
       ],
       "solids": 35,
-      "triangles": 2518,
+      "triangles": 2710,
       "movingParts": 35,
       "glbGroup": 760
     },
@@ -359,7 +359,7 @@
         "wood"
       ],
       "solids": 33,
-      "triangles": 1616,
+      "triangles": 1808,
       "movingParts": 33,
       "glbGroup": 796
     },
@@ -385,7 +385,7 @@
         "wood"
       ],
       "solids": 39,
-      "triangles": 2256,
+      "triangles": 2448,
       "movingParts": 39,
       "glbGroup": 830
     },
@@ -410,7 +410,7 @@
         "wood"
       ],
       "solids": 23,
-      "triangles": 1444,
+      "triangles": 1828,
       "movingParts": 23,
       "glbGroup": 870
     },
@@ -432,7 +432,7 @@
         "brass"
       ],
       "solids": 20,
-      "triangles": 2860,
+      "triangles": 3340,
       "movingParts": 0,
       "glbGroup": 894
     },
@@ -467,12 +467,12 @@
       "localMin": [
         -2.86,
         0.01,
-        3.34532
+        3.34646
       ],
       "dimensions": [
         0.48,
         1.186,
-        0.41968
+        0.41854
       ],
       "materials": [
         "brass",
@@ -482,7 +482,7 @@
         "wood"
       ],
       "solids": 14,
-      "triangles": 1620,
+      "triangles": 1812,
       "movingParts": 12,
       "glbGroup": 923
     },
@@ -506,13 +506,13 @@
         "wood"
       ],
       "solids": 256,
-      "triangles": 3072,
+      "triangles": 27648,
       "movingParts": 0,
       "glbGroup": 938
     }
   ],
   "parts": 1169,
-  "meshMaterialPairs": 667,
+  "meshMaterialPairs": 864,
   "omittedHidden": 30,
   "static": true
 }

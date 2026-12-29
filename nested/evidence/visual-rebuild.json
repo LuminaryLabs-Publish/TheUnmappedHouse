@@ -1,0 +1,157 @@
+{
+ "source": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+ "inputs": {
+  "fidelity.py": "3c617fd0ffbe992ea2ee9d20383d9741d7a34eb1d25a51d4a368d0d78af93f1e",
+  "world.py": "3bb7718ecd623fc001f6e88eecf3a124e2fba7f739498eeece7bb39b80bf9799",
+  "art.py": "e8135e36654a1aac3ccb8eb3331634d6674a9f50fb7f119c5625c08506edef7a",
+  "build.py": "f2adabe75a56551e54150b7c876d8632e0436f7449c07946007192525ad3a52b",
+  "atlas.py": "23924f237f06704d98b298e1debd547a0ab81094ab7b036428369ee7fea14786",
+  "light.py": "098d6d7ea1325cfdc72a944aab0bdb9762556db00330c96d49ce86ba151657db",
+  "patch.py": "dcd18f596a1cdd4022e9a0f71f709fa84ebe21513cf9c80c339ef265dceb0631",
+  "render.py": "feff339ff5d7c1e964441f1519347c503491a4cf5b845c6e5fd0542a26cc5d39",
+  "hearth.py": "7d891764a1116bcd79d5c8b5d9935f86d606bbfc70b0a5bbbd347cf1f252f78d",
+  "country_build.py": "24a8b7c5d297af72957013360c00e61d5bd382bd4dca9e547bca52d1f12554b5",
+  "windowpass.py": "823258435fc1d5fa15b94dddff9ae759c63266c432581d6243800b85a23db983",
+  "sound.js": "4bd5741a13ad1625796298f04d8ece51fe300f3a0dc9c16c9058a40c65299dc3",
+  "hud.js": "04a5b868bd1cbe3e82ce7e95910f511cca3712de65da2c6b099d23c0778849b1",
+  "engine.js": "e7cd81ed28679b5685a230e4e2c819404b75808dcb7c3b769cb70a66ddb48c67",
+  "windows.js": "54b92ae32b6aa6c30c1c728dd61b9974ce5a621dd5f3e5d46b118fc687e1bee3",
+  "path.js": "ac0bc4cce078b026c7328d1337d47e3859b567a9e21f2a43316ccf27409f3fe4",
+  "stories.js": "1f6cf3dfb79a93ad894aa496b5073d5ca8190023b7bcdddae6a4ae2c1b3d308c",
+  "engine-entry.js": "2a855717a8565eb182081983707e60d289ca35aee17d2ce8b7bb115db108b079",
+  "main.js": "21b8a0e31ce6ffffab2f6ff8f97f99ec1b328ddc6359e9d5926e9b41a7e6b744",
+  "relics.js": "16cb7269728b01b6936efa57cdc16d229455cc46b2eb56cd14f1b459f424154e",
+  "finish.js": "de49cd4bd9a08fe669abc6ad4f07c2395a78527cf87193ce7a92e3860092fa0f",
+  "home.js": "ca34fc80ec99e96edfd7bb466501a5cec30ed59bb200d39f4316d389c818ca9b",
+  "country_art.js": "c394f2a83439eb0b952c9b46a3861f8acf67c4bf4457c272b501e5eebfc7dac5",
+  "encounters.js": "54bff31ce5c397c8fe4cc7a2f31095c5c2489509d486c1d38ac43f5ee0c7f05a",
+  "country.js": "d07b955b90462fd8c0f92c5d508240801cccd9b1579ef445f674e8dcb4bc5d6b",
+  "repair.js": "a635dc38b3a0e0e037a33e3629aba9805e27e4e1864c8cc81574df6fad7d3d2a",
+  "objects.js": "b567e688b0f7232e2bd4f8a696784a21725b8112aabba250823f3cfdf282b527",
+  "journal.js": "f46f8c6441420f44d99971453c190d7e300f03e9f680ad8554f45e1ebed4aa20",
+  "foundation.js": "1e5c8bcfa5caf2f61673dc41e4208ec5534c9910f251ce22993e98e81959432c",
+  "portal.js": "96e0cadc0a525649579ba695ae509476acb9d1d082385a3e3bcda26dc94c1861",
+  "dormer.js": "db2d86944a7c2dfc46de9c7b7b9bf2892a28eaf2d8ddeaba1d98e97ab9b66f7f",
+  "world.js": "87a2fbc343fa665763eb93ac77d6d4702d796f4ab4c8d5aca512f946c97e96b0",
+  "bounce.glsl": "3d73d94c287c726fcface656eca63dc721fb368b32fef587336acb773c226489",
+  "edges.glsl": "9d70439394f35b13caab3a65bd2cf76a823b2d4e2edb91ed519b4a5ff62c977a",
+  "illumination.glsl": "afca716e1086419b1c5fda7b900043ba1cad60a3a2393105feec08294cc20f6d",
+  "window.glsl": "6facbf4badb24e12aa63b68b638d7d01a89f5d8ae052479c7fa1a720ec5ab430",
+  "rough.glsl": "3aab2b395d189f4a1b0d84790338e326d78264a6661d67143a281173df9b25d2",
+  "game.css": "969b768038d0d4ed9a4372668260d50e3d656561738bb18ed6efb45cc2ed4e41",
+  "engine.lock.json": "a5e7371509abb987c4f44e6ddaa44afd9db60c09e3e0e8037022099876843a6d",
+  "base.head": "b3ab820869da5fd501e45b31c0af448567a96f92b5d9df055493c7a1aadece52",
+  "atlas.html": "4267da04b2c9ac80c99a3a530446171402acad25edbf58aac291bb5b58ca4161",
+  "factories/dresser.nexus": "b052f91dbc04a0b2c5dabfcce393d3dc1b9f65ba3b01e82465d766af0aaaa19e",
+  "factories/dormer.nexus": "cc7e522540d440e48e151e3543c30cbc1105ad053d849c011b613748e041c201",
+  "factories/hallway.nexus": "666a458240db0eb344d4075697cd936550edae4b1438a6099fd091d34c22bb97",
+  "factories/fidelity.nexus": "7aaa2c668167bb4fe34e2ff4834add95a52186498f773052ef61c3566eac5a35",
+  "factories/portal.nexus": "7f0c25c5f2e207d1412453b07d5e5e350e4aff3c42d28f56fbc017dc86b17a78",
+  "factories/rainwindow.nexus": "b1abcd9f218b1962eb3bd1e787f0b44436c4ec3472a92a6389546ef63dcf7d85",
+  "factories/bedside.nexus": "318e8cd43d332c9ab0d168c4d311fa8ca8db51537fef7d3a1e0fe709244eaebb",
+  "factories/home.nexus": "1ef59580f1285ad002de114890e94e38bd673dd1776e48b47103a4a37f570e57",
+  "factories/inspect.nexus": "b335fc679cd15e8925fcf51edb1e4ceb27ba0685dedd2e912de7f1c02a41fd89",
+  "factories/player.nexus": "ee95d1acd21553f1d7622e82d0073e42499cd5b4229466efa968edc819a9b338",
+  "factories/room.nexus": "1a958256298883107fd76ed5ad1187d10bbb1025333d2a9e83d5776e9218450b",
+  "factories/region.nexus": "97942f920901262597dfc0302d4fc3739edf4e80d526fa12e691db85da6063ee",
+  "factories/interior.nexus": "417ee1369515192ab917a422369294805c263cfa8803fa9862580dca65c17b3d"
+ },
+ "exports": [
+  {
+   "file": "Bedside-001.glb",
+   "hash": "2241266fb177de66aa2860aad4862a2403a6e22938249c308a98fe2e92d53048",
+   "parts": 4005,
+   "groups": 27,
+   "slots": [
+    0,
+    1
+   ]
+  },
+  {
+   "file": "Bedside-003.glb",
+   "hash": "34418833b29d7acb65d3b4a33997605572e741a676ba2147d3b9a82ff4acf09b",
+   "parts": 2580,
+   "groups": 43,
+   "slots": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "file": "Bedside-007.glb",
+   "hash": "6050a705c12368e40bec28ac4091f6caead7cdf6cc15b6dc517f50dd5f5d8c7e",
+   "parts": 2259,
+   "groups": 41,
+   "slots": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "file": "Bedside-011.glb",
+   "hash": "0a325839383cb5dcb9cde9a4f9244bc6ed5fc76b55b25df10f52d502b60f8b15",
+   "parts": 2463,
+   "groups": 44,
+   "slots": [
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "file": "Bedside-015.glb",
+   "hash": "da65d451ec03617eadc3ff88d63e4b6b5409602b3f6e0cb8c8f049b953cfb84e",
+   "parts": 2541,
+   "groups": 44,
+   "slots": [
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "file": "Bedside-019.glb",
+   "hash": "7b21e08d3c039dedb07358e407cfb728bfe223442fd7138c24212864f6c2b7c0",
+   "parts": 1169,
+   "groups": 20,
+   "slots": [
+    18,
+    19
+   ]
+  }
+ ],
+ "independentBuilds": [
+  "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+  "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66"
+ ],
+ "workflow": "9461fdbeb8985b3a5d3b406e0c9238b8eeedf5f4",
+ "parts": 15017,
+ "assemblies": [
+  "The Rain Bedroom",
+  "West Dormer",
+  "June at Midnight",
+  "The Second Pillow",
+  "Sparrow Nest",
+  "Red Eiderdown",
+  "The Borrowed Bed",
+  "Moon Quilt",
+  "Eight O’Clock",
+  "The Fever Room",
+  "Window Seat",
+  "The Linen Sky",
+  "Last Sleepover",
+  "Green Slippers",
+  "The Narrow Landing",
+  "A Stranger’s Diary",
+  "Night Nurse",
+  "Under the Eaves",
+  "Two Winters",
+  "The Spare Key"
+ ]
+}

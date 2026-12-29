@@ -1,6 +1,6 @@
 # The Unmapped House
 
-[Play The Bedside Country](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Bedside source and reviews](nested/BEDSIDE.md) · [Source and controls](nested/README.md) · [Pass reports and audits](nested/REVIEW.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
+[Play The Bedside Country](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Visual passes and 500 room views](nested/FIDELITY.md) · [Bedside source and reviews](nested/BEDSIDE.md) · [Source and controls](nested/README.md) · [Pass reports and audits](nested/REVIEW.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
 
 Nara wakes to rain against the window. Inside a dresser in the corner, a row of lamps stretches farther than the house is wide. Walk closer. You can turn around at any time.
 

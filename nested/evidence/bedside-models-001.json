@@ -1,6 +1,6 @@
 {
-  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
-  "inspection": "41ebde7b540610f6f0e180ffe5c0ce87bd821332b43ed4c162837ad8e2a4cee6",
+  "source": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+  "inspection": "2241266fb177de66aa2860aad4862a2403a6e22938249c308a98fe2e92d53048",
   "units": "metres before uniform parent scale",
   "miniature": [
     0.67392,
@@ -184,8 +184,8 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 603,
-      "triangles": 18596,
+      "solids": 610,
+      "triangles": 34172,
       "movingParts": 0,
       "glbGroup": 1
     },
@@ -201,7 +201,7 @@
       "dimensions": [
         1.57,
         2.1315,
-        1.92595
+        1.92511
       ],
       "materials": [
         "brass",
@@ -212,10 +212,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 247,
-      "triangles": 28612,
+      "solids": 263,
+      "triangles": 31092,
       "movingParts": 94,
-      "glbGroup": 605
+      "glbGroup": 612
     },
     {
       "id": "1-rain-bed",
@@ -239,10 +239,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 110,
-      "triangles": 9460,
-      "movingParts": 37,
-      "glbGroup": 853
+      "solids": 121,
+      "triangles": 11692,
+      "movingParts": 38,
+      "glbGroup": 876
     },
     {
       "id": "1-bath-and-study",
@@ -267,10 +267,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 61,
-      "triangles": 5892,
+      "solids": 72,
+      "triangles": 6588,
       "movingParts": 0,
-      "glbGroup": 964
+      "glbGroup": 998
     },
     {
       "id": "1-kitchen-and-entry",
@@ -293,10 +293,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 44,
-      "triangles": 2680,
+      "solids": 64,
+      "triangles": 4120,
       "movingParts": 0,
-      "glbGroup": 1026
+      "glbGroup": 1071
     },
     {
       "id": "1-fireside",
@@ -320,10 +320,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 53,
-      "triangles": 6736,
+      "solids": 63,
+      "triangles": 7456,
       "movingParts": 0,
-      "glbGroup": 1071
+      "glbGroup": 1136
     },
     {
       "id": "1-bedroom-writing-table",
@@ -335,9 +335,9 @@
         4.6475
       ],
       "dimensions": [
-        0.64609,
+        0.65009,
         1.30095,
-        0.7935
+        0.7975
       ],
       "materials": [
         "brass",
@@ -348,10 +348,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 53,
-      "triangles": 4124,
+      "solids": 63,
+      "triangles": 5036,
       "movingParts": 0,
-      "glbGroup": 1125
+      "glbGroup": 1200
     },
     {
       "id": "1-study-shelves-and-pens",
@@ -376,9 +376,9 @@
         "wood"
       ],
       "solids": 315,
-      "triangles": 4196,
+      "triangles": 13604,
       "movingParts": 0,
-      "glbGroup": 1179
+      "glbGroup": 1264
     },
     {
       "id": "1-bath-fixtures",
@@ -402,9 +402,9 @@
         "wood"
       ],
       "solids": 39,
-      "triangles": 1664,
+      "triangles": 3488,
       "movingParts": 0,
-      "glbGroup": 1495
+      "glbGroup": 1580
     },
     {
       "id": "1-stove-sink-and-tea-set",
@@ -430,9 +430,9 @@
         "wood"
       ],
       "solids": 57,
-      "triangles": 6048,
+      "triangles": 7584,
       "movingParts": 0,
-      "glbGroup": 1535
+      "glbGroup": 1620
     },
     {
       "id": "1-boots-and-coat-pegs",
@@ -455,9 +455,9 @@
         "wood"
       ],
       "solids": 27,
-      "triangles": 2958,
+      "triangles": 3726,
       "movingParts": 0,
-      "glbGroup": 1593
+      "glbGroup": 1678
     },
     {
       "id": "1-fireside-lamps-and-cushions",
@@ -469,7 +469,7 @@
         8.516
       ],
       "dimensions": [
-        2.3715,
+        2.3755,
         2.1105,
         3.481
       ],
@@ -481,10 +481,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 47,
-      "triangles": 5372,
+      "solids": 69,
+      "triangles": 6860,
       "movingParts": 0,
-      "glbGroup": 1621
+      "glbGroup": 1706
     },
     {
       "id": "1-heirlooms",
@@ -509,9 +509,9 @@
         "wood"
       ],
       "solids": 86,
-      "triangles": 6368,
+      "triangles": 6656,
       "movingParts": 65,
-      "glbGroup": 1669
+      "glbGroup": 1776
     },
     {
       "id": "2-interior-casework",
@@ -536,10 +536,10 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 608,
-      "triangles": 18656,
+      "solids": 615,
+      "triangles": 34904,
       "movingParts": 0,
-      "glbGroup": 1757
+      "glbGroup": 1864
     },
     {
       "id": "2-dresser-and-joinery",
@@ -564,10 +564,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 241,
-      "triangles": 28152,
+      "solids": 257,
+      "triangles": 30440,
       "movingParts": 90,
-      "glbGroup": 2366
+      "glbGroup": 2480
     },
     {
       "id": "2-rain-bed",
@@ -591,10 +591,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 110,
-      "triangles": 9460,
-      "movingParts": 37,
-      "glbGroup": 2608
+      "solids": 121,
+      "triangles": 11692,
+      "movingParts": 38,
+      "glbGroup": 2738
     },
     {
       "id": "2-bath-and-study",
@@ -619,10 +619,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 61,
-      "triangles": 5892,
+      "solids": 72,
+      "triangles": 6588,
       "movingParts": 0,
-      "glbGroup": 2719
+      "glbGroup": 2860
     },
     {
       "id": "2-kitchen-and-entry",
@@ -645,10 +645,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 39,
-      "triangles": 2348,
+      "solids": 59,
+      "triangles": 3788,
       "movingParts": 0,
-      "glbGroup": 2781
+      "glbGroup": 2933
     },
     {
       "id": "2-fireside",
@@ -672,10 +672,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 53,
-      "triangles": 6736,
+      "solids": 63,
+      "triangles": 7456,
       "movingParts": 0,
-      "glbGroup": 2821
+      "glbGroup": 2993
     },
     {
       "id": "2-bedroom-writing-table",
@@ -687,9 +687,9 @@
         4.6475
       ],
       "dimensions": [
-        0.64609,
+        0.65009,
         1.30095,
-        0.7935
+        0.7975
       ],
       "materials": [
         "brass",
@@ -700,10 +700,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 53,
-      "triangles": 4124,
+      "solids": 63,
+      "triangles": 5036,
       "movingParts": 0,
-      "glbGroup": 2875
+      "glbGroup": 3057
     },
     {
       "id": "2-study-shelves-and-pens",
@@ -728,9 +728,9 @@
         "wood"
       ],
       "solids": 315,
-      "triangles": 4196,
+      "triangles": 13604,
       "movingParts": 0,
-      "glbGroup": 2929
+      "glbGroup": 3121
     },
     {
       "id": "2-bath-fixtures",
@@ -754,9 +754,9 @@
         "wood"
       ],
       "solids": 39,
-      "triangles": 1664,
+      "triangles": 3488,
       "movingParts": 0,
-      "glbGroup": 3245
+      "glbGroup": 3437
     },
     {
       "id": "2-stove-sink-and-tea-set",
@@ -782,9 +782,9 @@
         "wood"
       ],
       "solids": 57,
-      "triangles": 6048,
+      "triangles": 7584,
       "movingParts": 0,
-      "glbGroup": 3285
+      "glbGroup": 3477
     },
     {
       "id": "2-boots-and-coat-pegs",
@@ -807,9 +807,9 @@
         "wood"
       ],
       "solids": 27,
-      "triangles": 2958,
+      "triangles": 3726,
       "movingParts": 0,
-      "glbGroup": 3343
+      "glbGroup": 3535
     },
     {
       "id": "2-fireside-lamps-and-cushions",
@@ -821,7 +821,7 @@
         8.516
       ],
       "dimensions": [
-        2.3715,
+        2.3755,
         2.1105,
         3.481
       ],
@@ -833,10 +833,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 47,
-      "triangles": 5372,
+      "solids": 69,
+      "triangles": 6860,
       "movingParts": 0,
-      "glbGroup": 3371
+      "glbGroup": 3563
     },
     {
       "id": "2-lantern-passage",
@@ -854,16 +854,17 @@
       ],
       "materials": [
         "brass",
+        "cloth",
         "floorboard",
         "iron",
         "paint",
         "paper",
         "wood"
       ],
-      "solids": 375,
-      "triangles": 12632,
+      "solids": 382,
+      "triangles": 21296,
       "movingParts": 0,
-      "glbGroup": 3420
+      "glbGroup": 3634
     },
     {
       "id": "2-heirlooms",
@@ -887,11 +888,11 @@
       "solids": 17,
       "triangles": 1664,
       "movingParts": 1,
-      "glbGroup": 3796
+      "glbGroup": 4017
     }
   ],
-  "parts": 3784,
-  "meshMaterialPairs": 434,
+  "parts": 4005,
+  "meshMaterialPairs": 1186,
   "omittedHidden": 110,
   "static": true
 }

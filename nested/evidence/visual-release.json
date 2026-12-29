@@ -1,0 +1,154 @@
+{
+  "source": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+  "base": "c79ed897e1aa02ddc52b7f12ed5e3acd08d4025b",
+  "repository": "LuminaryLabs-Publish/TheUnmappedHouse",
+  "branch": "main",
+  "destination": "https://luminarylabs-publish.github.io/TheUnmappedHouse/",
+  "commit": "6b5c3c1284bb0e07a40b0bbb7f6756c3d60df791",
+  "buildBlob": "10558004d322409074fe400c31f6fc8df9b334b6",
+  "workflow": "9461fdbeb8985b3a5d3b406e0c9238b8eeedf5f4",
+  "publishes": [
+    {
+      "commit": "6b5c3c1284bb0e07a40b0bbb7f6756c3d60df791",
+      "status": "success",
+      "url": "https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52578779247"
+    },
+    {
+      "commit": "db1d54e5d16374c6bfa223f2986d38900733f299",
+      "status": "success",
+      "url": "https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52577580197"
+    },
+    {
+      "commit": "6cc7ec01a701bf2cf02ddcd585e61df56dd4e8bb",
+      "status": "success",
+      "url": "https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/actions/runs/52576726259"
+    }
+  ],
+  "reference": [
+    "Framework master",
+    "Strategic Direction",
+    "Master Guide Tracker"
+  ],
+  "guides": [
+    10,
+    11,
+    33,
+    78,
+    89,
+    92,
+    140,
+    150,
+    161,
+    199,
+    200,
+    201,
+    202,
+    203
+  ],
+  "kitCatalog": {
+    "commit": "de09ed7319cbeb2730d31ba919878b24eb1634e3",
+    "repository": "LuminaryLabs-Dev/LuminaryLabs",
+    "scope": "Catalog inventory checked against Git tree lengths. All 14 manifests read. Eight unrelated inference records and one shader authoring note differ or are absent. No dependency on those items. Actual engine source is separately pinned and checked against Git blob IDs in engine.lock.json.",
+    "manifests": [
+      {
+        "name": "asset-production-kit",
+        "manifest": "5b64c763c1d31f4c9dd7e327ea4cbb79218ab5b7",
+        "version": "0.4.0",
+        "items": 60,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "image-edit-kit",
+        "manifest": "e7894511e19ae67f62e4382cafeca6b3fed6f96c",
+        "version": "0.1.0",
+        "items": 3,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "inference-kit",
+        "manifest": "4e0387bc10d7444295c118678cf735ce50eb414a",
+        "version": "0.1.0",
+        "items": 74,
+        "missingOrDifferentLength": 8
+      },
+      {
+        "name": "lumina-kit",
+        "manifest": "19879c33a0fe044c829edac145c5b1d2cc4a3961",
+        "version": "0.1.6",
+        "items": 10,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "luminary-asset-kit",
+        "manifest": "86b955da4e707cba12fed0b0b318473a41663b5a",
+        "version": "0.27.2",
+        "items": 120,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "museum-multiverse-kit",
+        "manifest": "9f604980716c021d8784894b9864861e4ccf863a",
+        "version": "0.1.7",
+        "items": 30,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "nexus-engine-unity-kit",
+        "manifest": "2cb3136cabc0f6e26a77c22cc3629adff18e6794",
+        "version": "0.2.0",
+        "items": 16,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "nexus-video-kit",
+        "manifest": "8df7058004107cc2a7bf934177c5236fc945935c",
+        "version": "0.1.0+codex.20260922024140",
+        "items": 28,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "nexus-voice-kit",
+        "manifest": "cc5f3d4ecb2d01858943a82a7cfc02b03e1982e3",
+        "version": "0.1.0",
+        "items": 4,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "plugin-kit",
+        "manifest": "5a0c59a46f553d8e6b063c47a0219f38234ba59e",
+        "version": "0.1.0",
+        "items": 19,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "review-kit",
+        "manifest": "787b26d7f31411b8e6c87f0660765ee5b7447009",
+        "version": "0.1.0",
+        "items": 10,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "roblox-kit",
+        "manifest": "e5d95b0cf1ab6537d45dc2d6bc324cbb2db5af5d",
+        "version": "0.1.0",
+        "items": 14,
+        "missingOrDifferentLength": 0
+      },
+      {
+        "name": "shader-kit",
+        "manifest": "53d0526c4d7da44c7dd281b31f3bb3ec08e4c9ca",
+        "version": "1.0.0",
+        "items": 61,
+        "missingOrDifferentLength": 1
+      },
+      {
+        "name": "web-scraper-kit",
+        "manifest": "a2fcf9f54e96d7d37dfdfcc91937294d4ff359e3",
+        "version": "0.2.0",
+        "items": 70,
+        "missingOrDifferentLength": 0
+      }
+    ]
+  },
+  "rebuild": "Nexus 0.0.9 development branch at c4820cd95900. Upstream declares 0.0.8. Engine source lock includes the WASM payload, runtime loader, rendering contracts, profile, lighting, sequence and seeded random modules. esbuild 0.25.12."
+}

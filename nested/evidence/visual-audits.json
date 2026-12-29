@@ -1,0 +1,930 @@
+{
+  "source": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+  "main": "6b5c3c1284bb0e07a40b0bbb7f6756c3d60df791",
+  "scope": "Visual upgrade. Audits reconciled after the public replay. Index numbers refer to the recorded build. Hardware performance remains open.",
+  "reviews": [
+    {
+      "stage": "initial",
+      "start": "c79ed897e1aa02ddc52b7f12ed5e3acd08d4025b",
+      "source": "4a189f9b78776c03d2697b392ec7fb3e934d766b980ec3032805ed3b5275992c",
+      "record": "visual-01",
+      "goal": "Complete renderer and material upgrade",
+      "change": "Pin the 0.0.9 sequence, random, lighting, profiles and NexusGL stack. Soften edges, size grain by face, resolve edges, separate depth maps and use authored contact data.",
+      "finding": "Two independently lit scales share metre-based meshes while preserving existing saves and routes.",
+      "next": "The kitchen and corridor still borrow light from the old layout.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        8
+      ],
+      "proof": [
+        "evidence/visual-01.json",
+        "evidence/visual-01-route.json",
+        "evidence/bedside-visual-01.json",
+        "models/visual-ledger.jsonl"
+      ]
+    },
+    {
+      "stage": "P1",
+      "start": "4a189f9b78776c03d2697b392ec7fb3e934d766b980ec3032805ed3b5275992c",
+      "source": "c33b2fc27c4bcfc7011224b8df9d2c8680ffb2b41f77213d53e5da0a0cf6cb7c",
+      "record": "visual-02",
+      "goal": "Light placement",
+      "change": "Move light emission inside shade construction. Evaluate each window and sort the miniature lights in the child's coordinates.",
+      "finding": "Attaching lights to the fixtures restored warm pools in both kitchens and along the hall.",
+      "next": "Furniture feet still need closer contact with the floor.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        4
+      ],
+      "proof": [
+        "evidence/visual-02.json",
+        "evidence/visual-02-route.json",
+        "evidence/bedside-visual-02.json",
+        "models/visual-ledger.jsonl"
+      ]
+    },
+    {
+      "stage": "P2",
+      "start": "c33b2fc27c4bcfc7011224b8df9d2c8680ffb2b41f77213d53e5da0a0cf6cb7c",
+      "source": "83cf929fcc7ed29af71294f83b33bfc9d0954f9783ea7ed0cd77bacd3b5cc277",
+      "record": "visual-03",
+      "goal": "Shadows and joinery",
+      "change": "Build a two-channel contact map from static draw bounds and throttle changing shadow maps independently of room loads.",
+      "finding": "Separate floor contacts put each support on its own floor, even in the miniature kitchen.",
+      "next": "Check ornament scale, unsupported fasteners and curtain edges on approach.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        3
+      ],
+      "proof": [
+        "evidence/visual-03.json",
+        "evidence/visual-03-route.json",
+        "evidence/bedside-visual-03.json",
+        "models/visual-ledger.jsonl"
+      ]
+    },
+    {
+      "stage": "P3",
+      "start": "83cf929fcc7ed29af71294f83b33bfc9d0954f9783ea7ed0cd77bacd3b5cc277",
+      "source": "eae24d815610a635cd8d7bec998bf4c4946264b7c88b2e749112801f39219f7c",
+      "record": "visual-04",
+      "goal": "Physical construction",
+      "change": "Pin both hinges, fit table and collection rail caps, bind lampshades at both scales.",
+      "finding": "Hardware and shade trim read clearly at the cabinet lip, but the ribs added too many separate draws.",
+      "next": "Join the ribs per lamp and verify grain orientation and UV density.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        3
+      ],
+      "proof": [
+        "evidence/visual-04.json",
+        "evidence/visual-04-route.json",
+        "evidence/bedside-visual-04.json",
+        "models/visual-ledger.jsonl"
+      ]
+    },
+    {
+      "stage": "P4",
+      "start": "eae24d815610a635cd8d7bec998bf4c4946264b7c88b2e749112801f39219f7c",
+      "source": "306c7f3070ea9b617ced318129b6a6f455e7474b01d1e7e9eb3361abc1c6a517",
+      "record": "visual-05",
+      "goal": "Physical texture scale",
+      "change": "Reorient grain on the longer axis, align plank seams, tile the runner, join the shade stitching and keep framed pictures on their original UVs.",
+      "finding": "1,008 face measurements matched local metres at both scales, including rail ends and bevels.",
+      "next": "Filter fine fibres and specular edges in motion.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        3
+      ],
+      "proof": [
+        "evidence/visual-05.json",
+        "evidence/visual-05-route.json",
+        "evidence/bedside-visual-05.json",
+        "models/visual-ledger.jsonl",
+        "evidence/visual-05-density.json"
+      ]
+    },
+    {
+      "stage": "P5",
+      "start": "306c7f3070ea9b617ced318129b6a6f455e7474b01d1e7e9eb3361abc1c6a517",
+      "source": "bf9b772292ee973f1042fc93005a907f0b155b28202f760784ab93042742dc36",
+      "record": "visual-06",
+      "goal": "Stable fine detail",
+      "change": "Weight edge pairs by contrast, soften glints at high curvature, budget anisotropy by device and stage validated byte arrays.",
+      "finding": "A filtered edge resolve kept the brass outlines intact. Typed image uploads eliminated boxed pixel copies.",
+      "next": "Inspect rain depth, reflected highlights and the still view.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        3
+      ],
+      "proof": [
+        "evidence/visual-06.json",
+        "evidence/visual-06-route.json",
+        "evidence/bedside-visual-06.json",
+        "models/visual-ledger.jsonl"
+      ]
+    },
+    {
+      "stage": "release check",
+      "start": "bf9b772292ee973f1042fc93005a907f0b155b28202f760784ab93042742dc36",
+      "source": "5c2f55159dce4a3b38038e92a556e6cd3ef3391f035e43f61de76466f2dba3eb",
+      "record": "visual-07",
+      "goal": "Rain and glass",
+      "change": "Separate rain motion from anchored grime, damp branch tips and drive main and reflected glass from the same reduced-motion clock.",
+      "finding": "Small drops refract the distant trees while the window frame stays still.",
+      "next": "Recheck the threshold, narrow passages and lamp continuity before the release audits.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        2
+      ],
+      "proof": [
+        "evidence/visual-07.json",
+        "evidence/visual-07-route.json",
+        "evidence/bedside-visual-07.json",
+        "models/visual-ledger.jsonl"
+      ]
+    },
+    {
+      "stage": "A1",
+      "start": "5c2f55159dce4a3b38038e92a556e6cd3ef3391f035e43f61de76466f2dba3eb",
+      "source": "95d74385140821dee50ce94968b9c1a77864be7bdd3cb8164718bb24641bd296",
+      "record": "visual-08",
+      "goal": "Audit 1 • scale and movement",
+      "change": "Clamp the miniature light probe continuously, keep the lamp with its sliding base and add footings below the passage sightline.",
+      "finding": "The same room coordinates survived 480 reversals and both checkpoint directions.",
+      "next": "Cull invisible static groups conservatively. Compare motion on the same software host.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        4
+      ],
+      "proof": [
+        "evidence/visual-08.json",
+        "evidence/visual-08-route.json",
+        "evidence/bedside-visual-08.json",
+        "models/visual-ledger.jsonl",
+        "evidence/visual-08-nav.json",
+        "evidence/visual-08-uv.json",
+        "evidence/visual-08-curve.json"
+      ]
+    },
+    {
+      "stage": "A2",
+      "start": "95d74385140821dee50ce94968b9c1a77864be7bdd3cb8164718bb24641bd296",
+      "source": "b994131fd1205c8c0c3653b824efa18d0678f86bd1c3592cbb2a871364f22f29",
+      "record": "visual-09",
+      "goal": "Audit 2 • camera cost",
+      "change": "Bound static draws by their actual vertices, group by local cell and reuse coarser topology for distant reflections and shadows. Exclude moving groups from rest-pose culling.",
+      "finding": "Culling preserved all tested visible corners. The eight-frame software turn still missed real-time targets.",
+      "next": "Verify the final full route, frame readbacks and device limits independently.",
+      "checks": [
+        500,
+        499,
+        48,
+        240,
+        3
+      ],
+      "proof": [
+        "evidence/visual-09.json",
+        "evidence/visual-09-route.json",
+        "evidence/bedside-visual-09.json",
+        "models/visual-ledger.jsonl",
+        "evidence/visual-09-turn.json",
+        "evidence/visual-09-frustum.json",
+        "evidence/visual-09-uv.json"
+      ]
+    },
+    {
+      "stage": "A3",
+      "start": "b994131fd1205c8c0c3653b824efa18d0678f86bd1c3592cbb2a871364f22f29",
+      "source": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+      "record": "visual-10",
+      "goal": "A3 · published scenes and full atlas",
+      "change": "Adjusted satin highlights and checked full shading on every entry. Rebuilt the six 3D inspection files, matched hosted bytes and completed the alternate route.",
+      "finding": "500 distinct entries rendered. The slowest view remains the two houses sharing one frame.",
+      "next": "Measure sustained frame time on desktop and phone GPUs, especially at the dresser.",
+      "checks": [
+        500,
+        499,
+        10000,
+        50000,
+        8
+      ],
+      "proof": [
+        "evidence/visual-10.json",
+        "evidence/visual-10-route.json",
+        "evidence/bedside-visual-10.json",
+        "models/visual-ledger.jsonl",
+        "evidence/visual-rooms.json",
+        "evidence/visual-10-seeds.json",
+        "evidence/visual-10-uv.json",
+        "evidence/visual-rebuild.json",
+        "evidence/visual-10-checkpoints.json",
+        "evidence/visual-10-nav.json",
+        "evidence/visual-10-curve.json",
+        "evidence/visual-10-controls.json",
+        "evidence/visual-10-turn.json",
+        "evidence/visual-10-isolated.json",
+        "evidence/visual-10-frustum.json",
+        "evidence/visual-10-joinery.json",
+        "evidence/visual-10-memory.json",
+        "evidence/bedside-visual-local.json",
+        "evidence/bedside-visual-hosted.json",
+        "evidence/visual-release.json"
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "id": "A1",
+      "focus": "Intention and reversibility",
+      "startingPass": "visual-08",
+      "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+      "prior": [],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Framework",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "spine.jsonl"
+          ],
+          "observation": "The scope is the existing game on main with a protected deployment workflow.",
+          "correction": "Keep existing release authority and use the requested 0.0.9 branch.",
+          "recheck": "Framework and direction identified."
+        },
+        {
+          "step": 2,
+          "title": "Kit retrieval",
+          "disposition": "qualified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "engine.lock.json"
+          ],
+          "observation": "Nine manifest entries outside the game differ in length or are missing. The project does not depend on them.",
+          "correction": "Use the pinned runtime sources. Keep the catalog exception visible.",
+          "recheck": "14 manifests at one revision."
+        },
+        {
+          "step": 3,
+          "title": "Engine knowledge",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "engine.lock.json",
+            "factories/fidelity.nexus",
+            "evidence/visual-10.json",
+            "evidence/visual-10-uv.json"
+          ],
+          "observation": "Upstream package still reports 0.0.8.",
+          "correction": "Pin 0.0.9 by commit and use local metre repeats from the factory.",
+          "recheck": "The two home ratios share one material table."
+        },
+        {
+          "step": 4,
+          "title": "Production spine",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl"
+          ],
+          "observation": "Opening, reviews, release check and audits use successive builds.",
+          "correction": "Tie each decision, next action and model record to its build.",
+          "recheck": "Ten predecessor links resolve."
+        },
+        {
+          "step": 5,
+          "title": "Game definition",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10.json",
+            "evidence/visual-10-controls.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "Keep the rainy bedroom, quiet exploration and reversible passage. Audio design remains unchanged.",
+          "correction": "Preserve the room rules and seat the lights at each scale.",
+          "recheck": "The same GL context survived reversing."
+        },
+        {
+          "step": 6,
+          "title": "Repository review",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "evidence/visual-rebuild.json",
+            "evidence/visual-10-checkpoints.json"
+          ],
+          "observation": "The older renderer, inherited UVs and one lighting scale needed replacement.",
+          "correction": "Preserve saves and the existing publishing route.",
+          "recheck": "The spine starts from the prior main revision."
+        },
+        {
+          "step": 7,
+          "title": "Campaign",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-route.json",
+            "evidence/visual-10-seeds.json",
+            "evidence/bedside-visual-10.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "500-room state and the opening region have different coverage.",
+          "correction": "Check the whole logical arc and replay the interactive opening separately.",
+          "recheck": "499 ordered connections across 25 sections and five acts."
+        },
+        {
+          "step": 8,
+          "title": "All domains",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-rooms.json",
+            "evidence/visual-rebuild.json",
+            "evidence/visual-10-nav.json",
+            "evidence/visual-10-controls.json"
+          ],
+          "observation": "Visual upgrades must preserve movement, content, interaction, saving and room generation.",
+          "correction": "Keep gameplay and audio rules intact. Rebuild the model outputs.",
+          "recheck": "The nested passage remains navigable in both directions."
+        },
+        {
+          "step": 9,
+          "title": "Master plan",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "factories/fidelity.nexus",
+            "evidence/visual-10-uv.json"
+          ],
+          "observation": "Texture size, paired lighting and sampling affect the whole atlas.",
+          "correction": "Use shared factories and repeat the checks on the final build.",
+          "recheck": "Baseline goal, protected behavior and ten focus areas recovered."
+        },
+        {
+          "step": 10,
+          "title": "Execution",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "spine.jsonl",
+            "evidence/visual-rebuild.json"
+          ],
+          "observation": "Implementation and proof were staged through the authorized main branch.",
+          "correction": "Keep workflow source untouched and check the release blob.",
+          "recheck": "Ten numbered production records contain build and route proof."
+        },
+        {
+          "step": 11,
+          "title": "Integration",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-curve.json",
+            "evidence/visual-10-controls.json",
+            "evidence/visual-rooms.json",
+            "evidence/bedside-visual-local.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "Static views alone cannot prove that the transition works.",
+          "correction": "Use keyboard movement, saved states and two browser routes.",
+          "recheck": "480 reversals plus a live keyboard reversal."
+        },
+        {
+          "step": 12,
+          "title": "Quality",
+          "disposition": "device targets open",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-uv.json",
+            "evidence/visual-10-frustum.json",
+            "evidence/visual-10-isolated.json",
+            "evidence/visual-rooms.json"
+          ],
+          "observation": "The paired-house view is the most expensive of the two measured views.",
+          "correction": "Cull hidden assemblies and cache shadow updates. Retain the hardware check as open.",
+          "recheck": "Texture scale and the two-scale framing survived the walk."
+        },
+        {
+          "step": 13,
+          "title": "Five reviews",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl"
+          ],
+          "observation": "Visual passes 2 through 6 serve as the five production reviews.",
+          "correction": "Keep the original counts when reopening evidence.",
+          "recheck": "P1 to P5 retain actual changes and lessons."
+        },
+        {
+          "step": 14,
+          "title": "Deployment",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "evidence/visual-rebuild.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "The hosted build must match the standalone file.",
+          "correction": "Compare bytes and run the alternate sequence on the existing Pages site.",
+          "recheck": "Release follows the original Pages destination."
+        },
+        {
+          "step": 15,
+          "title": "Three audits",
+          "disposition": "recorded",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl",
+            "evidence/visual-release.json"
+          ],
+          "observation": "Reconcile each audit against the shipped revision.",
+          "correction": "Record each set of fifteen decisions once. Keep device performance open.",
+          "recheck": "A1 covers intention, scale and route."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "focus": "Rebuild and recovery",
+      "startingPass": "visual-09",
+      "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+      "prior": [
+        "A1"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Framework",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "spine.jsonl"
+          ],
+          "observation": "The scope is the existing game on main with a protected deployment workflow.",
+          "correction": "Keep existing release authority and use the requested 0.0.9 branch.",
+          "recheck": "Tracker routes include 200 and 203 and production dependencies."
+        },
+        {
+          "step": 2,
+          "title": "Kit retrieval",
+          "disposition": "qualified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "engine.lock.json"
+          ],
+          "observation": "Nine manifest entries outside the game differ in length or are missing. The project does not depend on them.",
+          "correction": "Use the pinned runtime sources. Keep the catalog exception visible.",
+          "recheck": "All 30 imported Git blobs match."
+        },
+        {
+          "step": 3,
+          "title": "Engine knowledge",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "engine.lock.json",
+            "factories/fidelity.nexus",
+            "evidence/visual-10.json",
+            "evidence/visual-10-uv.json"
+          ],
+          "observation": "Upstream package still reports 0.0.8.",
+          "correction": "Pin 0.0.9 by commit and use local metre repeats from the factory.",
+          "recheck": "Runtime repeat distances equal the editable table."
+        },
+        {
+          "step": 4,
+          "title": "Production spine",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl"
+          ],
+          "observation": "Opening, reviews, release check and audits use successive builds.",
+          "correction": "Tie each decision, next action and model record to its build.",
+          "recheck": "Model records and journey digests agree."
+        },
+        {
+          "step": 5,
+          "title": "Game definition",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10.json",
+            "evidence/visual-10-controls.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "Keep the rainy bedroom, quiet exploration and reversible passage. Audio design remains unchanged.",
+          "correction": "Preserve the room rules and seat the lights at each scale.",
+          "recheck": "Reload preserved the miniature hallway position."
+        },
+        {
+          "step": 6,
+          "title": "Repository review",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "evidence/visual-rebuild.json",
+            "evidence/visual-10-checkpoints.json"
+          ],
+          "observation": "The older renderer, inherited UVs and one lighting scale needed replacement.",
+          "correction": "Preserve saves and the existing publishing route.",
+          "recheck": "3,488 valid checkpoints and as many invalid inputs checked."
+        },
+        {
+          "step": 7,
+          "title": "Campaign",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-route.json",
+            "evidence/visual-10-seeds.json",
+            "evidence/bedside-visual-10.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "500-room state and the opening region have different coverage.",
+          "correction": "Check the whole logical arc and replay the interactive opening separately.",
+          "recheck": "20 seed cases per room and 50,000 regional returns."
+        },
+        {
+          "step": 8,
+          "title": "All domains",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-rooms.json",
+            "evidence/visual-rebuild.json",
+            "evidence/visual-10-nav.json",
+            "evidence/visual-10-controls.json"
+          ],
+          "observation": "Visual upgrades must preserve movement, content, interaction, saving and room generation.",
+          "correction": "Keep gameplay and audio rules intact. Rebuild the model outputs.",
+          "recheck": "All six inspection exports match their digests."
+        },
+        {
+          "step": 9,
+          "title": "Master plan",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "factories/fidelity.nexus",
+            "evidence/visual-10-uv.json"
+          ],
+          "observation": "Texture size, paired lighting and sampling affect the whole atlas.",
+          "correction": "Use shared factories and repeat the checks on the final build.",
+          "recheck": "1,008 face measurements agree within a micrometre."
+        },
+        {
+          "step": 10,
+          "title": "Execution",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "spine.jsonl",
+            "evidence/visual-rebuild.json"
+          ],
+          "observation": "Implementation and proof were staged through the authorized main branch.",
+          "correction": "Keep workflow source untouched and check the release blob.",
+          "recheck": "Two clean source rebuilds reproduce the artifact."
+        },
+        {
+          "step": 11,
+          "title": "Integration",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-curve.json",
+            "evidence/visual-10-controls.json",
+            "evidence/visual-rooms.json",
+            "evidence/bedside-visual-local.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "Static views alone cannot prove that the transition works.",
+          "correction": "Use keyboard movement, saved states and two browser routes.",
+          "recheck": "The local assisted route ended with all 20 locations saved."
+        },
+        {
+          "step": 12,
+          "title": "Quality",
+          "disposition": "device targets open",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-uv.json",
+            "evidence/visual-10-frustum.json",
+            "evidence/visual-10-isolated.json",
+            "evidence/visual-rooms.json"
+          ],
+          "observation": "The paired-house view is the most expensive of the two measured views.",
+          "correction": "Cull hidden assemblies and cache shadow updates. Retain the hardware check as open.",
+          "recheck": "20,000 frustum checks passed. Software warm turn medians were 343 and 116 ms."
+        },
+        {
+          "step": 13,
+          "title": "Five reviews",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl"
+          ],
+          "observation": "Visual passes 2 through 6 serve as the five production reviews.",
+          "correction": "Keep the original counts when reopening evidence.",
+          "recheck": "Every review has a matching tour and two route receipts."
+        },
+        {
+          "step": 14,
+          "title": "Deployment",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "evidence/visual-rebuild.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "The hosted build must match the standalone file.",
+          "correction": "Compare bytes and run the alternate sequence on the existing Pages site.",
+          "recheck": "Rebuild and main index have the same Git blob."
+        },
+        {
+          "step": 15,
+          "title": "Three audits",
+          "disposition": "recorded",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl",
+            "evidence/visual-release.json"
+          ],
+          "observation": "Reconcile each audit against the shipped revision.",
+          "correction": "Record each set of fifteen decisions once. Keep device performance open.",
+          "recheck": "A2 rechecks A1 and recoverability."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "focus": "Public replay and delivery",
+      "startingPass": "visual-10",
+      "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+      "prior": [
+        "A1",
+        "A2"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Framework",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "spine.jsonl"
+          ],
+          "observation": "The scope is the existing game on main with a protected deployment workflow.",
+          "correction": "Keep existing release authority and use the requested 0.0.9 branch.",
+          "recheck": "Release repository and existing destination match."
+        },
+        {
+          "step": 2,
+          "title": "Kit retrieval",
+          "disposition": "qualified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "engine.lock.json"
+          ],
+          "observation": "Nine manifest entries outside the game differ in length or are missing. The project does not depend on them.",
+          "correction": "Use the pinned runtime sources. Keep the catalog exception visible.",
+          "recheck": "Both standalone builds use the same pinned inputs."
+        },
+        {
+          "step": 3,
+          "title": "Engine knowledge",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "engine.lock.json",
+            "factories/fidelity.nexus",
+            "evidence/visual-10.json",
+            "evidence/visual-10-uv.json"
+          ],
+          "observation": "Upstream package still reports 0.0.8.",
+          "correction": "Pin 0.0.9 by commit and use local metre repeats from the factory.",
+          "recheck": "NexusGL confirmed on the hosted journey."
+        },
+        {
+          "step": 4,
+          "title": "Production spine",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl"
+          ],
+          "observation": "Opening, reviews, release check and audits use successive builds.",
+          "correction": "Tie each decision, next action and model record to its build.",
+          "recheck": "Final capture hashes match the last model record."
+        },
+        {
+          "step": 5,
+          "title": "Game definition",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10.json",
+            "evidence/visual-10-controls.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "Keep the rainy bedroom, quiet exploration and reversible passage. Audio design remains unchanged.",
+          "correction": "Preserve the room rules and seat the lights at each scale.",
+          "recheck": "Five excursions returned home in an alternate order."
+        },
+        {
+          "step": 6,
+          "title": "Repository review",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "evidence/visual-rebuild.json",
+            "evidence/visual-10-checkpoints.json"
+          ],
+          "observation": "The older renderer, inherited UVs and one lighting scale needed replacement.",
+          "correction": "Preserve saves and the existing publishing route.",
+          "recheck": "The runtime release blob matches the checked source."
+        },
+        {
+          "step": 7,
+          "title": "Campaign",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-route.json",
+            "evidence/visual-10-seeds.json",
+            "evidence/bedside-visual-10.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "500-room state and the opening region have different coverage.",
+          "correction": "Check the whole logical arc and replay the interactive opening separately.",
+          "recheck": "20 discoveries completed with assisted browser controls on Pages."
+        },
+        {
+          "step": 8,
+          "title": "All domains",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-rooms.json",
+            "evidence/visual-rebuild.json",
+            "evidence/visual-10-nav.json",
+            "evidence/visual-10-controls.json"
+          ],
+          "observation": "Visual upgrades must preserve movement, content, interaction, saving and room generation.",
+          "correction": "Keep gameplay and audio rules intact. Rebuild the model outputs.",
+          "recheck": "Every entry rendered a nonblank frame. No separate audio listening test."
+        },
+        {
+          "step": 9,
+          "title": "Master plan",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "factories/fidelity.nexus",
+            "evidence/visual-10-uv.json"
+          ],
+          "observation": "Texture size, paired lighting and sampling affect the whole atlas.",
+          "correction": "Use shared factories and repeat the checks on the final build.",
+          "recheck": "The final room sheet set includes every atlas index."
+        },
+        {
+          "step": 10,
+          "title": "Execution",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "spine.jsonl",
+            "evidence/visual-rebuild.json"
+          ],
+          "observation": "Implementation and proof were staged through the authorized main branch.",
+          "correction": "Keep workflow source untouched and check the release blob.",
+          "recheck": "Three runtime pushes recorded with successful publication."
+        },
+        {
+          "step": 11,
+          "title": "Integration",
+          "disposition": "verified within scope",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-curve.json",
+            "evidence/visual-10-controls.json",
+            "evidence/visual-rooms.json",
+            "evidence/bedside-visual-local.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "Static views alone cannot prove that the transition works.",
+          "correction": "Use keyboard movement, saved states and two browser routes.",
+          "recheck": "The narrow hosted route finished without reported errors."
+        },
+        {
+          "step": 12,
+          "title": "Quality",
+          "disposition": "device targets open",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-10-uv.json",
+            "evidence/visual-10-frustum.json",
+            "evidence/visual-10-isolated.json",
+            "evidence/visual-rooms.json"
+          ],
+          "observation": "The paired-house view is the most expensive of the two measured views.",
+          "correction": "Cull hidden assemblies and cache shadow updates. Retain the hardware check as open.",
+          "recheck": "500 distinct captures checked. Repeated room layouts remain visible. Physical 60/30 FPS unresolved."
+        },
+        {
+          "step": 13,
+          "title": "Five reviews",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl"
+          ],
+          "observation": "Visual passes 2 through 6 serve as the five production reviews.",
+          "correction": "Keep the original counts when reopening evidence.",
+          "recheck": "All five predecessor and evidence links resolve on the release."
+        },
+        {
+          "step": 14,
+          "title": "Deployment",
+          "disposition": "verified",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "evidence/visual-release.json",
+            "evidence/visual-rebuild.json",
+            "evidence/bedside-visual-hosted.json"
+          ],
+          "observation": "The hosted build must match the standalone file.",
+          "correction": "Compare bytes and run the alternate sequence on the existing Pages site.",
+          "recheck": "Hosted SHA-256 equals local SHA-256 and replay completed."
+        },
+        {
+          "step": 15,
+          "title": "Three audits",
+          "disposition": "recorded",
+          "candidate": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+          "evidence": [
+            "spine.jsonl",
+            "models/visual-ledger.jsonl",
+            "evidence/visual-release.json"
+          ],
+          "observation": "Reconcile each audit against the shipped revision.",
+          "correction": "Record each set of fifteen decisions once. Keep device performance open.",
+          "recheck": "A3 reconciles A1 and A2 against the actual hosted game."
+        }
+      ]
+    }
+  ]
+}
