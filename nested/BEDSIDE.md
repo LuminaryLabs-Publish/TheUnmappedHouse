@@ -30,3 +30,20 @@ The target duration is a design budget. No measured twenty-hour playthrough or h
 6. **Complete campaign**  Replaced the repeated cabinet with shaped cuffs, quilt valleys, keyholes, pillow seams and drawers. Cleared the full legacy journey again. [Receipt](evidence/bedside-pass-06.json)
 
 7. **Release rehearsal and deployment**  Rebuilt the offline game, replayed every campaign link and verified a silent opening, two-level hints and an empty external request log. [Receipt](evidence/bedside-pass-07.json)
+
+8. **Physical continuity**  All 500 assembled scenes passed geometry checks. With assistance off, used F at two checkpoints, then walked the cuff into The Second Pillow. [Receipt](evidence/bedside-pass-08.json)
+
+9. **World memory**  Tested 501 migration positions, 80 tool drops, four damaged recipes and eight in-progress atlas bookmarks. [Receipt](evidence/bedside-pass-09.json)
+
+10. **Independent reconstruction**  Two independent rebuilds matched. Reopened 14,796 parts in six GLBs and replayed the five journeys into Room 021. [Receipt](evidence/bedside-pass-10.json)
+
+## What the checks cover
+
+The [regional run](evidence/bedside-pass-10.json) exercises 10,000 seeded state journeys through the first twenty places. It includes the two outing orders, retry paths, optional finds, revisits, decisions, and collision samples. The [atlas run](evidence/bedside-seeds.json) checks the 500-slot route for every seed and one live puzzle recipe per seed, distributed across the atlas. Counts describe test coverage. Time spent in those scripts is unrelated to play duration.
+
+The [browser playthrough](evidence/bedside-final-run.json) used the notebook and assisted walking. In the [manual crossing check](evidence/bedside-field.json) checkpoints placed the camera at the two work surfaces. F, a deliberate wrong answer, a corrected answer and held forward movement crossed into room 004. A [portrait run](evidence/bedside-routeB.json) used the opposite order and ending during review. Each test records its source revision where applicable. The [software frame sample](evidence/bedside-frameprobe.json) was slow during turns. Test physical GPUs before making frame rate claims.
+
+[Assembly manifest](evidence/bedside-rebuild.json) · [Model ledger](models/bedside-ledger.jsonl) · [Production spine](spine.jsonl) · [Physical audit](evidence/bedside-audit-1.json) · [Memory audit](evidence/bedside-audit-2.json) · [Build audit](evidence/bedside-audit-3.json)
+
+The GLBs are static snapshots, in metres, with world offsets only for inspection. The model generator omits hidden variants and captures one pose. These exports represent the two houses and eighteen regional places. Rooms 021–500 keep their existing story and room generators.
+

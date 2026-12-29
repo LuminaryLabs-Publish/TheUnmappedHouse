@@ -1,0 +1,44 @@
+{
+ "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+ "context": "Sandbox ANGLE SwiftShader, concurrent production checks. Not a device benchmark.",
+ "samples": [
+  {
+   "room": "0",
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "width": 480,
+   "height": 270,
+   "frames": 8,
+   "intervalsMs": [
+    2026,
+    1067,
+    700,
+    773,
+    452,
+    747,
+    1104,
+    822
+   ],
+   "gl": 0,
+   "triangles": 220488
+  },
+  {
+   "room": "10",
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "width": 480,
+   "height": 270,
+   "frames": 8,
+   "intervalsMs": [
+    1147,
+    239,
+    76,
+    91,
+    119,
+    335,
+    306,
+    128
+   ],
+   "gl": 0,
+   "triangles": 25334
+  }
+ ]
+}

@@ -5,7 +5,7 @@ country='--bedside' in sys.argv
 span=list(map(int,sys.argv[2:])) if country else [0,1]
 if country and not span:span=list(range(20))
 code=(base/'game.html').read_text().split('var Xa = location.hash')[0]
-temp=base/'qa'/'catalog.html'
+temp=base/'qa'/('catalog-'+str(span[0])+'.html')
 temp.write_text(code+"const usingCountry="+json.dumps(country)+";"+"""
 await Fa();Jr();ji();Zr();
 window.collect=async d=>{
@@ -102,7 +102,7 @@ for mesh in review['meshes']:
    a=review['accessors'][k];v=review['bufferViews'][a['bufferView']]
    assert v['byteOffset']+v['byteLength']<=len(buf) and a['count']>0
 assert all(min(g['dimensions'])>0 for g in groups)
-catalog=dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),inspection=hashlib.sha256(raw).hexdigest(),units="metres before uniform parent scale",miniature=rooms[1]['nest'],collision=rooms[0]['collision'],doorPivots=rooms[0]['doors'],groups=groups,parts=sum(g['solids'] for g in groups),meshMaterialPairs=len(links),omittedHidden=numhidden,static=True)
+catalog=dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),inspection=hashlib.sha256(raw).hexdigest(),units="metres before uniform parent scale",miniature=rooms[1]['nest'] if 1 in span and len(rooms)>1 else None,indices=span,collision=rooms[0]['collision'] if 0 in span else [],doorPivots=rooms[0]['doors'] if 0 in span else [],groups=groups,parts=sum(g['solids'] for g in groups),meshMaterialPairs=len(links),omittedHidden=numhidden,static=True)
 (base/'evidence'/('bedside-models-'+str(span[0]+1).zfill(3)+'.json' if country else 'models.json')).write_text(json.dumps(catalog,indent=2))
 print(len(groups),catalog['parts'],size)
 

@@ -1,12 +1,16 @@
 {
-  "source": "43c3512146d3cabd81de8140d62e4e2efb13e84590eab073639ce21f5465d70f",
-  "inspection": "ceb689e7878913973478f6b0708df05463d08b195990392284004fc9eac31555",
+  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+  "inspection": "41ebde7b540610f6f0e180ffe5c0ce87bd821332b43ed4c162837ad8e2a4cee6",
   "units": "metres before uniform parent scale",
   "miniature": [
     0.67392,
     0.048,
     -0.9105599999999998,
     0.096
+  ],
+  "indices": [
+    0,
+    1
   ],
   "collision": [
     [
@@ -197,7 +201,7 @@
       "dimensions": [
         1.57,
         2.1315,
-        1.91127
+        1.92595
       ],
       "materials": [
         "brass",
@@ -208,9 +212,9 @@
         "porcelain",
         "wood"
       ],
-      "solids": 221,
-      "triangles": 26664,
-      "movingParts": 90,
+      "solids": 247,
+      "triangles": 28612,
+      "movingParts": 94,
       "glbGroup": 605
     },
     {
@@ -238,7 +242,7 @@
       "solids": 110,
       "triangles": 9460,
       "movingParts": 37,
-      "glbGroup": 827
+      "glbGroup": 853
     },
     {
       "id": "1-bath-and-study",
@@ -266,7 +270,7 @@
       "solids": 61,
       "triangles": 5892,
       "movingParts": 0,
-      "glbGroup": 938
+      "glbGroup": 964
     },
     {
       "id": "1-kitchen-and-entry",
@@ -284,14 +288,15 @@
       ],
       "materials": [
         "brass",
+        "glass",
         "paint",
         "porcelain",
         "wood"
       ],
-      "solids": 42,
-      "triangles": 2552,
+      "solids": 44,
+      "triangles": 2680,
       "movingParts": 0,
-      "glbGroup": 1000
+      "glbGroup": 1026
     },
     {
       "id": "1-fireside",
@@ -318,7 +323,7 @@
       "solids": 53,
       "triangles": 6736,
       "movingParts": 0,
-      "glbGroup": 1043
+      "glbGroup": 1071
     },
     {
       "id": "1-bedroom-writing-table",
@@ -346,7 +351,7 @@
       "solids": 53,
       "triangles": 4124,
       "movingParts": 0,
-      "glbGroup": 1097
+      "glbGroup": 1125
     },
     {
       "id": "1-study-shelves-and-pens",
@@ -373,7 +378,7 @@
       "solids": 315,
       "triangles": 4196,
       "movingParts": 0,
-      "glbGroup": 1151
+      "glbGroup": 1179
     },
     {
       "id": "1-bath-fixtures",
@@ -399,7 +404,7 @@
       "solids": 39,
       "triangles": 1664,
       "movingParts": 0,
-      "glbGroup": 1467
+      "glbGroup": 1495
     },
     {
       "id": "1-stove-sink-and-tea-set",
@@ -427,7 +432,7 @@
       "solids": 57,
       "triangles": 6048,
       "movingParts": 0,
-      "glbGroup": 1507
+      "glbGroup": 1535
     },
     {
       "id": "1-boots-and-coat-pegs",
@@ -452,7 +457,7 @@
       "solids": 27,
       "triangles": 2958,
       "movingParts": 0,
-      "glbGroup": 1565
+      "glbGroup": 1593
     },
     {
       "id": "1-fireside-lamps-and-cushions",
@@ -479,7 +484,7 @@
       "solids": 47,
       "triangles": 5372,
       "movingParts": 0,
-      "glbGroup": 1593
+      "glbGroup": 1621
     },
     {
       "id": "1-heirlooms",
@@ -503,10 +508,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 70,
-      "triangles": 6124,
-      "movingParts": 49,
-      "glbGroup": 1641
+      "solids": 86,
+      "triangles": 6368,
+      "movingParts": 65,
+      "glbGroup": 1669
     },
     {
       "id": "2-interior-casework",
@@ -534,7 +539,7 @@
       "solids": 608,
       "triangles": 18656,
       "movingParts": 0,
-      "glbGroup": 1713
+      "glbGroup": 1757
     },
     {
       "id": "2-dresser-and-joinery",
@@ -559,10 +564,10 @@
         "porcelain",
         "wood"
       ],
-      "solids": 221,
-      "triangles": 26664,
+      "solids": 241,
+      "triangles": 28152,
       "movingParts": 90,
-      "glbGroup": 2322
+      "glbGroup": 2366
     },
     {
       "id": "2-rain-bed",
@@ -589,7 +594,7 @@
       "solids": 110,
       "triangles": 9460,
       "movingParts": 37,
-      "glbGroup": 2544
+      "glbGroup": 2608
     },
     {
       "id": "2-bath-and-study",
@@ -617,7 +622,7 @@
       "solids": 61,
       "triangles": 5892,
       "movingParts": 0,
-      "glbGroup": 2655
+      "glbGroup": 2719
     },
     {
       "id": "2-kitchen-and-entry",
@@ -643,7 +648,7 @@
       "solids": 39,
       "triangles": 2348,
       "movingParts": 0,
-      "glbGroup": 2717
+      "glbGroup": 2781
     },
     {
       "id": "2-fireside",
@@ -670,7 +675,7 @@
       "solids": 53,
       "triangles": 6736,
       "movingParts": 0,
-      "glbGroup": 2757
+      "glbGroup": 2821
     },
     {
       "id": "2-bedroom-writing-table",
@@ -698,7 +703,7 @@
       "solids": 53,
       "triangles": 4124,
       "movingParts": 0,
-      "glbGroup": 2811
+      "glbGroup": 2875
     },
     {
       "id": "2-study-shelves-and-pens",
@@ -725,7 +730,7 @@
       "solids": 315,
       "triangles": 4196,
       "movingParts": 0,
-      "glbGroup": 2865
+      "glbGroup": 2929
     },
     {
       "id": "2-bath-fixtures",
@@ -751,7 +756,7 @@
       "solids": 39,
       "triangles": 1664,
       "movingParts": 0,
-      "glbGroup": 3181
+      "glbGroup": 3245
     },
     {
       "id": "2-stove-sink-and-tea-set",
@@ -779,7 +784,7 @@
       "solids": 57,
       "triangles": 6048,
       "movingParts": 0,
-      "glbGroup": 3221
+      "glbGroup": 3285
     },
     {
       "id": "2-boots-and-coat-pegs",
@@ -804,7 +809,7 @@
       "solids": 27,
       "triangles": 2958,
       "movingParts": 0,
-      "glbGroup": 3279
+      "glbGroup": 3343
     },
     {
       "id": "2-fireside-lamps-and-cushions",
@@ -831,7 +836,7 @@
       "solids": 47,
       "triangles": 5372,
       "movingParts": 0,
-      "glbGroup": 3307
+      "glbGroup": 3371
     },
     {
       "id": "2-lantern-passage",
@@ -858,7 +863,7 @@
       "solids": 375,
       "triangles": 12632,
       "movingParts": 0,
-      "glbGroup": 3356
+      "glbGroup": 3420
     },
     {
       "id": "2-heirlooms",
@@ -882,11 +887,11 @@
       "solids": 17,
       "triangles": 1664,
       "movingParts": 1,
-      "glbGroup": 3732
+      "glbGroup": 3796
     }
   ],
-  "parts": 3720,
-  "meshMaterialPairs": 428,
-  "omittedHidden": 90,
+  "parts": 3784,
+  "meshMaterialPairs": 434,
+  "omittedHidden": 110,
   "static": true
 }

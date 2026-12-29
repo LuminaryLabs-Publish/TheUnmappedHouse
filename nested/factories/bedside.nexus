@@ -1,6 +1,6 @@
 {
   "id": "bedside.workshop",
-  "revision": 7,
+  "revision": 10,
   "pin": {
     "length": 0.084,
     "seat": 0.042,
@@ -9,10 +9,10 @@
     "tolerance": 0.0002,
     "maxRepair": 0.0031
   },
-  "rail": 0.048,
+  "rail": 0.051,
   "hem": 0.019,
   "wick": 0.038,
-  "edge": 0.052,
+  "edge": 0.043,
   "spokes": 16,
   "wing": 0.139,
   "trim": 0.031,
@@ -298,5 +298,6 @@
         "Ione was keeping my key safe."
       ]
     ]
-  ]
+  ],
+  "escutcheon": 0.024
 }

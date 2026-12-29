@@ -1,0 +1,25 @@
+{
+ "source": "ca8c12f59178729762e9cb2282d5740bdd1f706351560da980249213693ad42f",
+ "assisted": false,
+ "errors": [],
+ "observations": [
+  [
+   "2.760,1.000,5.190",
+   "rain jar",
+   0,
+   false
+  ],
+  [
+   "-2.540,1.000,-2.810",
+   "Finish the crossing",
+   0,
+   false
+  ]
+ ],
+ "checkpointPlacement": true,
+ "walked": [
+  "3",
+  "0.000,1.000,6.170",
+  0
+ ]
+}

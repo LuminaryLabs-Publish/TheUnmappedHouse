@@ -1,161 +1,16 @@
 {
-  "source": "43c3512146d3cabd81de8140d62e4e2efb13e84590eab073639ce21f5465d70f",
-  "inspection": "8d22aa47c034204ba0a5ef37c27a5195b062ff339593a5e577b51eb0bbe9cf1c",
+  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+  "inspection": "03a1bf6ac85a3f644e23356c615d8175ca171ffbd1e0e8a6cf5fae576aa3fcd1",
   "units": "metres before uniform parent scale",
-  "miniature": [
-    0.67392,
-    0.048,
-    -0.9105599999999998,
-    0.096
+  "miniature": null,
+  "indices": [
+    6,
+    7,
+    8,
+    9
   ],
-  "collision": [
-    [
-      2.51,
-      2.05,
-      0.841,
-      1.157
-    ],
-    [
-      1.23,
-      1.21,
-      0.334,
-      0.36
-    ],
-    [
-      6.56,
-      1.34,
-      0.944,
-      0.482
-    ],
-    [
-      7.72,
-      2.55,
-      0.316,
-      0.49
-    ],
-    [
-      8.54,
-      2.39,
-      0.407,
-      1.31
-    ],
-    [
-      11.51,
-      1.58,
-      1.04,
-      0.75
-    ],
-    [
-      12.91,
-      3.7,
-      0.277,
-      0.262
-    ],
-    [
-      -0.6,
-      10.16,
-      0.33,
-      1.48
-    ],
-    [
-      0.8,
-      11.59,
-      1.63,
-      0.302
-    ],
-    [
-      1.08,
-      10.18,
-      0.74,
-      0.508
-    ],
-    [
-      4.01,
-      9.96,
-      0.254,
-      0.765
-    ],
-    [
-      10.59,
-      10.42,
-      0.517,
-      0.716
-    ],
-    [
-      12.6,
-      10.38,
-      0.553,
-      1.21
-    ],
-    [
-      7.54,
-      11.55,
-      0.245,
-      0.21
-    ],
-    [
-      4.228,
-      5.233,
-      0.32,
-      0.208
-    ],
-    [
-      4.214,
-      4.879,
-      0.252,
-      0.23
-    ],
-    [
-      11.489,
-      2.18,
-      0.252,
-      0.231
-    ],
-    [
-      12.596,
-      8.951,
-      0.3,
-      0.269
-    ],
-    [
-      12.596,
-      11.719,
-      0.3,
-      0.27
-    ]
-  ],
-  "doorPivots": [
-    [
-      5.55,
-      1.46,
-      1.32
-    ],
-    [
-      5.55,
-      6.6,
-      1.32
-    ],
-    [
-      5.55,
-      10.97,
-      1.32
-    ],
-    [
-      7.45,
-      1.83,
-      1.32
-    ],
-    [
-      7.45,
-      5.34,
-      1.32
-    ],
-    [
-      7.45,
-      9.98,
-      2.27
-    ]
-  ],
+  "collision": [],
+  "doorPivots": [],
   "groups": [
     {
       "id": "7-room-\u2022-The-Borrowed-Bed",
@@ -179,8 +34,8 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 240,
-      "triangles": 8048,
+      "solids": 220,
+      "triangles": 7808,
       "movingParts": 0,
       "glbGroup": 1
     },
@@ -189,34 +44,32 @@
       "parent": "The Borrowed Bed",
       "source": "country_art.js / seam \u2022 quilt valley",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 242
+      "glbGroup": 222
     },
     {
       "id": "7-loose-blanket",
       "parent": "The Borrowed Bed",
       "source": "country_art.js / loose blanket",
       "localMin": [
-        1.86,
+        1.97,
         0.0,
-        3.425
+        3.145
       ],
       "dimensions": [
         1.58,
@@ -233,7 +86,7 @@
       "solids": 36,
       "triangles": 3786,
       "movingParts": 36,
-      "glbGroup": 265
+      "glbGroup": 251
     },
     {
       "id": "7-house-plate",
@@ -259,7 +112,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 302
+      "glbGroup": 288
     },
     {
       "id": "7-cot-wheel",
@@ -285,7 +138,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 336
+      "glbGroup": 322
     },
     {
       "id": "7-keepsake-chest",
@@ -310,7 +163,75 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 370
+      "glbGroup": 356
+    },
+    {
+      "id": "7-landmark-\u2022-The-Borrowed-Bed",
+      "parent": "The Borrowed Bed",
+      "source": "country_art.js / landmark \u2022 The Borrowed Bed",
+      "localMin": [
+        -5.319,
+        3.57541,
+        -5.08
+      ],
+      "dimensions": [
+        10.638,
+        0.94456,
+        11.12
+      ],
+      "materials": [
+        "cloth"
+      ],
+      "solids": 10,
+      "triangles": 15640,
+      "movingParts": 0,
+      "glbGroup": 380
+    },
+    {
+      "id": "7-brass-inscription",
+      "parent": "The Borrowed Bed",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -3.694
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 391
+    },
+    {
+      "id": "7-consequences",
+      "parent": "The Borrowed Bed",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        2.42,
+        1.1245,
+        3.585
+      ],
+      "dimensions": [
+        0.68,
+        0.019,
+        0.184
+      ],
+      "materials": [
+        "cloth"
+      ],
+      "solids": 1,
+      "triangles": 12,
+      "movingParts": 1,
+      "glbGroup": 398
     },
     {
       "id": "7-inhabitant",
@@ -336,7 +257,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 394
+      "glbGroup": 400
     },
     {
       "id": "7-architecture-\u2022-cot",
@@ -358,7 +279,7 @@
       "solids": 20,
       "triangles": 19440,
       "movingParts": 0,
-      "glbGroup": 409
+      "glbGroup": 415
     },
     {
       "id": "8-room-\u2022-Moon-Quilt",
@@ -382,44 +303,42 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 246,
-      "triangles": 8120,
+      "solids": 209,
+      "triangles": 7676,
       "movingParts": 0,
-      "glbGroup": 431
+      "glbGroup": 437
     },
     {
       "id": "8-seam-\u2022-pillow-seam",
       "parent": "Moon Quilt",
       "source": "country_art.js / seam \u2022 pillow seam",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 678
+      "glbGroup": 647
     },
     {
       "id": "8-moon-tiles",
       "parent": "Moon Quilt",
       "source": "country_art.js / moon tiles",
       "localMin": [
-        1.86,
+        2.16,
         0.0,
-        3.425
+        3.455
       ],
       "dimensions": [
         1.58,
@@ -436,7 +355,7 @@
       "solids": 21,
       "triangles": 1974,
       "movingParts": 21,
-      "glbGroup": 701
+      "glbGroup": 676
     },
     {
       "id": "8-constellation",
@@ -462,7 +381,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 723
+      "glbGroup": 698
     },
     {
       "id": "8-silver-spoon",
@@ -488,7 +407,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 757
+      "glbGroup": 732
     },
     {
       "id": "8-keepsake-chest",
@@ -513,7 +432,55 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 797
+      "glbGroup": 772
+    },
+    {
+      "id": "8-landmark-\u2022-Moon-Quilt",
+      "parent": "Moon Quilt",
+      "source": "country_art.js / landmark \u2022 Moon Quilt",
+      "localMin": [
+        -5.4352,
+        1.856,
+        -5.71
+      ],
+      "dimensions": [
+        10.81398,
+        3.404,
+        10.3955
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint"
+      ],
+      "solids": 40,
+      "triangles": 2020,
+      "movingParts": 0,
+      "glbGroup": 796
+    },
+    {
+      "id": "8-brass-inscription",
+      "parent": "Moon Quilt",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -4.414
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 837
     },
     {
       "id": "8-inhabitant",
@@ -539,7 +506,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 821
+      "glbGroup": 845
     },
     {
       "id": "8-architecture-\u2022-moon",
@@ -561,7 +528,7 @@
       "solids": 10,
       "triangles": 16560,
       "movingParts": 0,
-      "glbGroup": 836
+      "glbGroup": 860
     },
     {
       "id": "9-room-\u2022-Eight-O\u2019Clock",
@@ -585,44 +552,45 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 244,
-      "triangles": 8096,
+      "solids": 202,
+      "triangles": 7592,
       "movingParts": 0,
-      "glbGroup": 848
+      "glbGroup": 872
     },
     {
       "id": "9-seam-\u2022-folded-cuff",
       "parent": "Eight O\u2019Clock",
       "source": "country_art.js / seam \u2022 folded cuff",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.746,
+        -0.075,
+        1.48
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.492,
+        1.5,
+        0.643
       ],
       "materials": [
         "brass",
         "cloth",
         "paint",
+        "paper",
         "wood"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 30,
+      "triangles": 5168,
       "movingParts": 2,
-      "glbGroup": 1093
+      "glbGroup": 1075
     },
     {
       "id": "9-Senn\u2019s-clock",
       "parent": "Eight O\u2019Clock",
       "source": "country_art.js / Senn\u2019s clock",
       "localMin": [
-        1.86,
+        1.59,
         0.0,
-        3.425
+        3.765
       ],
       "dimensions": [
         1.58,
@@ -640,7 +608,7 @@
       "solids": 36,
       "triangles": 2008,
       "movingParts": 36,
-      "glbGroup": 1116
+      "glbGroup": 1106
     },
     {
       "id": "9-pendulum",
@@ -666,7 +634,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 1153
+      "glbGroup": 1143
     },
     {
       "id": "9-toy-tram",
@@ -693,7 +661,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1193
+      "glbGroup": 1183
     },
     {
       "id": "9-keepsake-chest",
@@ -718,7 +686,56 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1243
+      "glbGroup": 1233
+    },
+    {
+      "id": "9-landmark-\u2022-Eight-O\u2019Clock",
+      "parent": "Eight O\u2019Clock",
+      "source": "country_art.js / landmark \u2022 Eight O\u2019Clock",
+      "localMin": [
+        -1.296,
+        0.22,
+        -3.5542
+      ],
+      "dimensions": [
+        2.592,
+        3.192,
+        0.6792
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "paper",
+        "wood"
+      ],
+      "solids": 20,
+      "triangles": 1170,
+      "movingParts": 0,
+      "glbGroup": 1257
+    },
+    {
+      "id": "9-brass-inscription",
+      "parent": "Eight O\u2019Clock",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -2.254
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 1278
     },
     {
       "id": "9-inhabitant",
@@ -731,7 +748,7 @@
       ],
       "dimensions": [
         1.09163,
-        1.737,
+        1.886,
         0.704
       ],
       "materials": [
@@ -741,10 +758,10 @@
         "paint",
         "wood"
       ],
-      "solids": 36,
-      "triangles": 4680,
-      "movingParts": 34,
-      "glbGroup": 1267
+      "solids": 59,
+      "triangles": 6724,
+      "movingParts": 57,
+      "glbGroup": 1286
     },
     {
       "id": "9-architecture-\u2022-clock",
@@ -771,7 +788,7 @@
       "solids": 400,
       "triangles": 9616,
       "movingParts": 0,
-      "glbGroup": 1304
+      "glbGroup": 1346
     },
     {
       "id": "10-room-\u2022-The-Fever-Room",
@@ -795,44 +812,42 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 238,
-      "triangles": 8024,
+      "solids": 223,
+      "triangles": 7844,
       "movingParts": 0,
-      "glbGroup": 1706
+      "glbGroup": 1748
     },
     {
       "id": "10-seam-\u2022-quilt-valley",
       "parent": "The Fever Room",
       "source": "country_art.js / seam \u2022 quilt valley",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 1945
+      "glbGroup": 1972
     },
     {
       "id": "10-hot-glass",
       "parent": "The Fever Room",
       "source": "country_art.js / hot glass",
       "localMin": [
-        1.86,
+        1.78,
         0.0,
-        3.425
+        3.145
       ],
       "dimensions": [
         1.58,
@@ -849,7 +864,7 @@
       "solids": 24,
       "triangles": 1262,
       "movingParts": 24,
-      "glbGroup": 1968
+      "glbGroup": 2001
     },
     {
       "id": "10-linen-mark",
@@ -876,7 +891,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1993
+      "glbGroup": 2026
     },
     {
       "id": "10-paper-moth",
@@ -902,7 +917,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 2043
+      "glbGroup": 2076
     },
     {
       "id": "10-keepsake-chest",
@@ -927,7 +942,55 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 2077
+      "glbGroup": 2110
+    },
+    {
+      "id": "10-landmark-\u2022-The-Fever-Room",
+      "parent": "The Fever Room",
+      "source": "country_art.js / landmark \u2022 The Fever Room",
+      "localMin": [
+        -4.43999,
+        3.03907,
+        -3.22698
+      ],
+      "dimensions": [
+        8.78978,
+        1.04093,
+        10.10198
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "wood"
+      ],
+      "solids": 92,
+      "triangles": 7084,
+      "movingParts": 0,
+      "glbGroup": 2134
+    },
+    {
+      "id": "10-brass-inscription",
+      "parent": "The Fever Room",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -2.974
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 2227
     },
     {
       "id": "10-inhabitant",
@@ -953,7 +1016,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 2101
+      "glbGroup": 2235
     },
     {
       "id": "10-architecture-\u2022-window",
@@ -970,17 +1033,17 @@
         8.927
       ],
       "materials": [
-        "paint",
+        "rainWindow",
         "wood"
       ],
       "solids": 60,
       "triangles": 720,
       "movingParts": 0,
-      "glbGroup": 2116
+      "glbGroup": 2250
     }
   ],
-  "parts": 2141,
-  "meshMaterialPairs": 1142,
-  "omittedHidden": 15,
+  "parts": 2259,
+  "meshMaterialPairs": 1182,
+  "omittedHidden": 64,
   "static": true
 }

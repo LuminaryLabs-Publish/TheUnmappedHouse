@@ -60,12 +60,14 @@
    p.time++;
    p.resume=d===0&&reverse?w.depth:0;
    if(d===0)p.last=w.depth;
-   w.depth=d;w.pose=null;w.fieldPose=null;landing=null;w.state=null;scope++;cache=null;
+   if(d===20&&p.savedAtlas){d=p.savedAtlas.depth;w.state=p.savedAtlas.state;delete p.savedAtlas}
+   else w.state=null;
+   w.depth=d;w.pose=null;w.fieldPose=null;landing=null;scope++;cache=null;
    Bedside.visit(p,d);sound.event('pass',storyCameraPosition());await load();
    if(!display)throw Error('Unable to enter');
    if(d===0)notice(nextClue());
   }catch(e){console.error(e);w=snapshot;cache=null;await load()}
-  finally{crossing=false;busy=false;stage.dataset.travel='false'}
+  finally{crossing=false;busy=false;stage.dataset.travel='false';if(display)project(display)}
  }
  function fieldList(){
   const p=w.country,d=w.depth,t=bedside.places[d],items=[];
@@ -79,6 +81,9 @@
    put('main',t.stations[0],g.points[0],investigate);
    put('other',p.done[d]!==undefined?'Look again':p.actions[d]?'Finish the crossing':'Look across',g.points[3],completeScene);
    if([4,5,8,16].includes(d))put('friend',d===4?'Pip':d===5?'Mina':d===8?'Senn':'Ione',g.points[5],talk);
+  }
+  for(const [tool,owner] of Object.entries(p.pack))if(owner==='left '+d){
+   put('pickup-'+tool,'Pick up '+Bedside.title(tool),d<2?[4.19,.79,5.21]:g.points[1],()=>{p.pack[tool]='case';changed(Bedside.title(tool)+' is back in the case.')})
   }
   for(let k=0;k<2;k++)put('side'+k,t.stations[k+1],d<2?(d?[[1.39,.94,10.15],[11.57,1,1.65]]:[[-.47,1.14,10.21],[1.41,.94,10.18]])[k]:g.points[k+1],()=>aside(k));
   if(d===5&&p.visits[5]>1&&p.time%2&&p.done[5]!==undefined)put('weather','Listen for rain',g.points[2],()=>notice('The garden is dry. Rest until rain at dusk in the notebook.'));
@@ -99,6 +104,7 @@
    b.site=obj.pos;b.field=obj;b.className='pin'+(w.markers?'':' clear');b.tabIndex=-1;b.dataset.site=obj.key;b.setAttribute('aria-label',obj.label);add(b,'span').textContent=obj.label
   }
  }
+ notes.addEventListener('close',()=>{if(display&&!busy)project(display)});
  let pointer=add(stage,'button','touchField');
  pointer.hidden=true;pointer.onclick=()=>focusedField?.click();
  function fieldFrame(g){
@@ -206,7 +212,7 @@
    add(a,'summary').textContent=title;a.open=open;return a
   };
   const refresh=()=>{const y=notes.scrollTop,opened=[...page.querySelectorAll('details[open]')].map(a=>a.dataset.chapter);
-   persist();renderer.state();notebook();for(const a of page.children)a.open=opened.includes(a.dataset.chapter);notes.scrollTop=y};
+   paint();renderer.state();notebook();for(const a of page.children)a.open=opened.includes(a.dataset.chapter);notes.scrollTop=y};
   const task=(a,name,fn,id)=>fieldButton(a,name,()=>{fn();refresh()},id);
   const sentence=(a,t)=>add(a,'p').textContent=t;
   const action=(a,name,fn,key)=>fieldButton(a,name,()=>{notes.close();fn()},key);

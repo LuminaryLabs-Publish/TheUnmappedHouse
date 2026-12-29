@@ -33910,7 +33910,7 @@ async function houseBoot(){
  const fragments=['I drew a west wing so Mum would know where to find me after school.','The last light in the water is our kitchen window. I rubbed its pattern into this page.','Three taps. A pause. Three taps back. I know that little silver ring.','The girl asleep in the library is me. The rain has soaked through both sides of our drawing.','It was never a wall. Mum drew the other half of an open door.'];
  const acts=['The House Inside the Cabinet','Lights Left On','The Other Pencil','The Girl at the Desk','Leave a Light for Me'];
  let stable=true,room,display,busy=true,blocked=false,map=[],cycle=-1,hints=0,captionTimer=0;
- const validProfile=w=>w&&[2,3,4].includes(w.version)&&Number.isSafeInteger(w.depth)&&w.depth>=0&&w.depth<Number.MAX_SAFE_INTEGER-1&&typeof w.seed==='string'&&w.seed.trim().length&&w.seed.length<=48;
+ const validProfile=w=>w&&[2,3,4].includes(w.version)&&(w.version!==4||w.country?.schema===1)&&Number.isSafeInteger(w.depth)&&w.depth>=0&&w.depth<Number.MAX_SAFE_INTEGER-1&&typeof w.seed==='string'&&w.seed.trim().length&&w.seed.length<=48;
  function fresh(seed){return{version:classic?3:4,seed,depth:0,state:null,memo:[],motion:matchMedia('(prefers-reduced-motion: reduce)').matches,volume:.7,captions:false,markers:false,assisted:false,keys:'wasd',facts:{}}}
  let saved=Oa(saveKey),old=Oa(saveKey+'.previous');
  if(!validProfile(old))old=Oa(prior);
@@ -33927,7 +33927,7 @@ async function houseBoot(){
  if(!classic){
   w.country=Bedside.restore(input?.country,w.depth);
   lookPrefs=w.country.look;
-  if(!input||input.version!==4)Bedside.visit(w.country,w.depth);
+  if(!input||input.version!==4||!w.country.visits[w.depth])Bedside.visit(w.country,w.depth);
   if(input?.version<4&&w.depth>=2&&w.depth<20&&w.state?.open)Bedside.finish(w.country,w.depth,0);
   if(input?.version===4)w.fieldPose=input.fieldPose;
  }
@@ -34002,12 +34002,14 @@ async function houseBoot(){
    p.time++;
    p.resume=d===0&&reverse?w.depth:0;
    if(d===0)p.last=w.depth;
-   w.depth=d;w.pose=null;w.fieldPose=null;landing=null;w.state=null;scope++;cache=null;
+   if(d===20&&p.savedAtlas){d=p.savedAtlas.depth;w.state=p.savedAtlas.state;delete p.savedAtlas}
+   else w.state=null;
+   w.depth=d;w.pose=null;w.fieldPose=null;landing=null;scope++;cache=null;
    Bedside.visit(p,d);sound.event('pass',storyCameraPosition());await load();
    if(!display)throw Error('Unable to enter');
    if(d===0)notice(nextClue());
   }catch(e){console.error(e);w=snapshot;cache=null;await load()}
-  finally{crossing=false;busy=false;stage.dataset.travel='false'}
+  finally{crossing=false;busy=false;stage.dataset.travel='false';if(display)project(display)}
  }
  function fieldList(){
   const p=w.country,d=w.depth,t=bedside.places[d],items=[];
@@ -34021,6 +34023,9 @@ async function houseBoot(){
    put('main',t.stations[0],g.points[0],investigate);
    put('other',p.done[d]!==undefined?'Look again':p.actions[d]?'Finish the crossing':'Look across',g.points[3],completeScene);
    if([4,5,8,16].includes(d))put('friend',d===4?'Pip':d===5?'Mina':d===8?'Senn':'Ione',g.points[5],talk);
+  }
+  for(const [tool,owner] of Object.entries(p.pack))if(owner==='left '+d){
+   put('pickup-'+tool,'Pick up '+Bedside.title(tool),d<2?[4.19,.79,5.21]:g.points[1],()=>{p.pack[tool]='case';changed(Bedside.title(tool)+' is back in the case.')})
   }
   for(let k=0;k<2;k++)put('side'+k,t.stations[k+1],d<2?(d?[[1.39,.94,10.15],[11.57,1,1.65]]:[[-.47,1.14,10.21],[1.41,.94,10.18]])[k]:g.points[k+1],()=>aside(k));
   if(d===5&&p.visits[5]>1&&p.time%2&&p.done[5]!==undefined)put('weather','Listen for rain',g.points[2],()=>notice('The garden is dry. Rest until rain at dusk in the notebook.'));
@@ -34041,6 +34046,7 @@ async function houseBoot(){
    b.site=obj.pos;b.field=obj;b.className='pin'+(w.markers?'':' clear');b.tabIndex=-1;b.dataset.site=obj.key;b.setAttribute('aria-label',obj.label);add(b,'span').textContent=obj.label
   }
  }
+ notes.addEventListener('close',()=>{if(display&&!busy)project(display)});
  let pointer=add(stage,'button','touchField');
  pointer.hidden=true;pointer.onclick=()=>focusedField?.click();
  function fieldFrame(g){
@@ -34148,7 +34154,7 @@ async function houseBoot(){
    add(a,'summary').textContent=title;a.open=open;return a
   };
   const refresh=()=>{const y=notes.scrollTop,opened=[...page.querySelectorAll('details[open]')].map(a=>a.dataset.chapter);
-   persist();renderer.state();notebook();for(const a of page.children)a.open=opened.includes(a.dataset.chapter);notes.scrollTop=y};
+   paint();renderer.state();notebook();for(const a of page.children)a.open=opened.includes(a.dataset.chapter);notes.scrollTop=y};
   const task=(a,name,fn,id)=>fieldButton(a,name,()=>{fn();refresh()},id);
   const sentence=(a,t)=>add(a,'p').textContent=t;
   const action=(a,name,fn,key)=>fieldButton(a,name,()=>{notes.close();fn()},key);
@@ -34248,9 +34254,12 @@ async function houseBoot(){
   if(first())return;
   if(inWest()){cam=dormerPose(cam);projection=smallProjection(projection)}
   if(!gl||!live||!available()||cam.z<=2.1)return;
+  // Do not redraw a second live room when the opening is behind the camera.
+  if((-cam.x)*Math.sin(cam.yaw)+(cam.z-2.1)*Math.cos(cam.yaw)<-.44)return;
   const dest=through(cam);
   const near=cam.z-2.1;
-  const width=near>.45?Math.min(960,$('world').width):$('world').width;
+  const sourceWidth=$('world').width;
+  const width=near>.45?Math.min(sourceWidth,Math.max(320,Math.ceil(900/(near*.935)/16)*16)):sourceWidth;
   if(nextCanvas.width!==width){nextCanvas.width=width;nextCanvas.height=width*9/16}
   other.drawPortal(dest,time);live.portalTime=time;
   pass??=spatialPass(gl);
@@ -34611,7 +34620,7 @@ async function houseBoot(){
    }
    if(suite)updateLabel();else document.querySelector('.walk span').textContent=w.keys.toUpperCase()+' to walk · Drag to look';
   }catch(err){console.error(err);line('The room could not load. Reload to recover the last checkpoint.');$('lens').style.opacity=1}
-  finally{busy=false}
+  finally{busy=false;if(display&&!crossing)project(display)}
  }
  let crossing=false,cache=null,scope=0;
  const current=()=>atlas[w.depth%500];
@@ -34738,7 +34747,7 @@ async function houseBoot(){
     await load();if(message)notice(message);
     if(!display)throw Error('restore');
    }catch(err){console.error(err);w=old;cache=null;await load()}
-   finally{crossing=false;busy=false;stage.dataset.travel='false';if(w.returned)$('staff').hidden=false;}
+   finally{crossing=false;busy=false;stage.dataset.travel='false';if(display)project(display);if(w.returned)$('staff').hidden=false;}
  }
 
  // Assistance is opt-in, lives with accessibility preferences, and never
@@ -34747,6 +34756,7 @@ async function houseBoot(){
  let lastTap=null;
  $('lens').addEventListener('pointerup',ev=>{
    if(!w.assisted||!ev.isPrimary||ev.target.closest('button')||inactive())return;
+   if(downAt&&Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1])>9){lastTap=null;return}
    if(lastTap&&ev.timeStamp-lastTap.t<360&&Math.hypot(ev.clientX-lastTap.x,ev.clientY-lastTap.y)<28){
      lastTap=null;assist()
    }else lastTap={x:ev.clientX,y:ev.clientY,t:ev.timeStamp}
@@ -37091,7 +37101,7 @@ const bedside={
 ;
 const craftPlan={
   "id": "bedside.workshop",
-  "revision": 7,
+  "revision": 10,
   "pin": {
     "length": 0.084,
     "seat": 0.042,
@@ -37100,10 +37110,10 @@ const craftPlan={
     "tolerance": 0.0002,
     "maxRepair": 0.0031
   },
-  "rail": 0.048,
+  "rail": 0.051,
   "hem": 0.019,
   "wick": 0.038,
-  "edge": 0.052,
+  "edge": 0.043,
   "spokes": 16,
   "wing": 0.139,
   "trim": 0.031,
@@ -37389,7 +37399,8 @@ const craftPlan={
         "Ione was keeping my key safe."
       ]
     ]
-  ]
+  ],
+  "escutcheon": 0.024
 }
 ;
 // Bedside Country. Pure journal mutations are shared by NexusGL interactions and the route checks.
@@ -37440,6 +37451,26 @@ const Bedside=(()=>{
    p.prefix=Math.min(depth,20);
    for(let d=0;d<p.prefix;d++){p.visits[d]=1;finish(p,d,0);if(d%4===3)returning(p,d)}
   }
+  for(let [k,v] of Object.entries(p.done)){
+   if(!/^([0-9]|1[0-9])$/.test(k)||!Number.isInteger(v)||v<0||v>2)delete p.done[k]
+  }
+  for(let [k,v] of Object.entries(p.pack))if(typeof v!=='string'||!(/^(case|joined|left (?:[0-9]|1[0-9]))$/.test(v)))delete p.pack[k];
+  for(const k in p.decor)if(!['cup','boat','bird','lamp'].includes(k)||!['store','shelf','table','alcove'].includes(p.decor[k]))delete p.decor[k];
+  for(const k of Object.keys(p.visits))if(!Number.isSafeInteger(p.visits[k])||p.visits[k]<0)delete p.visits[k];
+  for(let i=0;i<20;i++){
+   const result=p.done[i]!==undefined;
+   if(result&&!craft[i])take(p,places[i].gift);
+   const k=craft[i];if(!k||(!result&&depth!==i))continue;
+   if(p.pack[k]==='joined')delete p.pack[k];
+   if(!p.pack[k]&&!p.pack[k+'-a']&&!p.pack[k+'-b']&&result)p.pack[k]='case';
+   for(const part of [k+'-a',k+'-b']){
+    if(p.pack[k])p.pack[part]='joined';
+    else if(!p.pack[part]||p.pack[part]==='joined')p.pack[part]='case'
+   }
+  }
+  for(const i of [0,1,2,3,4])if(p.home.includes(i)&&p.done[4*i+3]===undefined)p.home=p.home.filter(a=>a!==i);
+  if(p.time>10000000)p.time%=4;
+  if(p.resume>=20||!p.visits[p.resume])p.resume=0;
   return p
  }
  function open(p,d){
@@ -37518,6 +37549,7 @@ const Bedside=(()=>{
   if(Math.abs(x)>g.span-1.151||z>7.09||z<g.back+.42)return false;
   if(Math.abs(x)<.792&&z<2.27&&z>1.292)return false;
   if(Math.abs(x)>1.071&&Math.abs(z+.16)<.278)return false;
+  if(d===8&&z<g.back+1.35&&Math.abs(x)<.56)return false;
   if([4,5,8,16].includes(d)&&Math.hypot(x-g.points[5][0],z-g.points[5][2])<.543)return false;
   if(g.points.slice(0,4).some(([a,,b])=>Math.abs(x-a)<.99&&Math.abs(z-b)<.61))return false;
   if([4,5,10,12,17].includes(d)&&z>-.72&&z<.39){
@@ -37566,12 +37598,19 @@ function buildKeepsakes(r,m,palette,group,display){
   show(()=>p.home.includes(2),()=>B(x-.029,y+.24,z+.081,.011,.12,.011,G,null,0,0,.51))
  }
  clock(11.51,.8,1.467);
+ show(()=>Object.values(p.pack).includes('left '+r.id),()=>{
+  B(4.252,.815,5.151,.273,.106,.162,J);B(4.252,.877,5.151,.284,.023,.179,G);
+  N(4.252,.843,5.063,.015,.018,.018,G)
+ });
  if(!r.id){
   B(4.018,.628,9.991,.393,.312,.492,W,palette.wood);
   B(4.018,.801,9.991,.409,.048,.519,G);
   R(4.018,.653,10.245,.062,.016,G);
   for(let x of [3.893,4.143])P(x,.814,9.752,.014,.014,.09,G,pi/2);
-  show(()=>p.home.includes(3),()=>B(4.01,.844,10.046,.261,.027,.16,I,null,0,.12));
+  show(()=>p.home.includes(3),()=>{
+   B(4.01,.844,10.046,.261,.027,.16,I,null,0,.12);
+   if(!p.done[15])P(4.01,.862,10.046,craftPlan.escutcheon,craftPlan.escutcheon,.009,'#993635@cloth')
+  });
   show(()=>p.home.includes(0),()=>{
     mug(1.653,.97,11.598);
     for(let i=0;i<8;i++)N(2.62+.017*i,.874,2.852+i*.018,.044,.022,.089,I,.25);
@@ -37761,6 +37800,10 @@ function buildCountry(r,m,palette,group,surface,lights,display){
     B(0,y-.023,z,2.08,.064,.114,d===10?ink:d===5?'#d19743@wood':tint);
     for(let j of both)N(j*.927,y+.009,z,.037,.027,.038,gold)
    }
+   for(let j of both)for(let i=0;i<9;i++){
+    let z=.955-.19*i,y=rise*softProgress((1.02-z)/1.56);
+    B(j*1.01,y+.016,z,craftPlan.edge,.046,.193,d===10?sky:gold,null,Math.atan((rise*softProgress((1.02-z+.09)/1.56)-rise*softProgress((1.02-z-.09)/1.56))/.18))
+   }
    if(d===5){for(let j of both)P(j*.87,.218,-.146,.072,.072,1.54,'#e49e43@wood',0,pi/2)}
    if(d===12)surface(0,1.62,-.172,36,13,(u,v)=>[(u-.5)*2.56,.273*Math.sin(pi*u)+.08*Math.sin(v*pi*5),v*1.37-.68],rose,palette.rug)
   },mat=>{if(!on())mat[13]=-55})
@@ -37914,6 +37957,22 @@ function buildCountry(r,m,palette,group,surface,lights,display){
   }
  });
 
+ model('brass inscription',()=>{
+  const [x,,z]=g.points[3];
+  group(()=>{
+   B(x,.918,z+.218,.171,.097,.024,gold);
+   N(x,.922,z+.233,craftPlan.escutcheon,.024,.013,ink);
+   B(x,.894,z+.234,.019,.034,.009,ink);
+   for(let j of both)N(x+j*.073,.92,z+.231,.006,.006,.004,walnut)
+  },mat=>{if(raised)mat[13]+=height(z)})
+ });
+ model('left case',()=>{
+   const [x,,z]=g.points[1];
+   show(()=>Object.values(p.pack).includes('left '+d),()=>{
+    B(x-.309,.903,z+.217,.268,.103,.172,teal);B(x-.309,.964,z+.217,.273,.022,.176,gold);
+    N(x-.309,.929,z+.129,.018,.018,.018,gold)
+   })
+ });
  model('consequences',()=>{
   if(d===10){
    const z=F+.59;

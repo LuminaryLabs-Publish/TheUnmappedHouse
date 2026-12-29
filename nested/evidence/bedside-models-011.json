@@ -1,161 +1,16 @@
 {
-  "source": "43c3512146d3cabd81de8140d62e4e2efb13e84590eab073639ce21f5465d70f",
-  "inspection": "313ea9e80e7900bdd50dc1eb81e2c2b1f9a661cf14071ed257b635635e43e597",
+  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+  "inspection": "be995bdbc7323e50b73e751534dd5ce62d0b5b8e1199353107c9bcac9470530c",
   "units": "metres before uniform parent scale",
-  "miniature": [
-    0.67392,
-    0.048,
-    -0.9105599999999998,
-    0.096
+  "miniature": null,
+  "indices": [
+    10,
+    11,
+    12,
+    13
   ],
-  "collision": [
-    [
-      2.51,
-      2.05,
-      0.841,
-      1.157
-    ],
-    [
-      1.23,
-      1.21,
-      0.334,
-      0.36
-    ],
-    [
-      6.56,
-      1.34,
-      0.944,
-      0.482
-    ],
-    [
-      7.72,
-      2.55,
-      0.316,
-      0.49
-    ],
-    [
-      8.54,
-      2.39,
-      0.407,
-      1.31
-    ],
-    [
-      11.51,
-      1.58,
-      1.04,
-      0.75
-    ],
-    [
-      12.91,
-      3.7,
-      0.277,
-      0.262
-    ],
-    [
-      -0.6,
-      10.16,
-      0.33,
-      1.48
-    ],
-    [
-      0.8,
-      11.59,
-      1.63,
-      0.302
-    ],
-    [
-      1.08,
-      10.18,
-      0.74,
-      0.508
-    ],
-    [
-      4.01,
-      9.96,
-      0.254,
-      0.765
-    ],
-    [
-      10.59,
-      10.42,
-      0.517,
-      0.716
-    ],
-    [
-      12.6,
-      10.38,
-      0.553,
-      1.21
-    ],
-    [
-      7.54,
-      11.55,
-      0.245,
-      0.21
-    ],
-    [
-      4.228,
-      5.233,
-      0.32,
-      0.208
-    ],
-    [
-      4.214,
-      4.879,
-      0.252,
-      0.23
-    ],
-    [
-      11.489,
-      2.18,
-      0.252,
-      0.231
-    ],
-    [
-      12.596,
-      8.951,
-      0.3,
-      0.269
-    ],
-    [
-      12.596,
-      11.719,
-      0.3,
-      0.27
-    ]
-  ],
-  "doorPivots": [
-    [
-      5.55,
-      1.46,
-      1.32
-    ],
-    [
-      5.55,
-      6.6,
-      1.32
-    ],
-    [
-      5.55,
-      10.97,
-      1.32
-    ],
-    [
-      7.45,
-      1.83,
-      1.32
-    ],
-    [
-      7.45,
-      5.34,
-      1.32
-    ],
-    [
-      7.45,
-      9.98,
-      2.27
-    ]
-  ],
+  "collision": [],
+  "doorPivots": [],
   "groups": [
     {
       "id": "11-room-\u2022-Window-Seat",
@@ -179,8 +34,8 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 244,
-      "triangles": 8096,
+      "solids": 224,
+      "triangles": 7856,
       "movingParts": 0,
       "glbGroup": 1
     },
@@ -189,25 +44,23 @@
       "parent": "Window Seat",
       "source": "country_art.js / seam \u2022 pillow seam",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 246
+      "glbGroup": 226
     },
     {
       "id": "11-bridge-\u2022-city",
@@ -220,27 +73,28 @@
       ],
       "dimensions": [
         11.9,
-        0.23095,
-        6.424
+        0.23498,
+        6.45165
       ],
       "materials": [
         "brass",
         "cloth",
+        "glass",
         "iron"
       ],
-      "solids": 53,
-      "triangles": 3288,
-      "movingParts": 52,
-      "glbGroup": 269
+      "solids": 71,
+      "triangles": 3504,
+      "movingParts": 70,
+      "glbGroup": 255
     },
     {
       "id": "11-shutter",
       "parent": "Window Seat",
       "source": "country_art.js / shutter",
       "localMin": [
-        1.86,
+        1.97,
         0.0,
-        3.425
+        3.455
       ],
       "dimensions": [
         1.58,
@@ -257,7 +111,7 @@
       "solids": 30,
       "triangles": 1334,
       "movingParts": 30,
-      "glbGroup": 323
+      "glbGroup": 327
     },
     {
       "id": "11-stitched-street",
@@ -283,7 +137,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 354
+      "glbGroup": 358
     },
     {
       "id": "11-blinking-tower",
@@ -309,7 +163,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 388
+      "glbGroup": 392
     },
     {
       "id": "11-keepsake-chest",
@@ -334,7 +188,80 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 422
+      "glbGroup": 426
+    },
+    {
+      "id": "11-landmark-\u2022-Window-Seat",
+      "parent": "Window Seat",
+      "source": "country_art.js / landmark \u2022 Window Seat",
+      "localMin": [
+        -4.3425,
+        0.0,
+        -5.168
+      ],
+      "dimensions": [
+        8.685,
+        2.27342,
+        0.236
+      ],
+      "materials": [
+        "glass",
+        "paint",
+        "wood"
+      ],
+      "solids": 133,
+      "triangles": 1596,
+      "movingParts": 0,
+      "glbGroup": 450
+    },
+    {
+      "id": "11-brass-inscription",
+      "parent": "Window Seat",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        1.0095,
+        -3.694
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 584
+    },
+    {
+      "id": "11-consequences",
+      "parent": "Window Seat",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        -1.43,
+        0.889,
+        -4.932
+      ],
+      "dimensions": [
+        2.86,
+        0.3685,
+        0.244
+      ],
+      "materials": [
+        "cloth",
+        "iron",
+        "paint",
+        "wood"
+      ],
+      "solids": 9,
+      "triangles": 264,
+      "movingParts": 8,
+      "glbGroup": 591
     },
     {
       "id": "11-inhabitant",
@@ -360,7 +287,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 446
+      "glbGroup": 601
     },
     {
       "id": "11-architecture-\u2022-city",
@@ -377,13 +304,13 @@
         8.927
       ],
       "materials": [
-        "paint",
+        "rainWindow",
         "wood"
       ],
       "solids": 60,
       "triangles": 720,
       "movingParts": 0,
-      "glbGroup": 461
+      "glbGroup": 616
     },
     {
       "id": "12-room-\u2022-The-Linen-Sky",
@@ -407,44 +334,45 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 250,
-      "triangles": 8168,
+      "solids": 213,
+      "triangles": 7724,
       "movingParts": 0,
-      "glbGroup": 523
+      "glbGroup": 678
     },
     {
       "id": "12-seam-\u2022-open-drawer",
       "parent": "The Linen Sky",
       "source": "country_art.js / seam \u2022 open drawer",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.723,
+        0.012,
+        1.499
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.446,
+        1.759,
+        0.676
       ],
       "materials": [
         "brass",
         "cloth",
         "paint",
+        "paper",
         "wood"
       ],
       "solids": 22,
-      "triangles": 1670,
+      "triangles": 732,
       "movingParts": 2,
-      "glbGroup": 774
+      "glbGroup": 892
     },
     {
       "id": "12-paper-sail",
       "parent": "The Linen Sky",
       "source": "country_art.js / paper sail",
       "localMin": [
-        1.86,
+        2.16,
         0.0,
-        3.425
+        3.765
       ],
       "dimensions": [
         1.58,
@@ -460,7 +388,7 @@
       "solids": 21,
       "triangles": 2078,
       "movingParts": 21,
-      "glbGroup": 797
+      "glbGroup": 915
     },
     {
       "id": "12-horizon-bell",
@@ -486,7 +414,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 819
+      "glbGroup": 937
     },
     {
       "id": "12-stray-kite",
@@ -512,7 +440,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 853
+      "glbGroup": 971
     },
     {
       "id": "12-keepsake-chest",
@@ -537,7 +465,53 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 893
+      "glbGroup": 1011
+    },
+    {
+      "id": "12-landmark-\u2022-The-Linen-Sky",
+      "parent": "The Linen Sky",
+      "source": "country_art.js / landmark \u2022 The Linen Sky",
+      "localMin": [
+        -6.6586,
+        4.16541,
+        -5.8
+      ],
+      "dimensions": [
+        13.3172,
+        0.94456,
+        11.12
+      ],
+      "materials": [
+        "cloth"
+      ],
+      "solids": 10,
+      "triangles": 15640,
+      "movingParts": 0,
+      "glbGroup": 1035
+    },
+    {
+      "id": "12-brass-inscription",
+      "parent": "The Linen Sky",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -4.414
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 1046
     },
     {
       "id": "12-inhabitant",
@@ -563,7 +537,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 917
+      "glbGroup": 1054
     },
     {
       "id": "12-architecture-\u2022-sail",
@@ -585,7 +559,7 @@
       "solids": 10,
       "triangles": 16560,
       "movingParts": 0,
-      "glbGroup": 932
+      "glbGroup": 1069
     },
     {
       "id": "13-room-\u2022-Last-Sleepover",
@@ -609,35 +583,33 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 236,
-      "triangles": 8000,
+      "solids": 238,
+      "triangles": 8024,
       "movingParts": 0,
-      "glbGroup": 944
+      "glbGroup": 1081
     },
     {
       "id": "13-seam-\u2022-quilt-valley",
       "parent": "Last Sleepover",
       "source": "country_art.js / seam \u2022 quilt valley",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 1181
+      "glbGroup": 1320
     },
     {
       "id": "13-bridge-\u2022-fort",
@@ -651,26 +623,26 @@
       "dimensions": [
         10.54,
         2.02277,
-        4.984
+        5.01159
       ],
       "materials": [
         "brass",
         "cloth",
         "iron"
       ],
-      "solids": 54,
-      "triangles": 4224,
-      "movingParts": 53,
-      "glbGroup": 1204
+      "solids": 72,
+      "triangles": 4440,
+      "movingParts": 71,
+      "glbGroup": 1349
     },
     {
       "id": "13-place-cards",
       "parent": "Last Sleepover",
       "source": "country_art.js / place cards",
       "localMin": [
-        1.86,
+        1.59,
         0.0,
-        3.425
+        3.145
       ],
       "dimensions": [
         1.58,
@@ -686,7 +658,7 @@
       "solids": 21,
       "triangles": 2078,
       "movingParts": 21,
-      "glbGroup": 1259
+      "glbGroup": 1422
     },
     {
       "id": "13-chair-fort",
@@ -712,7 +684,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 1281
+      "glbGroup": 1444
     },
     {
       "id": "13-chalk-stars",
@@ -739,7 +711,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1321
+      "glbGroup": 1484
     },
     {
       "id": "13-keepsake-chest",
@@ -764,7 +736,53 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1371
+      "glbGroup": 1534
+    },
+    {
+      "id": "13-landmark-\u2022-Last-Sleepover",
+      "parent": "Last Sleepover",
+      "source": "country_art.js / landmark \u2022 Last Sleepover",
+      "localMin": [
+        -5.21235,
+        2.02574,
+        -2.6805
+      ],
+      "dimensions": [
+        10.4247,
+        1.86453,
+        9.201
+      ],
+      "materials": [
+        "wood"
+      ],
+      "solids": 10,
+      "triangles": 120,
+      "movingParts": 0,
+      "glbGroup": 1558
+    },
+    {
+      "id": "13-brass-inscription",
+      "parent": "Last Sleepover",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.9545,
+        -2.254
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 1569
     },
     {
       "id": "13-inhabitant",
@@ -790,7 +808,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 1395
+      "glbGroup": 1577
     },
     {
       "id": "13-architecture-\u2022-fort",
@@ -812,7 +830,7 @@
       "solids": 10,
       "triangles": 16560,
       "movingParts": 0,
-      "glbGroup": 1410
+      "glbGroup": 1592
     },
     {
       "id": "14-room-\u2022-Green-Slippers",
@@ -836,44 +854,42 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 242,
-      "triangles": 8072,
+      "solids": 205,
+      "triangles": 7628,
       "movingParts": 0,
-      "glbGroup": 1422
+      "glbGroup": 1604
     },
     {
       "id": "14-seam-\u2022-pillow-seam",
       "parent": "Green Slippers",
       "source": "country_art.js / seam \u2022 pillow seam",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 1665
+      "glbGroup": 1810
     },
     {
       "id": "14-slipper-pair",
       "parent": "Green Slippers",
       "source": "country_art.js / slipper pair",
       "localMin": [
-        1.86,
+        1.78,
         0.0,
-        3.425
+        3.455
       ],
       "dimensions": [
         1.58,
@@ -890,7 +906,7 @@
       "solids": 24,
       "triangles": 2918,
       "movingParts": 24,
-      "glbGroup": 1688
+      "glbGroup": 1839
     },
     {
       "id": "14-third-footprint",
@@ -917,7 +933,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1713
+      "glbGroup": 1864
     },
     {
       "id": "14-loose-sole",
@@ -943,7 +959,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 1763
+      "glbGroup": 1914
     },
     {
       "id": "14-keepsake-chest",
@@ -968,7 +984,77 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1797
+      "glbGroup": 1948
+    },
+    {
+      "id": "14-landmark-\u2022-Green-Slippers",
+      "parent": "Green Slippers",
+      "source": "country_art.js / landmark \u2022 Green Slippers",
+      "localMin": [
+        -3.631,
+        2.296,
+        0.693
+      ],
+      "dimensions": [
+        7.262,
+        1.784,
+        5.686
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "paint"
+      ],
+      "solids": 32,
+      "triangles": 7424,
+      "movingParts": 0,
+      "glbGroup": 1972
+    },
+    {
+      "id": "14-brass-inscription",
+      "parent": "Green Slippers",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -2.974
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 2005
+    },
+    {
+      "id": "14-consequences",
+      "parent": "Green Slippers",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        1.298,
+        0.031,
+        -1.637
+      ],
+      "dimensions": [
+        1.024,
+        0.028,
+        6.176
+      ],
+      "materials": [
+        "brass"
+      ],
+      "solids": 8,
+      "triangles": 2304,
+      "movingParts": 8,
+      "glbGroup": 2012
     },
     {
       "id": "14-inhabitant",
@@ -994,7 +1080,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 1821
+      "glbGroup": 2021
     },
     {
       "id": "14-architecture-\u2022-slippers",
@@ -1018,11 +1104,11 @@
       "solids": 480,
       "triangles": 29312,
       "movingParts": 0,
-      "glbGroup": 1836
+      "glbGroup": 2036
     }
   ],
-  "parts": 2279,
-  "meshMaterialPairs": 1272,
-  "omittedHidden": 12,
+  "parts": 2463,
+  "meshMaterialPairs": 1300,
+  "omittedHidden": 69,
   "static": true
 }

@@ -1,161 +1,16 @@
 {
-  "source": "43c3512146d3cabd81de8140d62e4e2efb13e84590eab073639ce21f5465d70f",
-  "inspection": "38b1fd663a91e041c02a5c080702a1e27982ffd97773bc126e1ccf90e4fff11f",
+  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+  "inspection": "3221e2557526623869cbaee7aca75d521f85aca750b4baaefa0191641bb3763f",
   "units": "metres before uniform parent scale",
-  "miniature": [
-    0.67392,
-    0.048,
-    -0.9105599999999998,
-    0.096
+  "miniature": null,
+  "indices": [
+    2,
+    3,
+    4,
+    5
   ],
-  "collision": [
-    [
-      2.51,
-      2.05,
-      0.841,
-      1.157
-    ],
-    [
-      1.23,
-      1.21,
-      0.334,
-      0.36
-    ],
-    [
-      6.56,
-      1.34,
-      0.944,
-      0.482
-    ],
-    [
-      7.72,
-      2.55,
-      0.316,
-      0.49
-    ],
-    [
-      8.54,
-      2.39,
-      0.407,
-      1.31
-    ],
-    [
-      11.51,
-      1.58,
-      1.04,
-      0.75
-    ],
-    [
-      12.91,
-      3.7,
-      0.277,
-      0.262
-    ],
-    [
-      -0.6,
-      10.16,
-      0.33,
-      1.48
-    ],
-    [
-      0.8,
-      11.59,
-      1.63,
-      0.302
-    ],
-    [
-      1.08,
-      10.18,
-      0.74,
-      0.508
-    ],
-    [
-      4.01,
-      9.96,
-      0.254,
-      0.765
-    ],
-    [
-      10.59,
-      10.42,
-      0.517,
-      0.716
-    ],
-    [
-      12.6,
-      10.38,
-      0.553,
-      1.21
-    ],
-    [
-      7.54,
-      11.55,
-      0.245,
-      0.21
-    ],
-    [
-      4.228,
-      5.233,
-      0.32,
-      0.208
-    ],
-    [
-      4.214,
-      4.879,
-      0.252,
-      0.23
-    ],
-    [
-      11.489,
-      2.18,
-      0.252,
-      0.231
-    ],
-    [
-      12.596,
-      8.951,
-      0.3,
-      0.269
-    ],
-    [
-      12.596,
-      11.719,
-      0.3,
-      0.27
-    ]
-  ],
-  "doorPivots": [
-    [
-      5.55,
-      1.46,
-      1.32
-    ],
-    [
-      5.55,
-      6.6,
-      1.32
-    ],
-    [
-      5.55,
-      10.97,
-      1.32
-    ],
-    [
-      7.45,
-      1.83,
-      1.32
-    ],
-    [
-      7.45,
-      5.34,
-      1.32
-    ],
-    [
-      7.45,
-      9.98,
-      2.27
-    ]
-  ],
+  "collision": [],
+  "doorPivots": [],
   "groups": [
     {
       "id": "3-room-\u2022-June-at-Midnight",
@@ -179,8 +34,8 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 248,
-      "triangles": 8144,
+      "solids": 206,
+      "triangles": 7640,
       "movingParts": 0,
       "glbGroup": 1
     },
@@ -189,34 +44,35 @@
       "parent": "June at Midnight",
       "source": "country_art.js / seam \u2022 folded cuff",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.746,
+        -0.075,
+        1.48
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.492,
+        1.5,
+        0.643
       ],
       "materials": [
         "brass",
         "cloth",
         "paint",
+        "paper",
         "wood"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 30,
+      "triangles": 5168,
       "movingParts": 2,
-      "glbGroup": 250
+      "glbGroup": 208
     },
     {
       "id": "3-rain-jar",
       "parent": "June at Midnight",
       "source": "country_art.js / rain jar",
       "localMin": [
-        1.86,
+        1.97,
         0.0,
-        3.425
+        3.765
       ],
       "dimensions": [
         1.58,
@@ -234,7 +90,7 @@
       "solids": 39,
       "triangles": 3446,
       "movingParts": 39,
-      "glbGroup": 273
+      "glbGroup": 239
     },
     {
       "id": "3-petal-bowl",
@@ -260,7 +116,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 313
+      "glbGroup": 279
     },
     {
       "id": "3-three-chimes",
@@ -286,7 +142,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 347
+      "glbGroup": 313
     },
     {
       "id": "3-keepsake-chest",
@@ -311,7 +167,54 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 381
+      "glbGroup": 347
+    },
+    {
+      "id": "3-landmark-\u2022-June-at-Midnight",
+      "parent": "June at Midnight",
+      "source": "country_art.js / landmark \u2022 June at Midnight",
+      "localMin": [
+        -5.63414,
+        3.48057,
+        -4.038
+      ],
+      "dimensions": [
+        11.38721,
+        1.18943,
+        11.168
+      ],
+      "materials": [
+        "brass",
+        "glass"
+      ],
+      "solids": 69,
+      "triangles": 11040,
+      "movingParts": 0,
+      "glbGroup": 371
+    },
+    {
+      "id": "3-brass-inscription",
+      "parent": "June at Midnight",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -3.694
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 441
     },
     {
       "id": "3-inhabitant",
@@ -337,7 +240,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 405
+      "glbGroup": 449
     },
     {
       "id": "3-architecture-\u2022-rain",
@@ -354,13 +257,13 @@
         8.927
       ],
       "materials": [
-        "paint",
+        "rainWindow",
         "wood"
       ],
       "solids": 60,
       "triangles": 720,
       "movingParts": 0,
-      "glbGroup": 420
+      "glbGroup": 464
     },
     {
       "id": "4-room-\u2022-The-Second-Pillow",
@@ -384,44 +287,42 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 242,
-      "triangles": 8072,
+      "solids": 227,
+      "triangles": 7892,
       "movingParts": 0,
-      "glbGroup": 482
+      "glbGroup": 526
     },
     {
       "id": "4-seam-\u2022-quilt-valley",
       "parent": "The Second Pillow",
       "source": "country_art.js / seam \u2022 quilt valley",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 725
+      "glbGroup": 754
     },
     {
       "id": "4-pocket",
       "parent": "The Second Pillow",
       "source": "country_art.js / pocket",
       "localMin": [
-        1.86,
+        2.16,
         0.0,
-        3.425
+        3.145
       ],
       "dimensions": [
         1.58,
@@ -438,7 +339,7 @@
       "solids": 36,
       "triangles": 3786,
       "movingParts": 36,
-      "glbGroup": 748
+      "glbGroup": 783
     },
     {
       "id": "4-two-prints",
@@ -464,7 +365,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 785
+      "glbGroup": 820
     },
     {
       "id": "4-paper-boat",
@@ -490,7 +391,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 819
+      "glbGroup": 854
     },
     {
       "id": "4-keepsake-chest",
@@ -515,7 +416,53 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 859
+      "glbGroup": 894
+    },
+    {
+      "id": "4-landmark-\u2022-The-Second-Pillow",
+      "parent": "The Second Pillow",
+      "source": "country_art.js / landmark \u2022 The Second Pillow",
+      "localMin": [
+        -5.319,
+        4.16541,
+        -5.8
+      ],
+      "dimensions": [
+        10.638,
+        0.94456,
+        11.12
+      ],
+      "materials": [
+        "cloth"
+      ],
+      "solids": 10,
+      "triangles": 15640,
+      "movingParts": 0,
+      "glbGroup": 918
+    },
+    {
+      "id": "4-brass-inscription",
+      "parent": "The Second Pillow",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -4.414
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 929
     },
     {
       "id": "4-inhabitant",
@@ -541,7 +488,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 883
+      "glbGroup": 937
     },
     {
       "id": "4-architecture-\u2022-pocket",
@@ -563,7 +510,7 @@
       "solids": 20,
       "triangles": 19440,
       "movingParts": 0,
-      "glbGroup": 898
+      "glbGroup": 952
     },
     {
       "id": "5-room-\u2022-Sparrow-Nest",
@@ -587,35 +534,34 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 240,
-      "triangles": 8048,
+      "solids": 220,
+      "triangles": 7808,
       "movingParts": 0,
-      "glbGroup": 920
+      "glbGroup": 974
     },
     {
       "id": "5-seam-\u2022-brass-keyhole",
       "parent": "Sparrow Nest",
       "source": "country_art.js / seam \u2022 brass keyhole",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.573,
+        0.0055,
+        1.226
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.146,
+        1.5655,
+        1.116
       ],
       "materials": [
         "brass",
-        "cloth",
         "paint",
         "wood"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 25,
+      "triangles": 3068,
       "movingParts": 2,
-      "glbGroup": 1161
+      "glbGroup": 1195
     },
     {
       "id": "5-bridge-\u2022-nest",
@@ -628,27 +574,27 @@
       ],
       "dimensions": [
         11.9,
-        0.71077,
-        4.984
+        0.71818,
+        5.01213
       ],
       "materials": [
         "brass",
         "cloth",
         "iron"
       ],
-      "solids": 53,
-      "triangles": 3288,
-      "movingParts": 52,
-      "glbGroup": 1184
+      "solids": 71,
+      "triangles": 3504,
+      "movingParts": 70,
+      "glbGroup": 1221
     },
     {
       "id": "5-nest",
       "parent": "Sparrow Nest",
       "source": "country_art.js / nest",
       "localMin": [
-        1.86,
+        1.59,
         0.0,
-        3.425
+        3.455
       ],
       "dimensions": [
         1.58,
@@ -665,7 +611,7 @@
       "solids": 31,
       "triangles": 6214,
       "movingParts": 31,
-      "glbGroup": 1238
+      "glbGroup": 1293
     },
     {
       "id": "5-paper-egg",
@@ -691,7 +637,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 1270
+      "glbGroup": 1325
     },
     {
       "id": "5-nest-calendar",
@@ -718,7 +664,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1310
+      "glbGroup": 1365
     },
     {
       "id": "5-keepsake-chest",
@@ -743,7 +689,54 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1360
+      "glbGroup": 1415
+    },
+    {
+      "id": "5-landmark-\u2022-Sparrow-Nest",
+      "parent": "Sparrow Nest",
+      "source": "country_art.js / landmark \u2022 Sparrow Nest",
+      "localMin": [
+        -3.999,
+        2.41306,
+        0.5724
+      ],
+      "dimensions": [
+        7.998,
+        1.07694,
+        5.92719
+      ],
+      "materials": [
+        "brass",
+        "wood"
+      ],
+      "solids": 64,
+      "triangles": 24704,
+      "movingParts": 0,
+      "glbGroup": 1439
+    },
+    {
+      "id": "5-brass-inscription",
+      "parent": "Sparrow Nest",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        1.4895,
+        -2.254
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 1504
     },
     {
       "id": "5-inhabitant",
@@ -769,7 +762,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 1384
+      "glbGroup": 1512
     },
     {
       "id": "5-architecture-\u2022-nest",
@@ -791,7 +784,7 @@
       "solids": 40,
       "triangles": 480,
       "movingParts": 0,
-      "glbGroup": 1399
+      "glbGroup": 1527
     },
     {
       "id": "6-room-\u2022-Red-Eiderdown",
@@ -815,35 +808,36 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 246,
-      "triangles": 8120,
+      "solids": 226,
+      "triangles": 7880,
       "movingParts": 0,
-      "glbGroup": 1441
+      "glbGroup": 1569
     },
     {
       "id": "6-seam-\u2022-folded-cuff",
       "parent": "Red Eiderdown",
       "source": "country_art.js / seam \u2022 folded cuff",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.746,
+        -0.075,
+        1.48
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.492,
+        1.5,
+        0.643
       ],
       "materials": [
         "brass",
         "cloth",
         "paint",
+        "paper",
         "wood"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 30,
+      "triangles": 5168,
       "movingParts": 2,
-      "glbGroup": 1688
+      "glbGroup": 1796
     },
     {
       "id": "6-bridge-\u2022-pencil",
@@ -857,7 +851,7 @@
       "dimensions": [
         13.26,
         0.34495,
-        5.704
+        5.73165
       ],
       "materials": [
         "brass",
@@ -865,19 +859,19 @@
         "iron",
         "wood"
       ],
-      "solids": 55,
-      "triangles": 3416,
-      "movingParts": 54,
-      "glbGroup": 1711
+      "solids": 73,
+      "triangles": 3632,
+      "movingParts": 72,
+      "glbGroup": 1827
     },
     {
       "id": "6-Mina\u2019s-pencil",
       "parent": "Red Eiderdown",
       "source": "country_art.js / Mina\u2019s pencil",
       "localMin": [
-        1.86,
+        1.78,
         0.0,
-        3.425
+        3.765
       ],
       "dimensions": [
         1.58,
@@ -894,7 +888,7 @@
       "solids": 37,
       "triangles": 2990,
       "movingParts": 37,
-      "glbGroup": 1767
+      "glbGroup": 1901
     },
     {
       "id": "6-two-bobbins",
@@ -921,7 +915,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1805
+      "glbGroup": 1939
     },
     {
       "id": "6-windbreak",
@@ -947,7 +941,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 1855
+      "glbGroup": 1989
     },
     {
       "id": "6-keepsake-chest",
@@ -972,7 +966,78 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1889
+      "glbGroup": 2023
+    },
+    {
+      "id": "6-landmark-\u2022-Red-Eiderdown",
+      "parent": "Red Eiderdown",
+      "source": "country_art.js / landmark \u2022 Red Eiderdown",
+      "localMin": [
+        -4.216,
+        2.649,
+        1.038
+      ],
+      "dimensions": [
+        8.262,
+        1.431,
+        4.996
+      ],
+      "materials": [
+        "brass",
+        "cloth",
+        "paint",
+        "paper"
+      ],
+      "solids": 32,
+      "triangles": 1600,
+      "movingParts": 0,
+      "glbGroup": 2047
+    },
+    {
+      "id": "6-brass-inscription",
+      "parent": "Red Eiderdown",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        1.0095,
+        -2.974
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 2080
+    },
+    {
+      "id": "6-consequences",
+      "parent": "Red Eiderdown",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        -0.774,
+        0.044,
+        -4.28
+      ],
+      "dimensions": [
+        1.548,
+        0.32,
+        0.268
+      ],
+      "materials": [
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 320,
+      "movingParts": 0,
+      "glbGroup": 2087
     },
     {
       "id": "6-inhabitant",
@@ -995,10 +1060,10 @@
         "paint",
         "wood"
       ],
-      "solids": 36,
-      "triangles": 4680,
-      "movingParts": 34,
-      "glbGroup": 1913
+      "solids": 59,
+      "triangles": 7092,
+      "movingParts": 57,
+      "glbGroup": 2093
     },
     {
       "id": "6-architecture-\u2022-pencil",
@@ -1022,11 +1087,11 @@
       "solids": 480,
       "triangles": 29312,
       "movingParts": 0,
-      "glbGroup": 1950
+      "glbGroup": 2153
     }
   ],
-  "parts": 2393,
-  "meshMaterialPairs": 1322,
-  "omittedHidden": 15,
+  "parts": 2580,
+  "meshMaterialPairs": 1463,
+  "omittedHidden": 73,
   "static": true
 }

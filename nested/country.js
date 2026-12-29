@@ -46,6 +46,26 @@ const Bedside=(()=>{
    p.prefix=Math.min(depth,20);
    for(let d=0;d<p.prefix;d++){p.visits[d]=1;finish(p,d,0);if(d%4===3)returning(p,d)}
   }
+  for(let [k,v] of Object.entries(p.done)){
+   if(!/^([0-9]|1[0-9])$/.test(k)||!Number.isInteger(v)||v<0||v>2)delete p.done[k]
+  }
+  for(let [k,v] of Object.entries(p.pack))if(typeof v!=='string'||!(/^(case|joined|left (?:[0-9]|1[0-9]))$/.test(v)))delete p.pack[k];
+  for(const k in p.decor)if(!['cup','boat','bird','lamp'].includes(k)||!['store','shelf','table','alcove'].includes(p.decor[k]))delete p.decor[k];
+  for(const k of Object.keys(p.visits))if(!Number.isSafeInteger(p.visits[k])||p.visits[k]<0)delete p.visits[k];
+  for(let i=0;i<20;i++){
+   const result=p.done[i]!==undefined;
+   if(result&&!craft[i])take(p,places[i].gift);
+   const k=craft[i];if(!k||(!result&&depth!==i))continue;
+   if(p.pack[k]==='joined')delete p.pack[k];
+   if(!p.pack[k]&&!p.pack[k+'-a']&&!p.pack[k+'-b']&&result)p.pack[k]='case';
+   for(const part of [k+'-a',k+'-b']){
+    if(p.pack[k])p.pack[part]='joined';
+    else if(!p.pack[part]||p.pack[part]==='joined')p.pack[part]='case'
+   }
+  }
+  for(const i of [0,1,2,3,4])if(p.home.includes(i)&&p.done[4*i+3]===undefined)p.home=p.home.filter(a=>a!==i);
+  if(p.time>10000000)p.time%=4;
+  if(p.resume>=20||!p.visits[p.resume])p.resume=0;
   return p
  }
  function open(p,d){
@@ -124,6 +144,7 @@ const Bedside=(()=>{
   if(Math.abs(x)>g.span-1.151||z>7.09||z<g.back+.42)return false;
   if(Math.abs(x)<.792&&z<2.27&&z>1.292)return false;
   if(Math.abs(x)>1.071&&Math.abs(z+.16)<.278)return false;
+  if(d===8&&z<g.back+1.35&&Math.abs(x)<.56)return false;
   if([4,5,8,16].includes(d)&&Math.hypot(x-g.points[5][0],z-g.points[5][2])<.543)return false;
   if(g.points.slice(0,4).some(([a,,b])=>Math.abs(x-a)<.99&&Math.abs(z-b)<.61))return false;
   if([4,5,10,12,17].includes(d)&&z>-.72&&z<.39){

@@ -1,161 +1,16 @@
 {
-  "source": "43c3512146d3cabd81de8140d62e4e2efb13e84590eab073639ce21f5465d70f",
-  "inspection": "6d30a2030149d6e1ea21cae697e44e15818588b3c548bf8bf0c0fe22184d7316",
+  "source": "a5d606956b70e12324b7b5df75b15632cc592da177e7c64f8a45ef4d6e5ccd5f",
+  "inspection": "a3f02cab85e269fc4e27ba5a4cb14a480476c84cce1f6ad3d76e94abeec03335",
   "units": "metres before uniform parent scale",
-  "miniature": [
-    0.67392,
-    0.048,
-    -0.9105599999999998,
-    0.096
+  "miniature": null,
+  "indices": [
+    14,
+    15,
+    16,
+    17
   ],
-  "collision": [
-    [
-      2.51,
-      2.05,
-      0.841,
-      1.157
-    ],
-    [
-      1.23,
-      1.21,
-      0.334,
-      0.36
-    ],
-    [
-      6.56,
-      1.34,
-      0.944,
-      0.482
-    ],
-    [
-      7.72,
-      2.55,
-      0.316,
-      0.49
-    ],
-    [
-      8.54,
-      2.39,
-      0.407,
-      1.31
-    ],
-    [
-      11.51,
-      1.58,
-      1.04,
-      0.75
-    ],
-    [
-      12.91,
-      3.7,
-      0.277,
-      0.262
-    ],
-    [
-      -0.6,
-      10.16,
-      0.33,
-      1.48
-    ],
-    [
-      0.8,
-      11.59,
-      1.63,
-      0.302
-    ],
-    [
-      1.08,
-      10.18,
-      0.74,
-      0.508
-    ],
-    [
-      4.01,
-      9.96,
-      0.254,
-      0.765
-    ],
-    [
-      10.59,
-      10.42,
-      0.517,
-      0.716
-    ],
-    [
-      12.6,
-      10.38,
-      0.553,
-      1.21
-    ],
-    [
-      7.54,
-      11.55,
-      0.245,
-      0.21
-    ],
-    [
-      4.228,
-      5.233,
-      0.32,
-      0.208
-    ],
-    [
-      4.214,
-      4.879,
-      0.252,
-      0.23
-    ],
-    [
-      11.489,
-      2.18,
-      0.252,
-      0.231
-    ],
-    [
-      12.596,
-      8.951,
-      0.3,
-      0.269
-    ],
-    [
-      12.596,
-      11.719,
-      0.3,
-      0.27
-    ]
-  ],
-  "doorPivots": [
-    [
-      5.55,
-      1.46,
-      1.32
-    ],
-    [
-      5.55,
-      6.6,
-      1.32
-    ],
-    [
-      5.55,
-      10.97,
-      1.32
-    ],
-    [
-      7.45,
-      1.83,
-      1.32
-    ],
-    [
-      7.45,
-      5.34,
-      1.32
-    ],
-    [
-      7.45,
-      9.98,
-      2.27
-    ]
-  ],
+  "collision": [],
+  "doorPivots": [],
   "groups": [
     {
       "id": "15-room-\u2022-The-Narrow-Landing",
@@ -179,8 +34,8 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 248,
-      "triangles": 8144,
+      "solids": 206,
+      "triangles": 7640,
       "movingParts": 0,
       "glbGroup": 1
     },
@@ -189,34 +44,35 @@
       "parent": "The Narrow Landing",
       "source": "country_art.js / seam \u2022 open drawer",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.723,
+        0.012,
+        1.499
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.446,
+        1.759,
+        0.676
       ],
       "materials": [
         "brass",
         "cloth",
         "paint",
+        "paper",
         "wood"
       ],
       "solids": 22,
-      "triangles": 1670,
+      "triangles": 732,
       "movingParts": 2,
-      "glbGroup": 250
+      "glbGroup": 208
     },
     {
       "id": "15-tilting-frame",
       "parent": "The Narrow Landing",
       "source": "country_art.js / tilting frame",
       "localMin": [
-        1.86,
+        1.97,
         0.0,
-        3.425
+        3.765
       ],
       "dimensions": [
         1.58,
@@ -233,7 +89,7 @@
       "solids": 27,
       "triangles": 1298,
       "movingParts": 27,
-      "glbGroup": 273
+      "glbGroup": 231
     },
     {
       "id": "15-squeaky-board",
@@ -259,7 +115,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 301
+      "glbGroup": 259
     },
     {
       "id": "15-old-window",
@@ -285,7 +141,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 335
+      "glbGroup": 293
     },
     {
       "id": "15-keepsake-chest",
@@ -310,7 +166,53 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 369
+      "glbGroup": 327
+    },
+    {
+      "id": "15-landmark-\u2022-The-Narrow-Landing",
+      "parent": "The Narrow Landing",
+      "source": "country_art.js / landmark \u2022 The Narrow Landing",
+      "localMin": [
+        -0.6835,
+        3.3485,
+        -4.4315
+      ],
+      "dimensions": [
+        1.367,
+        1.3215,
+        8.147
+      ],
+      "materials": [
+        "brass"
+      ],
+      "solids": 25,
+      "triangles": 560,
+      "movingParts": 0,
+      "glbGroup": 351
+    },
+    {
+      "id": "15-brass-inscription",
+      "parent": "The Narrow Landing",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -3.694
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 377
     },
     {
       "id": "15-inhabitant",
@@ -336,7 +238,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 393
+      "glbGroup": 385
     },
     {
       "id": "15-architecture-\u2022-frames",
@@ -360,7 +262,7 @@
       "solids": 256,
       "triangles": 3072,
       "movingParts": 0,
-      "glbGroup": 408
+      "glbGroup": 400
     },
     {
       "id": "16-room-\u2022-A-Stranger\u2019s-Diary",
@@ -384,44 +286,43 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 242,
-      "triangles": 8072,
+      "solids": 227,
+      "triangles": 7892,
       "movingParts": 0,
-      "glbGroup": 666
+      "glbGroup": 658
     },
     {
       "id": "16-seam-\u2022-brass-keyhole",
       "parent": "A Stranger\u2019s Diary",
       "source": "country_art.js / seam \u2022 brass keyhole",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.573,
+        0.0055,
+        1.226
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.146,
+        1.5655,
+        1.116
       ],
       "materials": [
         "brass",
-        "cloth",
         "paint",
         "wood"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 25,
+      "triangles": 3068,
       "movingParts": 2,
-      "glbGroup": 909
+      "glbGroup": 886
     },
     {
       "id": "16-diary",
       "parent": "A Stranger\u2019s Diary",
       "source": "country_art.js / diary",
       "localMin": [
-        1.86,
+        2.16,
         0.0,
-        3.425
+        3.145
       ],
       "dimensions": [
         1.58,
@@ -438,7 +339,7 @@
       "solids": 29,
       "triangles": 1374,
       "movingParts": 29,
-      "glbGroup": 932
+      "glbGroup": 912
     },
     {
       "id": "16-ink-flower",
@@ -464,7 +365,7 @@
       "solids": 33,
       "triangles": 1616,
       "movingParts": 33,
-      "glbGroup": 962
+      "glbGroup": 942
     },
     {
       "id": "16-photograph",
@@ -490,7 +391,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 996
+      "glbGroup": 976
     },
     {
       "id": "16-keepsake-chest",
@@ -515,7 +416,77 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1036
+      "glbGroup": 1016
+    },
+    {
+      "id": "16-landmark-\u2022-A-Stranger\u2019s-Diary",
+      "parent": "A Stranger\u2019s Diary",
+      "source": "country_art.js / landmark \u2022 A Stranger\u2019s Diary",
+      "localMin": [
+        -0.5867,
+        4.30192,
+        -5.3935
+      ],
+      "dimensions": [
+        1.17339,
+        0.95808,
+        8.631
+      ],
+      "materials": [
+        "brass",
+        "paper"
+      ],
+      "solids": 15,
+      "triangles": 440,
+      "movingParts": 0,
+      "glbGroup": 1040
+    },
+    {
+      "id": "16-brass-inscription",
+      "parent": "A Stranger\u2019s Diary",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -4.414
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 1056
+    },
+    {
+      "id": "16-consequences",
+      "parent": "A Stranger\u2019s Diary",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        2.39067,
+        0.832,
+        3.56181
+      ],
+      "dimensions": [
+        0.27867,
+        0.0375,
+        0.23437
+      ],
+      "materials": [
+        "cloth",
+        "paper"
+      ],
+      "solids": 2,
+      "triangles": 76,
+      "movingParts": 2,
+      "glbGroup": 1063
     },
     {
       "id": "16-inhabitant",
@@ -541,7 +512,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 1060
+      "glbGroup": 1066
     },
     {
       "id": "16-architecture-\u2022-diary",
@@ -565,7 +536,7 @@
       "solids": 256,
       "triangles": 3072,
       "movingParts": 0,
-      "glbGroup": 1075
+      "glbGroup": 1081
     },
     {
       "id": "17-room-\u2022-Night-Nurse",
@@ -589,44 +560,42 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 240,
-      "triangles": 8048,
+      "solids": 198,
+      "triangles": 7544,
       "movingParts": 0,
-      "glbGroup": 1333
+      "glbGroup": 1339
     },
     {
       "id": "17-seam-\u2022-pillow-seam",
       "parent": "Night Nurse",
       "source": "country_art.js / seam \u2022 pillow seam",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.791,
+        -0.075,
+        1.435
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.582,
+        1.51,
+        0.703
       ],
       "materials": [
-        "brass",
         "cloth",
-        "paint",
-        "wood"
+        "paint"
       ],
-      "solids": 22,
-      "triangles": 1670,
+      "solids": 28,
+      "triangles": 4482,
       "movingParts": 2,
-      "glbGroup": 1574
+      "glbGroup": 1538
     },
     {
       "id": "17-Ione\u2019s-desk",
       "parent": "Night Nurse",
       "source": "country_art.js / Ione\u2019s desk",
       "localMin": [
-        1.86,
+        1.59,
         0.0,
-        3.425
+        3.455
       ],
       "dimensions": [
         1.58,
@@ -643,7 +612,7 @@
       "solids": 36,
       "triangles": 3786,
       "movingParts": 36,
-      "glbGroup": 1597
+      "glbGroup": 1567
     },
     {
       "id": "17-name-tag",
@@ -669,7 +638,7 @@
       "solids": 39,
       "triangles": 2256,
       "movingParts": 39,
-      "glbGroup": 1634
+      "glbGroup": 1604
     },
     {
       "id": "17-milk-bell",
@@ -696,7 +665,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 1674
+      "glbGroup": 1644
     },
     {
       "id": "17-keepsake-chest",
@@ -721,7 +690,77 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 1724
+      "glbGroup": 1694
+    },
+    {
+      "id": "17-landmark-\u2022-Night-Nurse",
+      "parent": "Night Nurse",
+      "source": "country_art.js / landmark \u2022 Night Nurse",
+      "localMin": [
+        -0.217,
+        2.47,
+        -3.159
+      ],
+      "dimensions": [
+        0.434,
+        1.02,
+        8.482
+      ],
+      "materials": [
+        "brass",
+        "paint"
+      ],
+      "solids": 15,
+      "triangles": 1090,
+      "movingParts": 0,
+      "glbGroup": 1718
+    },
+    {
+      "id": "17-brass-inscription",
+      "parent": "Night Nurse",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        0.8695,
+        -2.254
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 1734
+    },
+    {
+      "id": "17-consequences",
+      "parent": "Night Nurse",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        2.66067,
+        0.832,
+        3.87181
+      ],
+      "dimensions": [
+        0.27867,
+        0.0375,
+        0.23437
+      ],
+      "materials": [
+        "cloth",
+        "paper"
+      ],
+      "solids": 2,
+      "triangles": 76,
+      "movingParts": 2,
+      "glbGroup": 1741
     },
     {
       "id": "17-inhabitant",
@@ -734,7 +773,7 @@
       ],
       "dimensions": [
         1.09163,
-        1.737,
+        1.8165,
         0.704
       ],
       "materials": [
@@ -744,10 +783,10 @@
         "paint",
         "wood"
       ],
-      "solids": 36,
-      "triangles": 4680,
-      "movingParts": 34,
-      "glbGroup": 1748
+      "solids": 59,
+      "triangles": 6672,
+      "movingParts": 57,
+      "glbGroup": 1744
     },
     {
       "id": "17-architecture-\u2022-nurse",
@@ -771,7 +810,7 @@
       "solids": 256,
       "triangles": 3072,
       "movingParts": 0,
-      "glbGroup": 1785
+      "glbGroup": 1804
     },
     {
       "id": "18-room-\u2022-Under-the-Eaves",
@@ -795,35 +834,36 @@
         "rainWindow",
         "wood"
       ],
-      "solids": 246,
-      "triangles": 8120,
+      "solids": 226,
+      "triangles": 7880,
       "movingParts": 0,
-      "glbGroup": 2043
+      "glbGroup": 2062
     },
     {
       "id": "18-seam-\u2022-open-drawer",
       "parent": "Under the Eaves",
       "source": "country_art.js / seam \u2022 open drawer",
       "localMin": [
-        -0.71,
-        0.0,
-        1.481
+        -0.723,
+        0.012,
+        1.499
       ],
       "dimensions": [
-        1.42,
-        1.66423,
-        0.63945
+        1.446,
+        1.759,
+        0.676
       ],
       "materials": [
         "brass",
         "cloth",
         "paint",
+        "paper",
         "wood"
       ],
       "solids": 22,
-      "triangles": 1670,
+      "triangles": 732,
       "movingParts": 2,
-      "glbGroup": 2290
+      "glbGroup": 2289
     },
     {
       "id": "18-bridge-\u2022-roof",
@@ -836,27 +876,27 @@
       ],
       "dimensions": [
         13.26,
-        0.71077,
-        5.704
+        0.71818,
+        5.73213
       ],
       "materials": [
         "brass",
         "cloth",
         "iron"
       ],
-      "solids": 53,
-      "triangles": 3288,
-      "movingParts": 52,
-      "glbGroup": 2313
+      "solids": 71,
+      "triangles": 3504,
+      "movingParts": 70,
+      "glbGroup": 2312
     },
     {
       "id": "18-roof-mirror",
       "parent": "Under the Eaves",
       "source": "country_art.js / roof mirror",
       "localMin": [
-        1.86,
+        1.78,
         0.0,
-        3.425
+        3.765
       ],
       "dimensions": [
         1.58,
@@ -873,7 +913,7 @@
       "solids": 21,
       "triangles": 1974,
       "movingParts": 21,
-      "glbGroup": 2367
+      "glbGroup": 2384
     },
     {
       "id": "18-copper-chain",
@@ -900,7 +940,7 @@
       "solids": 49,
       "triangles": 2242,
       "movingParts": 49,
-      "glbGroup": 2389
+      "glbGroup": 2406
     },
     {
       "id": "18-roof-shadow",
@@ -926,7 +966,7 @@
       "solids": 33,
       "triangles": 1604,
       "movingParts": 33,
-      "glbGroup": 2439
+      "glbGroup": 2456
     },
     {
       "id": "18-keepsake-chest",
@@ -951,7 +991,75 @@
       "solids": 23,
       "triangles": 1444,
       "movingParts": 23,
-      "glbGroup": 2473
+      "glbGroup": 2490
+    },
+    {
+      "id": "18-landmark-\u2022-Under-the-Eaves",
+      "parent": "Under the Eaves",
+      "source": "country_art.js / landmark \u2022 Under the Eaves",
+      "localMin": [
+        -6.51854,
+        2.40106,
+        -3.4005
+      ],
+      "dimensions": [
+        13.03707,
+        2.29389,
+        9.201
+      ],
+      "materials": [
+        "wood"
+      ],
+      "solids": 10,
+      "triangles": 120,
+      "movingParts": 0,
+      "glbGroup": 2514
+    },
+    {
+      "id": "18-brass-inscription",
+      "parent": "Under the Eaves",
+      "source": "country_art.js / brass inscription",
+      "localMin": [
+        -2.6255,
+        1.4895,
+        -2.974
+      ],
+      "dimensions": [
+        0.171,
+        0.097,
+        0.04
+      ],
+      "materials": [
+        "brass",
+        "iron",
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 294,
+      "movingParts": 5,
+      "glbGroup": 2525
+    },
+    {
+      "id": "18-consequences",
+      "parent": "Under the Eaves",
+      "source": "country_art.js / consequences",
+      "localMin": [
+        -0.774,
+        0.044,
+        -4.28
+      ],
+      "dimensions": [
+        1.548,
+        0.32,
+        0.268
+      ],
+      "materials": [
+        "wood"
+      ],
+      "solids": 5,
+      "triangles": 320,
+      "movingParts": 0,
+      "glbGroup": 2532
     },
     {
       "id": "18-inhabitant",
@@ -977,7 +1085,7 @@
       "solids": 14,
       "triangles": 1620,
       "movingParts": 12,
-      "glbGroup": 2497
+      "glbGroup": 2538
     },
     {
       "id": "18-architecture-\u2022-roof",
@@ -999,11 +1107,11 @@
       "solids": 40,
       "triangles": 480,
       "movingParts": 0,
-      "glbGroup": 2512
+      "glbGroup": 2553
     }
   ],
-  "parts": 2516,
-  "meshMaterialPairs": 1477,
-  "omittedHidden": 15,
+  "parts": 2541,
+  "meshMaterialPairs": 1468,
+  "omittedHidden": 73,
   "static": true
 }

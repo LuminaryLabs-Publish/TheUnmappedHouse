@@ -29,12 +29,19 @@ function buildKeepsakes(r,m,palette,group,display){
   show(()=>p.home.includes(2),()=>B(x-.029,y+.24,z+.081,.011,.12,.011,G,null,0,0,.51))
  }
  clock(11.51,.8,1.467);
+ show(()=>Object.values(p.pack).includes('left '+r.id),()=>{
+  B(4.252,.815,5.151,.273,.106,.162,J);B(4.252,.877,5.151,.284,.023,.179,G);
+  N(4.252,.843,5.063,.015,.018,.018,G)
+ });
  if(!r.id){
   B(4.018,.628,9.991,.393,.312,.492,W,palette.wood);
   B(4.018,.801,9.991,.409,.048,.519,G);
   R(4.018,.653,10.245,.062,.016,G);
   for(let x of [3.893,4.143])P(x,.814,9.752,.014,.014,.09,G,pi/2);
-  show(()=>p.home.includes(3),()=>B(4.01,.844,10.046,.261,.027,.16,I,null,0,.12));
+  show(()=>p.home.includes(3),()=>{
+   B(4.01,.844,10.046,.261,.027,.16,I,null,0,.12);
+   if(!p.done[15])P(4.01,.862,10.046,craftPlan.escutcheon,craftPlan.escutcheon,.009,'#993635@cloth')
+  });
   show(()=>p.home.includes(0),()=>{
     mug(1.653,.97,11.598);
     for(let i=0;i<8;i++)N(2.62+.017*i,.874,2.852+i*.018,.044,.022,.089,I,.25);
@@ -224,6 +231,10 @@ function buildCountry(r,m,palette,group,surface,lights,display){
     B(0,y-.023,z,2.08,.064,.114,d===10?ink:d===5?'#d19743@wood':tint);
     for(let j of both)N(j*.927,y+.009,z,.037,.027,.038,gold)
    }
+   for(let j of both)for(let i=0;i<9;i++){
+    let z=.955-.19*i,y=rise*softProgress((1.02-z)/1.56);
+    B(j*1.01,y+.016,z,craftPlan.edge,.046,.193,d===10?sky:gold,null,Math.atan((rise*softProgress((1.02-z+.09)/1.56)-rise*softProgress((1.02-z-.09)/1.56))/.18))
+   }
    if(d===5){for(let j of both)P(j*.87,.218,-.146,.072,.072,1.54,'#e49e43@wood',0,pi/2)}
    if(d===12)surface(0,1.62,-.172,36,13,(u,v)=>[(u-.5)*2.56,.273*Math.sin(pi*u)+.08*Math.sin(v*pi*5),v*1.37-.68],rose,palette.rug)
   },mat=>{if(!on())mat[13]=-55})
@@ -377,6 +388,22 @@ function buildCountry(r,m,palette,group,surface,lights,display){
   }
  });
 
+ model('brass inscription',()=>{
+  const [x,,z]=g.points[3];
+  group(()=>{
+   B(x,.918,z+.218,.171,.097,.024,gold);
+   N(x,.922,z+.233,craftPlan.escutcheon,.024,.013,ink);
+   B(x,.894,z+.234,.019,.034,.009,ink);
+   for(let j of both)N(x+j*.073,.92,z+.231,.006,.006,.004,walnut)
+  },mat=>{if(raised)mat[13]+=height(z)})
+ });
+ model('left case',()=>{
+   const [x,,z]=g.points[1];
+   show(()=>Object.values(p.pack).includes('left '+d),()=>{
+    B(x-.309,.903,z+.217,.268,.103,.172,teal);B(x-.309,.964,z+.217,.273,.022,.176,gold);
+    N(x-.309,.929,z+.129,.018,.018,.018,gold)
+   })
+ });
  model('consequences',()=>{
   if(d===10){
    const z=F+.59;

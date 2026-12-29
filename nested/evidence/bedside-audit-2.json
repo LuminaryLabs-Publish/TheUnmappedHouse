@@ -1,0 +1,158 @@
+{
+ "audit": 2,
+ "focus": "World memory",
+ "register": "Guide 203 original steps",
+ "source": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+ "decisions": [
+  {
+   "step": 1,
+   "area": "Framework",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "Use the shared framework and production tracker route. Owner scope is TheUnmappedHouse only.",
+   "evidence": "../BEDSIDE.md",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 2,
+   "area": "Kit retrieval",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "limited",
+   "decision": "Compared the catalog at bc2d659. 510 of 519 matched. Nine external differences were excluded. No full external kit checkout is claimed.",
+   "evidence": "../BEDSIDE.md",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 3,
+   "area": "Engine",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "The embedded 0.0.7 renderer composes both homes at a 0.096 scale ratio and uses the same generator for the runtime and inspection copies.",
+   "evidence": "../country_art.js",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 4,
+   "area": "Spine",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "The candidate, model revision, inherited risk and next review are chained across the regional receipts.",
+   "evidence": "../spine.jsonl",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 5,
+   "area": "Definition",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "Nara passes the dresser, discovers a second place setting, chooses a route, and can come home after each outing.",
+   "evidence": "../factories/region.nexus",
+   "correction": "Recovered missing ingredients on migration, separated pocket custody from decorative copies and protected the atlas bookmark.",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 6,
+   "area": "Repository",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "Preserved the previous atlas, school start, classic entry and protected workflow. Compared the 500 identities to the original route.",
+   "evidence": "bedside-atlas.json",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 7,
+   "area": "Campaign",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "All 499 legacy unlocks and both regional orders. The browser log distinguishes assisted from unassisted evidence.",
+   "evidence": "bedside-pass-09.json",
+   "correction": "Recovered missing ingredients on migration, separated pocket custody from decorative copies and protected the atlas bookmark.",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 8,
+   "area": "Domains",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "rechecked",
+   "decision": "Review the local controller, depth surfaces, models, journal, schedules, audio and notebook. New objects share the lighting and world scale.",
+   "evidence": "bedside-memory.json",
+   "correction": "Recovered missing ingredients on migration, separated pocket custody from decorative copies and protected the atlas bookmark.",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 9,
+   "area": "Plan",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "limited",
+   "decision": "The regional reducer exercises 32 combinations. Exploratory play duration and unaided discovery require further play studies.",
+   "evidence": "bedside-region.json",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 10,
+   "area": "Execution",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "The source and model changes are recorded per pass. Release changes target main, with the previous workflow blob retained.",
+   "evidence": "../models/bedside-ledger.jsonl",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 11,
+   "area": "Integration",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "rechecked",
+   "decision": "Review the candidate receipt with the focused reproduction for this audit.",
+   "evidence": "bedside-memory.json",
+   "correction": "Recovered missing ingredients on migration, separated pocket custody from decorative copies and protected the atlas bookmark.",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 12,
+   "area": "Quality",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "limited",
+   "decision": "Check motion reversals and assembly geometry. Desktop and phone frame targets remain unverified on physical hardware.",
+   "evidence": "bedside-pass-09.json",
+   "correction": "Recovered missing ingredients on migration, separated pocket custody from decorative copies and protected the atlas bookmark.",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 13,
+   "area": "Five reviews",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "retained",
+   "decision": "Checked the discovery, consequences, model, movement and campaign records in order. No nested counter reset.",
+   "evidence": "../BEDSIDE.md",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 14,
+   "area": "Deployment",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "pending release check",
+   "decision": "Prior served bytes matched the first published candidate. Verify the current candidate again after the release commit.",
+   "evidence": "bedside-pass-01.json",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  },
+  {
+   "step": 15,
+   "area": "Three audits",
+   "candidate": "036e5270f5e9bd0ed0d57ccdacf6341be41c24af96571b46fe944700fad21c42",
+   "disposition": "pending release check",
+   "decision": "Ran all fifteen decisions in this audit and verified the preceding audit records. The register stays open until publication parity is known.",
+   "evidence": "bedside-pass-09.json",
+   "correction": "Preserve the verified baseline",
+   "recheck": "bedside-pass-09.json"
+  }
+ ]
+}

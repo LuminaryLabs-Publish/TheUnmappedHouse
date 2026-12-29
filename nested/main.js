@@ -43,7 +43,7 @@ async function houseBoot(){
  const fragments=['I drew a west wing so Mum would know where to find me after school.','The last light in the water is our kitchen window. I rubbed its pattern into this page.','Three taps. A pause. Three taps back. I know that little silver ring.','The girl asleep in the library is me. The rain has soaked through both sides of our drawing.','It was never a wall. Mum drew the other half of an open door.'];
  const acts=['The House Inside the Cabinet','Lights Left On','The Other Pencil','The Girl at the Desk','Leave a Light for Me'];
  let stable=true,room,display,busy=true,blocked=false,map=[],cycle=-1,hints=0,captionTimer=0;
- const validProfile=w=>w&&[2,3,4].includes(w.version)&&Number.isSafeInteger(w.depth)&&w.depth>=0&&w.depth<Number.MAX_SAFE_INTEGER-1&&typeof w.seed==='string'&&w.seed.trim().length&&w.seed.length<=48;
+ const validProfile=w=>w&&[2,3,4].includes(w.version)&&(w.version!==4||w.country?.schema===1)&&Number.isSafeInteger(w.depth)&&w.depth>=0&&w.depth<Number.MAX_SAFE_INTEGER-1&&typeof w.seed==='string'&&w.seed.trim().length&&w.seed.length<=48;
  function fresh(seed){return{version:classic?3:4,seed,depth:0,state:null,memo:[],motion:matchMedia('(prefers-reduced-motion: reduce)').matches,volume:.7,captions:false,markers:false,assisted:false,keys:'wasd',facts:{}}}
  let saved=Oa(saveKey),old=Oa(saveKey+'.previous');
  if(!validProfile(old))old=Oa(prior);
@@ -60,7 +60,7 @@ async function houseBoot(){
  if(!classic){
   w.country=Bedside.restore(input?.country,w.depth);
   lookPrefs=w.country.look;
-  if(!input||input.version!==4)Bedside.visit(w.country,w.depth);
+  if(!input||input.version!==4||!w.country.visits[w.depth])Bedside.visit(w.country,w.depth);
   if(input?.version<4&&w.depth>=2&&w.depth<20&&w.state?.open)Bedside.finish(w.country,w.depth,0);
   if(input?.version===4)w.fieldPose=input.fieldPose;
  }
@@ -459,7 +459,7 @@ async function houseBoot(){
    }
    if(suite)updateLabel();else document.querySelector('.walk span').textContent=w.keys.toUpperCase()+' to walk · Drag to look';
   }catch(err){console.error(err);line('The room could not load. Reload to recover the last checkpoint.');$('lens').style.opacity=1}
-  finally{busy=false}
+  finally{busy=false;if(display&&!crossing)project(display)}
  }
  let crossing=false,cache=null,scope=0;
  const current=()=>atlas[w.depth%500];
@@ -586,7 +586,7 @@ async function houseBoot(){
     await load();if(message)notice(message);
     if(!display)throw Error('restore');
    }catch(err){console.error(err);w=old;cache=null;await load()}
-   finally{crossing=false;busy=false;stage.dataset.travel='false';if(w.returned)$('staff').hidden=false;}
+   finally{crossing=false;busy=false;stage.dataset.travel='false';if(display)project(display);if(w.returned)$('staff').hidden=false;}
  }
 
  // Assistance is opt-in, lives with accessibility preferences, and never
@@ -595,6 +595,7 @@ async function houseBoot(){
  let lastTap=null;
  $('lens').addEventListener('pointerup',ev=>{
    if(!w.assisted||!ev.isPrimary||ev.target.closest('button')||inactive())return;
+   if(downAt&&Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1])>9){lastTap=null;return}
    if(lastTap&&ev.timeStamp-lastTap.t<360&&Math.hypot(ev.clientX-lastTap.x,ev.clientY-lastTap.y)<28){
      lastTap=null;assist()
    }else lastTap={x:ev.clientX,y:ev.clientY,t:ev.timeStamp}

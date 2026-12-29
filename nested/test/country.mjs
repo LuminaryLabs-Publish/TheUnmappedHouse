@@ -18,6 +18,7 @@ function testPath(d,seed,p){
  const g=b.layout(d,seed),W=(x,z)=>b.walk(g,x,z,p,d),points=g.points;
  result.layouts++;
  assert(W(0,6.17));
+ for(let s of [-1,1])assert(!W(s*1.6,-.16));
  for(const [x,,z] of points.slice(0,4))assert(!W(x,z));
  for(let j=0;j<2;j++){
    const [x,,z]=points[j];assert(W(x,z+1.03));
