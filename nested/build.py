@@ -6,6 +6,9 @@ def read(file,default=None):
  if default!=None and not p.exists(): return default
  return p.read_text()
 s=read("foundation.js")
+pin=json.loads(read("engine.lock.json"))
+runtime=read('engine.js')+"\nconst ct="+json.dumps(pin["branch"]+"@"+pin["commit"][:12])+";\nconst {hashSeed:ui,createSeededRandom:Ce,shuffleSeeded:lt}=Monarch;\n"
+s=s.replace('// MONARCH_RUNTIME',runtime)
 def change(x,y):
  global s
  assert x in s,x[:80]
@@ -24,7 +27,7 @@ if not Path('factories/room.nexus').exists():
 recipes={k:json.loads(read('factories/'+k+'.nexus')) for k in ['room','inspect']}
 cut('async function va(A)','async function Ga(', 'async function va(name) {return '+json.dumps(recipes)+'[name]}\n')
 cut('  return (\n    (!A.path.every','async function va(','  return e;\n}\n')
-change('    ((Ra = aa({','    HM.configure();\n    ((Ra = aa({')
+change('    ((Ra = Monarch.createSequence({','    HM.configure();\n    ((Ra = Monarch.createSequence({')
 change('"house.1."','"house.3."')
 change('function fa(A) {','function fa(A) { if(!ya(A))return; Vt.inert=false; Ny.disabled=false; requestAnimationFrame(()=>Ny.focus());')
 change('async function My() {','async function My() { if(!ya(wA)||Vt.inert||!Vt.classList.contains("open"))return; Vt.inert=true; Ny.disabled=true;')
@@ -77,6 +80,8 @@ s=s.replace('let moveSet=', 'let lookPrefs={gain:1,x:false,y:false};let moveSet=
 s=s.replace('y: 2.12 + (A.plan % 3) * 0.084','y: childSpecs.eyes').replace('y: 1.87,','y: childSpecs.eyes,')
 import country_build
 s=country_build.install(s,read)
+import fidelity
+s=fidelity.install(s,read)
 Path('test/logic.mjs').write_text(s.split('var Xa = location.hash')[0]+'''\nawait Fa(); Jr(); export {atlas,threshold,HM,qualifyDressing,Ga,Ma,Ya,Da,me,Na,pa,xt,ht,kr,Ls,ui,ca,va,ct,homePlan,hallPlan,nest,housePose,insideDoor,smallPose,dormerPose,homeWalk,hallWalk,roomFloor,allowedFloor,zoneAt,cabinetApproach,routeTo,clearLine,Bedside,bedside,craftPlan,childSpecs,buildCountry};\n''')
 change('Xa ? await wa().then(() => Yy) : await Va().then(() => Wy);','Xa ? await wa() : await houseBoot();')
 change('Wa.textContent = qa.css;', 'Wa.textContent = qa.css + (Xa ? "" : '+json.dumps(read('game.css',''))+');')

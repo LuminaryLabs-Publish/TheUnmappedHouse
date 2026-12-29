@@ -1,0 +1,102 @@
+// Build real, scale-aware UVs while the dimensions still describe local metres.
+// Preserve all authored images (pictures, book pages, glass and badges).
+function finishBox(size, surface, radius) {
+ const positions=[],normals=[],uvs=[],indices=[], tile=fidelity.tiles[surface];
+ const half=size.map(v=>v*.5), interior=half.map(v=>v-radius);
+ const faces=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+ const axis=v=>v.findIndex(a=>a!==0);
+ for(const normal of faces) {
+   const U=normal[1]?[1,0,0]:ut([0,1,0],normal),V=ut(normal,U);
+   const u=axis(U),v=axis(V),w=size[u],h=size[v],start=positions.length/3;
+   const cuts=len=>radius?[-len/2,-len/2+radius,len/2-radius,len/2]:[-len/2,len/2];
+   const rows=cuts(h),cols=cuts(w);
+   for(const [row,b] of rows.entries())for(const [col,a] of cols.entries()){
+     let p=normal.map((n,k)=>n*half[k]+U[k]*a+V[k]*b),N=normal;
+     if(radius){
+       const q=p.map((t,k)=>Math.sign(t)*Math.min(Math.abs(t),interior[k]));
+       N=Qt(p.map((t,k)=>t-q[k]));
+       p=q.map((val,k)=>val+radius*N[k])
+     }
+     // inverse transpose in the shared vertex shader reconstructs the metre normal.
+     normals.push(...Qt(N.map((t,k)=>t*size[k])));
+     positions.push(...p.map((n,k)=>n/size[k]));
+     const x=p[u]*U[u],y=p[v]*V[v];
+     if(tile){
+       const rotate=(surface==="oak"||surface==="runner")&&h>w;
+       let s=rotate?y:x,t=rotate?-x:y;
+       uvs.push(.5+s/tile[0],.5-t/tile[1])
+     }else uvs.push(.5+x/w,.5-y/h);
+     if(row&&col){
+       const i=start+row*cols.length+col,j=i-cols.length-1;
+       indices.push(j,j+1,i,i,i-1,j)
+     }
+   }
+ }
+ return {positions,normals,uvs,indices,castsShadow:true,twoSidedShadow:true}
+}
+function formSpec(size,tex,c,lit){
+ const min=Math.min(...size),max=Math.max(...size);
+ if(min<1e-5)return null;
+ let tile=tex?.tile;
+ if(tile==='rug')tile=max/min>3&&max/size.slice().sort((a,b)=>a-b)[1]>3?'runner':null;
+ const soft=!lit&&min>=.032&&min<.34&&max<=2.35&&(!tex||tile==='oak')&&/@(wood|brass|porcelain|cloth|paint)$/.test(c);
+ if(!soft&&!tile)return null;
+ const radius=soft?Math.min(min*.116,fidelity.edgeRadius):0;
+ return {tile,radius,key:[tile||'round',...size.map(n=>Math.round(n*1e5)),Number(soft)].join('-')}
+}
+function roomSun(side,width,house){
+ const setup=so(side,width);
+ if(house){
+   setup.lightDirection=Qt([-.49,.77,-.54]);
+   setup.shadowProjection=focusSun([5.5,.9,6.2],8.5,setup.lightDirection)
+ }
+ return setup
+}
+function focusSun(focus,radius,dir){
+ return oo(focus.map((v,i)=>v+dir[i]*13),focus,1/radius,true)
+}
+function shadowTarget(gl,size){
+ const depth=gl.createTexture(),frame=gl.createFramebuffer(),t=gl.TEXTURE_2D;
+ gl.activeTexture(gl.TEXTURE4);gl.bindTexture(t,depth);
+ gl.texStorage2D(t,1,gl.DEPTH_COMPONENT24,size,size);
+ for(let arg of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(t,arg,gl.LINEAR);
+ for(let arg of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(t,arg,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(t,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+ gl.texParameteri(t,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,frame);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,t,depth,0);
+ gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error("Incomplete miniature depth target");
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);
+ return {depth,frame,dispose(){gl.deleteTexture(depth);gl.deleteFramebuffer(frame)}}
+}
+// Resolve the final color after any depth-tested doorway. No history or temporal jitter.
+function edgeFilter(gl){
+ const prog=gl.createProgram(),tex=gl.createTexture(),T=gl.TEXTURE_2D;
+ let w=0,h=0;
+ gl.bindTexture(T,tex);
+ gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ for(let e of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(T,e,gl.CLAMP_TO_EDGE);
+ for(const [stage,source] of [[gl.VERTEX_SHADER,edgeVS],[gl.FRAGMENT_SHADER,edgeFS]]){
+   const s=gl.createShader(stage);gl.shaderSource(s,source);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   gl.attachShader(prog,s);gl.deleteShader(s)
+ }
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ return {resolve(){
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(T,tex);
+   if(w!==gl.drawingBufferWidth||h!==gl.drawingBufferHeight){
+     w=gl.drawingBufferWidth;h=gl.drawingBufferHeight;gl.texImage2D(T,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null)
+   }
+   gl.copyTexSubImage2D(T,0,0,0,0,0,w,h);
+   gl.useProgram(prog);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST)
+ },dispose(){gl.deleteProgram(prog);gl.deleteTexture(tex)}}
+}
+
+// Map world metres into the local depth projection for the nested home only.
+function smallProjectionInverse(clip){
+ const a=Array.from(clip);
+ for(let k=0;k<12;k++)a[k]/=nestScale;
+ for(let j=0;j<4;j++)a[12+j]-=a[j]*nestX+a[4+j]*nestY+a[8+j]*nestZ;
+ return a
+}

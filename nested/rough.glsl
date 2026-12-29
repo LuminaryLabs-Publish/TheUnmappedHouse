@@ -23,19 +23,11 @@
    }
    rough=clamp(rough+roughNoise,.18,.985);
    n=normalize(n+wind*layer.z*fine);
-   vec3 sp=(shadeClip*vec4(P+n*.012*objectScale,1.)).xyz;
-   float occ=1.;
-   if(west){
-     occ=.27+.46*smoothstep(2.,7.6,coord.z);
-   }else if(max(abs(sp.x),abs(sp.y))<.99){
-     vec3 sc=vec3(sp.xy*.5+.5,sp.z-.00076);
-     vec2 t=vec2(1.3)/vec2(textureSize(shadow,0));
-     occ=.2*(texture(shadow,sc)+texture(shadow,sc+vec3(t.x,t.y,0.))+
-             texture(shadow,sc+vec3(-t.x,t.y,0.))+texture(shadow,sc+vec3(t.x,-t.y,0.))+
-             texture(shadow,sc-vec3(t,0.)));
-   }
+   float bias=.00045+.00066*(1.-max(0.,dot(n,key)));
+   vec3 sp=((west?smallClip:shadeClip)*vec4((west?coord:P)+n*.014,1.)).xyz;
+   float occ=west?penumbra(smallShadow,sp,bias):penumbra(shadow,sp,bias);
    float floorY=sat(coord.y*2.5);
-   vec3 ambient=mix(vec3(.13,.086,.073),vec3(.245,.29,.424),n.y*.5+.5);
+   vec3 ambient=mix(vec3(.13,.086,.073),ceilingHue,n.y*.5+.5);
    float ao=1.;
    if(coord.y<.38){
      float ground=1.-smoothstep(.045,.38,coord.y);
@@ -47,14 +39,11 @@
      if(nestFrame.x>0.){
        vec2 pos=coord.xz;
        float soft=1.;
-       soft*=.26+.74*footing(pos-vec2(0.,1.45),vec2(.719,.64),.28);
-       soft*=.39+.61*footing(pos-vec2(2.51,2.053),vec2(.848,1.092),.41);
-       soft*=.4+.6*footing(pos-vec2(1.23,1.21),vec2(.309,.333),.241);
-       soft*=.38+.62*footing(pos-vec2(6.99,7.62),vec2(.50,.657),.31);
-       soft*=.33+.67*footing(pos-vec2(9.,7.58),vec2(.5,1.19),.293);
-       soft*=.38+.62*footing(pos-vec2(1.08,7.38),vec2(.68,.426),.385);
-       soft*=.28+.72*footing(pos-vec2(4.75,1.418),vec2(.896,.383),.234);
-       soft*=.49+.51*smoothstep(.04,.256,min(abs(pos.y-4.25),abs(pos.y-5.65)));
+       for(int j=0;j<20;++j){
+         vec4 f=contacts[j];
+         if(all(lessThan(abs(pos-f.xy),f.zw+.41)))soft*=.47+.53*footing(pos-f.xy,f.zw*.91,.26);
+       }
+       soft*=.68+.32*smoothstep(.02,.24,min(abs(pos.y-5.55),abs(pos.y-7.45)));
        ao*=mix(1.,soft,ground);
      }
    }
@@ -66,4 +55,4 @@
        indirect+=vec3(.069,.032,.015)*max(.0,-n.y);
      }
    }
-   vec3 diffuse=indirect+vec3(.36,.57,.81)*sat(dot(key,n))*occ;
+   vec3 diffuse=indirect+skyHue*sat(dot(key,n))*occ;

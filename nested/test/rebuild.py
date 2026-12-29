@@ -8,7 +8,7 @@ report=dict(source=prod,inputs={},exports=[],independentBuilds=[],workflow='9461
 for i in range(2):
  with tempfile.TemporaryDirectory() as tmp:
   root=Path(tmp);(root/'test').mkdir()
-  for f in [*base.glob('*.py'),*base.glob('*.js'),*base.glob('*.glsl'),base/'game.css',base/'base.head',base/'atlas.html',*base.glob('factories/*.nexus')]:
+  for f in [*base.glob('*.py'),*base.glob('*.js'),*base.glob('*.glsl'),base/'game.css',base/'engine.lock.json',base/'base.head',base/'atlas.html',*base.glob('factories/*.nexus')]:
    t=root/f.relative_to(base);t.parent.mkdir(exist_ok=True)
    shutil.copyfile(f,t);report['inputs'][str(f.relative_to(base))]=digest(t)
   subprocess.run([sys.executable,'-B','build.py'],cwd=root,check=True)

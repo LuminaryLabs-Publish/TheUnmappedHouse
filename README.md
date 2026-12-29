@@ -4,7 +4,7 @@
 
 Nara wakes to rain against the window. Inside a dresser in the corner, a row of lamps stretches farther than the house is wide. Walk closer. You can turn around at any time.
 
-This release uses the embedded Nexus Engine (Monarch) 0.0.7 and NexusGL. To rebuild the standalone entry point, run `python nested/build.py` and copy `nested/game.html` to `index.html`. The following notes cover the previous edition.
+The current standalone game uses Nexus (Monarch) Engine branch 0.0.9 at c4820cd95900 with NexusGL. Upstream package metadata still reads 0.0.8. See [the engine source lock](nested/engine.lock.json). To rebuild the standalone entry point, run `python nested/build.py` and copy `nested/game.html` to `index.html`. The following notes cover the previous edition.
 
 ## Earlier edition
 

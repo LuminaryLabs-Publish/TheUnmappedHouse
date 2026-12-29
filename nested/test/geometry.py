@@ -8,7 +8,7 @@ source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
 program=source.read_text().split('var Xa = location.hash')[0]
 harness=base/'qa'/('bedside-geometry-'+seed+'.html')
 harness.write_text(program+"""
-await Fa();Jr();ji();Zr();
+await Fa();Jr();Zr();
 window.geometry=async({d,seed})=>{
  const id=atlas[d].id,data=await Ga(id,seed+'/'+d,{intro:d===0,depth:d,memories:{}});
  const obj={...data,live:{...Na(data)}},cam=obj.home||_E(obj);

@@ -7,7 +7,7 @@ if country and not span:span=list(range(20))
 code=(base/'game.html').read_text().split('var Xa = location.hash')[0]
 temp=base/'qa'/('catalog-'+str(span[0])+'.html')
 temp.write_text(code+"const usingCountry="+json.dumps(country)+";"+"""
-await Fa();Jr();ji();Zr();
+await Fa();Jr();Zr();
 window.collect=async d=>{
  let data=await Ga(d,'crossing/'+d,{intro:!d,depth:d,memories:{}}),obj={...data,live:Na(data)},cam=housePose(d?homePlan.entry:homePlan.spawn);
  if(usingCountry){

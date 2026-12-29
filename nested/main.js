@@ -37,7 +37,7 @@ function houseAngle(r,point,detail,step){
  return {x:pos[0],y:pos[1],z:pos[2],yaw:Math.atan2(dx,dz),pitch:Math.atan2(target[1]-pos[1],Math.hypot(dx,dz))-.026,fov:hall&&step===2?69:detail?39:50}
 }
 async function houseBoot(){
- await Fa();Jr();ji();Zr();
+ await Fa();Jr();Zr();
  const classic=location.hash==='#classic',$=hb,saveKey=classic?'house.atlas.1':'house.bedside.1',prior=classic?'house.atlas.0':'house.atlas.1',notes=$('notes'),stage=$('house');
  quietHouse(stage);
  const fragments=['I drew a west wing so Mum would know where to find me after school.','The last light in the water is our kitchen window. I rubbed its pattern into this page.','Three taps. A pause. Three taps back. I know that little silver ring.','The girl asleep in the library is me. The rain has soaked through both sides of our drawing.','It was never a wall. Mum drew the other half of an open door.'];

@@ -1,0 +1,61 @@
+{
+  "id": "house.fidelity",
+  "revision": 1,
+  "unit": "room metre",
+  "tiles": {
+    "damask": [
+      1.92,
+      1.92
+    ],
+    "oak": [
+      1.28,
+      0.32
+    ],
+    "runner": [
+      1.54,
+      0.904
+    ]
+  },
+  "profiles": {
+    "desktop": {
+      "id": "lamplit",
+      "shadows": 1536,
+      "effects": "edge",
+      "lodBias": 0
+    },
+    "compact": {
+      "id": "window",
+      "shadows": 1024,
+      "effects": "edge",
+      "lodBias": 0.5
+    },
+    "software": {
+      "id": "proof",
+      "shadows": 640,
+      "effects": "edge",
+      "lodBias": 1
+    }
+  },
+  "lights": [
+    {
+      "id": "sash",
+      "kind": "ambient",
+      "color": "#a7cdf9",
+      "intensity": 0.83
+    },
+    {
+      "id": "bulb",
+      "kind": "ambient",
+      "color": "#ffb878",
+      "intensity": 0.94
+    },
+    {
+      "id": "plaster",
+      "kind": "ambient",
+      "color": "#8c9abd",
+      "intensity": 0.79
+    }
+  ],
+  "edgeRadius": 0.004,
+  "exposure": 1.015
+}

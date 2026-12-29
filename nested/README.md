@@ -6,7 +6,7 @@ WASD walks. Drag or use the arrows to look. T turns around. Use the notebook to 
 
 ## Authoring
 
-The nine editable recipes live under `factories/`. The embedded Monarch 0.0.7 runtime in `foundation.js` is the Hearth source foundation. `build.py` assembles the game, shader stages, interaction logic and object factories. Source models are authored in metres in `home.js`, `objects.js`, `path.js`, `art.py` and the campaign builders. They become indexed NexusGL meshes at runtime. Both homes share geometry, one continuous camera and separate story states.
+The nine editable recipes live under `factories/`. The pinned Monarch 0.0.9 branch runtime in `engine.js` is the Hearth source foundation. `build.py` assembles the game, shader stages, interaction logic and object factories. Source models are authored in metres in `home.js`, `objects.js`, `path.js`, `art.py` and the campaign builders. They become indexed NexusGL meshes at runtime. Both homes share geometry, one continuous camera and separate story states.
 
 ## Checks
 

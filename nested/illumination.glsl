@@ -1,6 +1,17 @@
 // Room-local metres keep fibres and microfacets at the authored texel density.
 // Each fragment has the same world-space clip, depth and light visibility.
-uniform vec3 nestFrame;
+uniform vec3 nestFrame,skyHue,lampHue,ceilingHue;
+uniform float exposure;
+uniform mat4 smallClip;
+uniform highp sampler2DShadow smallShadow;
+uniform vec4 contacts[20];
+float penumbra(highp sampler2DShadow atlas, vec3 sp,float bias){
+  vec3 sc=vec3(sp.xy*.5+.5,sp.z-bias);
+  vec2 t=vec2(1.15)/vec2(textureSize(atlas,0));
+  float a=texture(atlas,sc)*.32+.17*(texture(atlas,sc+vec3(t,0.))+texture(atlas,sc-vec3(t,0.))
+    +texture(atlas,sc+vec3(t.x,-t.y,0.))+texture(atlas,sc+vec3(-t.x,t.y,0.)));
+  return mix(a,1.,smoothstep(.89,.998,max(abs(sp.x),abs(sp.y))));
+}
 uniform vec4 westLights[6], westFeet[4];
 float footing(vec2 q,vec2 b,float falloff){
   return smoothstep(0.,falloff,length(max(abs(q)-b,vec2(0.))));
