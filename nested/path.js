@@ -204,7 +204,17 @@ group(()=>{
  ring(.327*side,1.966,1.756,.147,.012,goldwork);
  ring(.327*side,1.966,1.756,.141,.007,goldwork,1.09);
  ball(.327*side,1.966,1.756,.076,.076,.076,'#679998@paint');
- if(first)return;
+ if(first){
+   for(const i of [-1,1]){
+    panel(.604*i,.081,1.937,.17,.16,.167,.024,oak);
+    panel(.604*i,.081,.912,.17,.16,.167,.024,oak);
+    B(.537*i,.335,1.442,.053,.442,1.057,pine);
+    B(.505*i,.118,1.443,.013,.024,1.034,honey);
+    for(const k of [-1,1])ball(.506*i,.109,2.019+.038*k,.006,.008,.006,gold);
+   }
+   B(0,.056,2.067,.862,.006,.028,honey);
+   return
+ }
  // Long sight line back to the rainy window, framed by curtains and wainscot.
  const blue='#394151@paint';
  B(0,-.024,2.22,8,.026,10.425,oak);

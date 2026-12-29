@@ -377,6 +377,18 @@ function fitCollection(q){
  const style=(depth+r.plan+Math.floor(rand()*4))%4;
  const y=.747+style*.072+.051*rand();
  decor.bay=[x,z,y,style];decor.type=type;
+ // Three inlay families share a footprint, so they can never displace the puzzle.
+ const inlay=(Math.floor(depth/20)+style)%3;
+ for(let j of [-1,1]){
+  const v=x+j*(half-.069);
+  for(let k of [-1,1]){
+    W(v,.052,z+k*.23,.113,.027,.109,oak);
+    P(v,.059,z+k*.23,.042,.054,.039,brass);
+  }
+  W(v,y-.023,z+.347,.116,.049,.026,edge);
+  for(let h of [-1,1])B(v+.036*h,y-.023,z+.364,.008,.014,.006,brass);
+  for(let k=0;k<3;k++)B(v-j*(.102+k*.039),y-.03,z+.356,.018,.019,.006,k===inlay?brass:maple,null,0,0,.785)
+ }
  const wood=style===2?green:style===1?maple:walnut;
  // Drawers, stretcher rails, side panels, bobbin legs, and a raised edge.
  if(style===0||style===2){
@@ -428,6 +440,14 @@ function fitCollection(q){
  hoop(second,y+.001,z-.097,.089,.0034,'#764934@wood',true);
  B(second,y+.004,z+.144,.31,.208,.003,'#f2e6c3',noteCard(r,profile),-pi/2,0,.07);
  P(second+.091,y+.011,z+.181,.021,.022,.01,'#942b28@wax');
+ for(let i=0;i<5;i++){
+    const theta=i*1.25664;
+    T(second+.091+Math.cos(theta)*.01,y+.017,z+.181+Math.sin(theta)*.01,.004,.003,.004,brass);
+ }
+ // Folded corners cast a shadow even in an oblique, nearly level view.
+ surf(second-.151,y+.006,z+.066,6,4,(u,v)=>[.058*u,.011*(1-u)*(1-v),.058*(1-.988*u)*(1-v)],cream);
+ B(second-.056,y+.015,z+.246,.129,.011,.012,edge,null,0,.092);
+ B(second+.017,y+.015,z+.24,.019,.011,.012,brass,null,0,.092);
  const addLight=(x,y,z,level)=>lights.push({point:[x,y,z],size:level,color:'#f6bd80'});
  function candle(xx,zz,h){
     P(xx,base+.023,zz,.08,.094,.045,brass);

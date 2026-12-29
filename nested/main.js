@@ -3,6 +3,7 @@ let moveSet='wasd';
 function houseKey(code){let i=moveSet.indexOf(code.replace('Key','').toLowerCase());return i>=0?'Key'+'WASD'[i]:/^Key[WASD]$/.test(code)&&moveSet!=='wasd'?'Unmapped':code}
 function houseVisible(r,cam,p){
  if(!p||!cam)return false;
+ if(r.id===1&&!r.kitchen)return cam.x<3.58&&cam.z<4.25&&cam.x>=-1.02&&(p[0]-cam.x)*Math.sin(cam.yaw)-(p[2]-cam.z)*Math.cos(cam.yaw)>.095;
  const dx=p[0]-cam.x,dz=p[2]-cam.z;
  if(dx*Math.sin(cam.yaw)-dz*Math.cos(cam.yaw)<=.16)return false;
  for (const item of r.items) {
@@ -47,7 +48,7 @@ async function houseBoot(){
  let saved=Oa(saveKey),old=Oa(prior);
  let input=validProfile(saved)?saved:validProfile(old)?old:null;
  let w=fresh(input?.seed||'rain-'+Math.random().toString(36).slice(2,8)),legacy=null;
- if(input){if(input.west&&typeof input.west.key==='string'&&input.west.state)w.west=input.west;w.depth=input.depth;w.returned=input.returned===true&&w.depth>0&&w.depth%500===0; w.memo=Array.isArray(input.memo)?input.memo.filter(v=>typeof v==='string').slice(-12):[];
+ if(input){w.pose=input.pose;w.tea=Number.isInteger(input.tea)?input.tea&3:0;if(input.west&&typeof input.west.key==='string'&&input.west.state)w.west=input.west;w.depth=input.depth;w.returned=input.returned===true&&w.depth>0&&w.depth%500===0; w.memo=Array.isArray(input.memo)?input.memo.filter(v=>typeof v==='string').slice(-12):[];
    if(input.version===2)legacy=input.state;else w.state=input.state;
    if(Number.isFinite(input.volume))w.volume=Dr(input.volume,0,1);
    for(let key of ['motion','markers','captions','assisted'])if(typeof input[key]==='boolean')w[key]=input[key];
@@ -102,9 +103,34 @@ async function houseBoot(){
    const c=renderer.pose();
    const yaw=c.yaw+Math.PI;
    const tilt=(!w.motion&&c.z>=nest.lip)?cabinetApproach({...c,yaw},roomFloor(c.x,c.z)):0;
-   const lookingOut=(inWest()||c.z<nest.lip+nest.reach)&&Math.cos(yaw)<-.5;
+   const lookingOut=insideDoor(c.x,c.z)&&Math.cos(yaw)<-.5;
    renderer.view({...c,yaw,pitch:lookingOut?.114:(inWest()?-.09:-.258+tilt),followTilt:tilt})
  };
+ let lastSpot=0;
+ function checkpoint(c,force=false){
+   if(!suite||!c||busy||crossing||w.returned)return;
+   if(!force&&performance.now()-lastSpot<660)return;
+   lastSpot=performance.now();
+   const {x,z,pitch,yaw,fov}=c;
+   if([x,z,pitch,yaw,fov].every(Number.isFinite)&&allowedFloor(suite.parent,suite.child,x,z)){
+    w.pose={depth:w.depth,x,z,pitch,yaw,fov};persist()
+   }
+ }
+ window.addEventListener('pagehide',()=>checkpoint(renderer.pose(),true));
+ window.addEventListener('keyup',()=>{if(!notes.open)checkpoint(renderer.pose(),true)});
+ function recoverSpot(v){
+   if(!v||v.depth!==w.depth)return;
+   const {x,z,pitch,yaw,fov}=v;
+   if(![x,z,pitch,yaw,fov].every(Number.isFinite)||Math.abs(yaw)>100000||!allowedFloor(suite.parent,suite.child,x,z))return;
+   const c={x,y:roomFloor(x,z).y,z,yaw,pitch:Dr(pitch,-1.32,1.32),fov:Dr(fov,27,84)};
+   const little=insideDoor(x,z)&&dormerPose(c).x>=homePlan.envelope[0];
+   if(inWest()!==little)return;
+   if(little&&available()){
+     const q=dormerPose(c),s=threshold(q.x,q.z);
+     if(s.t>0)c.y=nestY+nestScale*(s.y-.16*(1-s.t))
+   }
+   return c
+ }
  function rememberWest(){
    if(inWest())w.west={key:room.key,state:w.state}
  }
@@ -152,6 +178,11 @@ async function houseBoot(){
    suite={base:baseDepth,parent,child,controller,outerState,westState,visited:room===child||!!savedWest};
    stage.dataset.layout='shared';stage.dataset.zone='Bedroom';stage.dataset.scale=room===child?nestScale.toFixed(3):'1.000';
    stage.dataset.travel='false';
+   const resumed=recoverSpot(w.pose);
+   if(resumed){
+    controller.landing=resumed;stage.dataset.zone=zoneAt(resumed);
+    stage.dataset.scale=roomFloor(resumed.x,resumed.z).scale.toFixed(4)
+   }
    controller.track=(c,dx,dz)=>{
      if(!dx&&!dz)return true;
      const oldTilt=w.motion?0:cabinetApproach(c,roomFloor(c.x,c.z));
@@ -186,7 +217,11 @@ async function houseBoot(){
      c.pitch=Dr(c.pitch+tilt-oldTilt,-1.32,1.32);
      c.followTilt=tilt;
      occupyWest(small&&dormerPose(c).x>=homePlan.envelope[0]);
-     stage.dataset.zone=zoneAt(c);
+     const zone=zoneAt(c);if(stage.dataset.zone!==zone)stage.dataset.zone=zone;
+     if(zone==='Kitchen'){
+       const q=inWest()?dormerPose(c):c,flag=inWest()?2:1;
+       if(!(w.tea&flag)&&Math.hypot(q.x-1.38,q.z-7.39)<1.54){w.tea=(w.tea||0)|flag;persist()}
+     }
      if(inWest()&&available()){
        const local=dormerPose(c);
        const t=threshold(local.x,local.z);
@@ -195,6 +230,7 @@ async function houseBoot(){
         if(local.z<2.101&&Math.abs(local.x)<.17&&live&&!inactive())void go(true)
        }
      }
+     checkpoint(c);
      const scale=q.scale.toFixed(4);
      if(stage.dataset.scale!==scale)stage.dataset.scale=scale;
      return true
@@ -253,6 +289,12 @@ async function houseBoot(){
  }
  function project(g){
    if(!g?.pose||!room)return;
+   if(suite){
+    const zone=zoneAt(g.pose);
+    if(stage.dataset.zone!==zone)stage.dataset.zone=zone;
+    const size=roomFloor(g.pose.x,g.pose.z).scale;
+    if(!inWest()&&stage.dataset.scale!==size.toFixed(4))stage.dataset.scale=size.toFixed(4)
+   }
    for(const button of $('targets').children){
     let [x,y]=g.project(inWest()?smallPoint(button.site):button.site);
     const show=Number.isFinite(x+y)&&x>20&&x<1580&&y>60&&y<825&&houseVisible(room,storyCamera(g.pose),button.site);
@@ -367,6 +409,7 @@ async function houseBoot(){
    const paired=!w.returned&&(id===0||id===1);
    const target=paired?await makeInterior():room;
    display=await renderer.load(target);
+   if(suite)delete target.landing;
    $('name').textContent=room.title;
    $('lens').style.opacity=1;
    sound.room(room);paint();
@@ -481,7 +524,7 @@ async function houseBoot(){
     sound.event('pass',[0,eye(),2.1]);
     w.memo=[...w.memo,room.title+' · '+current().exit].slice(-8);
     if(w.depth%500===499)w.returned=true;
-    w.depth++;w.state=null;
+    w.pose=null;w.depth++;w.state=null;
     await load();
     if(!display)throw Error('restore');
    }catch(err){console.error(err);w=old;cache=null;await load()}
@@ -519,7 +562,7 @@ async function houseBoot(){
   if(sound.on)sound.event('inspect',room.items[0].at);else caption.textContent=''
  };
  const nextMap=document.createElement('button');nextMap.id='nextMap';$('history').after(nextMap);
- nextMap.onclick=()=>{notes.close();w.west=null;w.returned=false;w.facts={};w.state=null;cache=null;load()};
+ nextMap.onclick=()=>{notes.close();w.west=null;w.tea=0;w.pose=null;w.returned=false;w.facts={};w.state=null;cache=null;load()};
  $('book').onclick=()=>{
    if(busy||crossing||!room)return;
    const clues=Oa('the-unmapped-house.stage-prototype.v1')?.clues?.length||0;
@@ -533,6 +576,10 @@ async function houseBoot(){
    $('map').textContent=returned?fragments[4]:(cycle?'Map '+(cycle+1)+'  ·  ':'')+nth+' of 5 fragments · '+(w.facts.last||'The map begins with a blank square.');
    $('history').after($('map'));
    function list(id,lines){$(id).replaceChildren();for(const msg of lines)add($(id),'li').textContent=msg}
+   if(w.tea){
+    const clue=w.tea===3?'Two cups at home. In the smaller kitchen there was only one. The ring beside it was still wet.':w.tea===1?'Mum left both cups on the table. Mine still had the spoon in it.':'Someone picked up a cup just before I arrived.';
+    $('map').textContent+='  ·  '+clue
+   }
    $('fragments').hidden=w.depth<100;
    list('leaves',fragments.slice(0,returned?5:nth));
    let memory=$('memory')||document.createElement('p');memory.id='memory';$('map').after(memory);
@@ -553,7 +600,7 @@ async function houseBoot(){
  $('volume').oninput=()=>{w.volume=Number($('volume').value)/100;sound.level(w.volume);persist()};
  $('keys').onchange=()=>{moveSet=w.keys=$('keys').value;document.querySelector('.walk span').textContent=w.keys.toUpperCase()+(suite?' to walk · T to turn around':' to walk · Drag to look');persist()};
  for(const [id,k] of [['assisted','assisted'],['motion','motion'],['captionToggle','captions'],['markers','markers']])$(id).onchange=()=>{w[k]=$(id).checked;caption.textContent='';paint()};
- $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,returned:false,depth:0,state:null,facts:{},memo:[]};cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
+ $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,tea:0,pose:null,returned:false,depth:0,state:null,facts:{},memo:[]};cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
  window.addEventListener('keydown',ev=>{
   if(ev.repeat||ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.matches('input,select'))return;
   if(ev.code==='KeyG'&&w.assisted&&!notes.open){assist();return}

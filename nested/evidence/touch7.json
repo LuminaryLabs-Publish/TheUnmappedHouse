@@ -1,0 +1,27 @@
+{
+  "source": "cd6beba867301b4ef16901982044c357432d80498baa1e4ae5592f63557fca68",
+  "touch": true,
+  "viewport": [
+    390,
+    844
+  ],
+  "columns": [
+    "eye",
+    "yaw",
+    "delivery",
+    "glError"
+  ],
+  "inward": [
+    "0.676,0.207,-0.542",
+    "0",
+    "webgl2",
+    0
+  ],
+  "outward": [
+    "0.676,0.207,-0.542",
+    "3.141592653589793",
+    "webgl2",
+    0
+  ],
+  "errors": []
+}

@@ -68,6 +68,7 @@ class HouseSound {
   }
   _point(slot) {
     const r = this.current;
+    if(r&&r.id<=1&&!r.kitchen)return [[0,.92,2.1],[2.15,1.836,.821],[2.09,.92,1.38],[2.88,.92,1.38],[2.51,.921,2.38]][slot]||[1.21,1.27,1.23];
     return r?.items?.[slot]?.at || [0, 1.7, (r?.shell?.wall ?? -2) + 0.2];
   }
   _active() {
@@ -270,6 +271,13 @@ class HouseSound {
     )
       this._pose();
     const t = this.ctx.currentTime;
+    if(this.current.id<=1&&!this.current.kitchen&&this.weather&&t>(this.nextSash||0)){
+      this.nextSash=t+.12;
+      const hall=this.current.id===0&&insideDoor(x,z);
+      const fade=hall?.25+.53*ease(1-(nest.lip-z)/2.43):1;
+      this.weather.lp.frequency.setTargetAtTime(720+8250*fade,t,.23);
+      this.weather.gain.gain.setTargetAtTime(this.weather.level*fade,t,.23)
+    }
     if(this.current.depth%500<interiors.scope){
       if(this.current.id===0&&!this.current.kitchen){
         const dist=Math.hypot(Math.max(0,Math.abs(x)-.41),Math.max(0,z-nest.lip));
@@ -287,7 +295,7 @@ class HouseSound {
     }
     if (delta > 0.95)
       this.walk = 0; // Home key, teleport or seated viewpoint.
-    else this.walk += delta;
+    else this.walk += this.current.id===0&&!this.current.kitchen?delta/roomFloor(x,z).scale:delta;
     if (this.walk >= 0.72) {
       this.walk %= 0.72;
       this.foot *= -1;

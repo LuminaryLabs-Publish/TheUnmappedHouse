@@ -4,7 +4,7 @@ label=sys.argv[1];source=(base/'game.html').read_text();code=source.replace('   
     let c={x,y:small?nest.height:roomFloor(x,z).y,z,yaw,pitch,fov};
     if(small)c=smallPose(c);
     occupyWest(insideDoor(c.x,c.z)&&dormerPose(c).x>=homePlan.envelope[0]);
-    renderer.view(c);return [zoneAt(c),c]
+    stage.dataset.zone=zoneAt(c);renderer.view(c);return [zoneAt(c),c]
    }, path(){
     let c={...parent.home,x:0,yaw:0,z:3.6,pitch:-.258},out=[],last;
     const march=(dx,dz,n)=>{for(let k=0;k<n;k++){controller.track(c,dx,dz);

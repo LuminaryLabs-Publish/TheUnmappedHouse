@@ -75,9 +75,15 @@ function buildChapterArt(r,mesh,palette,display,halo,group) {
    }
   }
   drawRelic(r,mesh,i,x,Y+.024,z,group);
+  // The pins and lip have actual depth, including the reverse side.
+  for(const edge of [-1,1]){
+    box(x,Y-.044,z+.345*edge,.298,.144,.011,gold);
+    box(x,Y-.043,z+.354*edge,.28,.123,.012,ink);
+    for(const k of [-1,1])box(x+.119*k,Y-.043,z+.363*edge,.015,.017,.011,gold,null,0,0,.785)
+  }
   // Embossed index strokes remain intelligible without colour.
-  box(x,Y-.044,z+.337,.27,.121,.02,ink);
-  for(let k=0;k<=i;k++)box(x+(k-i/2)*.046,Y-.043,z+.355,.015,.076,.012,gold);
+
+  for(let k=0;k<=i;k++)box(x+(k-i/2)*.046,Y-.043,z+.365,.015,.076,.012,gold);
   if(i===m.key)group(()=>{
     for(let sign of [-1,1])box(x+sign*.046,Y+.702,z+.10,.118,.022,.028,'#ffc979@brass',null,0,0,sign*.57,true)
   },(M,B,v)=>{if(!v.phase)M[13]=-100;else M[13]+=v.echo*.029});

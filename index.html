@@ -31963,7 +31963,17 @@ group(()=>{
  ring(.327*side,1.966,1.756,.147,.012,goldwork);
  ring(.327*side,1.966,1.756,.141,.007,goldwork,1.09);
  ball(.327*side,1.966,1.756,.076,.076,.076,'#679998@paint');
- if(first)return;
+ if(first){
+   for(const i of [-1,1]){
+    panel(.604*i,.081,1.937,.17,.16,.167,.024,oak);
+    panel(.604*i,.081,.912,.17,.16,.167,.024,oak);
+    B(.537*i,.335,1.442,.053,.442,1.057,pine);
+    B(.505*i,.118,1.443,.013,.024,1.034,honey);
+    for(const k of [-1,1])ball(.506*i,.109,2.019+.038*k,.006,.008,.006,gold);
+   }
+   B(0,.056,2.067,.862,.006,.028,honey);
+   return
+ }
  // Long sight line back to the rainy window, framed by curtains and wainscot.
  const blue='#394151@paint';
  B(0,-.024,2.22,8,.026,10.425,oak);
@@ -33000,9 +33010,15 @@ function buildChapterArt(r,mesh,palette,display,halo,group) {
    }
   }
   drawRelic(r,mesh,i,x,Y+.024,z,group);
+  // The pins and lip have actual depth, including the reverse side.
+  for(const edge of [-1,1]){
+    box(x,Y-.044,z+.345*edge,.298,.144,.011,gold);
+    box(x,Y-.043,z+.354*edge,.28,.123,.012,ink);
+    for(const k of [-1,1])box(x+.119*k,Y-.043,z+.363*edge,.015,.017,.011,gold,null,0,0,.785)
+  }
   // Embossed index strokes remain intelligible without colour.
-  box(x,Y-.044,z+.337,.27,.121,.02,ink);
-  for(let k=0;k<=i;k++)box(x+(k-i/2)*.046,Y-.043,z+.355,.015,.076,.012,gold);
+
+  for(let k=0;k<=i;k++)box(x+(k-i/2)*.046,Y-.043,z+.365,.015,.076,.012,gold);
   if(i===m.key)group(()=>{
     for(let sign of [-1,1])box(x+sign*.046,Y+.702,z+.10,.118,.022,.028,'#ffc979@brass',null,0,0,sign*.57,true)
   },(M,B,v)=>{if(!v.phase)M[13]=-100;else M[13]+=v.echo*.029});
@@ -33117,6 +33133,7 @@ class HouseSound {
   }
   _point(slot) {
     const r = this.current;
+    if(r&&r.id<=1&&!r.kitchen)return [[0,.92,2.1],[2.15,1.836,.821],[2.09,.92,1.38],[2.88,.92,1.38],[2.51,.921,2.38]][slot]||[1.21,1.27,1.23];
     return r?.items?.[slot]?.at || [0, 1.7, (r?.shell?.wall ?? -2) + 0.2];
   }
   _active() {
@@ -33319,6 +33336,13 @@ class HouseSound {
     )
       this._pose();
     const t = this.ctx.currentTime;
+    if(this.current.id<=1&&!this.current.kitchen&&this.weather&&t>(this.nextSash||0)){
+      this.nextSash=t+.12;
+      const hall=this.current.id===0&&insideDoor(x,z);
+      const fade=hall?.25+.53*ease(1-(nest.lip-z)/2.43):1;
+      this.weather.lp.frequency.setTargetAtTime(720+8250*fade,t,.23);
+      this.weather.gain.gain.setTargetAtTime(this.weather.level*fade,t,.23)
+    }
     if(this.current.depth%500<interiors.scope){
       if(this.current.id===0&&!this.current.kitchen){
         const dist=Math.hypot(Math.max(0,Math.abs(x)-.41),Math.max(0,z-nest.lip));
@@ -33336,7 +33360,7 @@ class HouseSound {
     }
     if (delta > 0.95)
       this.walk = 0; // Home key, teleport or seated viewpoint.
-    else this.walk += delta;
+    else this.walk += this.current.id===0&&!this.current.kitchen?delta/roomFloor(x,z).scale:delta;
     if (this.walk >= 0.72) {
       this.walk %= 0.72;
       this.foot *= -1;
@@ -33875,6 +33899,7 @@ let moveSet='wasd';
 function houseKey(code){let i=moveSet.indexOf(code.replace('Key','').toLowerCase());return i>=0?'Key'+'WASD'[i]:/^Key[WASD]$/.test(code)&&moveSet!=='wasd'?'Unmapped':code}
 function houseVisible(r,cam,p){
  if(!p||!cam)return false;
+ if(r.id===1&&!r.kitchen)return cam.x<3.58&&cam.z<4.25&&cam.x>=-1.02&&(p[0]-cam.x)*Math.sin(cam.yaw)-(p[2]-cam.z)*Math.cos(cam.yaw)>.095;
  const dx=p[0]-cam.x,dz=p[2]-cam.z;
  if(dx*Math.sin(cam.yaw)-dz*Math.cos(cam.yaw)<=.16)return false;
  for (const item of r.items) {
@@ -33919,7 +33944,7 @@ async function houseBoot(){
  let saved=Oa(saveKey),old=Oa(prior);
  let input=validProfile(saved)?saved:validProfile(old)?old:null;
  let w=fresh(input?.seed||'rain-'+Math.random().toString(36).slice(2,8)),legacy=null;
- if(input){if(input.west&&typeof input.west.key==='string'&&input.west.state)w.west=input.west;w.depth=input.depth;w.returned=input.returned===true&&w.depth>0&&w.depth%500===0; w.memo=Array.isArray(input.memo)?input.memo.filter(v=>typeof v==='string').slice(-12):[];
+ if(input){w.pose=input.pose;w.tea=Number.isInteger(input.tea)?input.tea&3:0;if(input.west&&typeof input.west.key==='string'&&input.west.state)w.west=input.west;w.depth=input.depth;w.returned=input.returned===true&&w.depth>0&&w.depth%500===0; w.memo=Array.isArray(input.memo)?input.memo.filter(v=>typeof v==='string').slice(-12):[];
    if(input.version===2)legacy=input.state;else w.state=input.state;
    if(Number.isFinite(input.volume))w.volume=Dr(input.volume,0,1);
    for(let key of ['motion','markers','captions','assisted'])if(typeof input[key]==='boolean')w[key]=input[key];
@@ -33974,9 +33999,34 @@ async function houseBoot(){
    const c=renderer.pose();
    const yaw=c.yaw+Math.PI;
    const tilt=(!w.motion&&c.z>=nest.lip)?cabinetApproach({...c,yaw},roomFloor(c.x,c.z)):0;
-   const lookingOut=(inWest()||c.z<nest.lip+nest.reach)&&Math.cos(yaw)<-.5;
+   const lookingOut=insideDoor(c.x,c.z)&&Math.cos(yaw)<-.5;
    renderer.view({...c,yaw,pitch:lookingOut?.114:(inWest()?-.09:-.258+tilt),followTilt:tilt})
  };
+ let lastSpot=0;
+ function checkpoint(c,force=false){
+   if(!suite||!c||busy||crossing||w.returned)return;
+   if(!force&&performance.now()-lastSpot<660)return;
+   lastSpot=performance.now();
+   const {x,z,pitch,yaw,fov}=c;
+   if([x,z,pitch,yaw,fov].every(Number.isFinite)&&allowedFloor(suite.parent,suite.child,x,z)){
+    w.pose={depth:w.depth,x,z,pitch,yaw,fov};persist()
+   }
+ }
+ window.addEventListener('pagehide',()=>checkpoint(renderer.pose(),true));
+ window.addEventListener('keyup',()=>{if(!notes.open)checkpoint(renderer.pose(),true)});
+ function recoverSpot(v){
+   if(!v||v.depth!==w.depth)return;
+   const {x,z,pitch,yaw,fov}=v;
+   if(![x,z,pitch,yaw,fov].every(Number.isFinite)||Math.abs(yaw)>100000||!allowedFloor(suite.parent,suite.child,x,z))return;
+   const c={x,y:roomFloor(x,z).y,z,yaw,pitch:Dr(pitch,-1.32,1.32),fov:Dr(fov,27,84)};
+   const little=insideDoor(x,z)&&dormerPose(c).x>=homePlan.envelope[0];
+   if(inWest()!==little)return;
+   if(little&&available()){
+     const q=dormerPose(c),s=threshold(q.x,q.z);
+     if(s.t>0)c.y=nestY+nestScale*(s.y-.16*(1-s.t))
+   }
+   return c
+ }
  function rememberWest(){
    if(inWest())w.west={key:room.key,state:w.state}
  }
@@ -34024,6 +34074,11 @@ async function houseBoot(){
    suite={base:baseDepth,parent,child,controller,outerState,westState,visited:room===child||!!savedWest};
    stage.dataset.layout='shared';stage.dataset.zone='Bedroom';stage.dataset.scale=room===child?nestScale.toFixed(3):'1.000';
    stage.dataset.travel='false';
+   const resumed=recoverSpot(w.pose);
+   if(resumed){
+    controller.landing=resumed;stage.dataset.zone=zoneAt(resumed);
+    stage.dataset.scale=roomFloor(resumed.x,resumed.z).scale.toFixed(4)
+   }
    controller.track=(c,dx,dz)=>{
      if(!dx&&!dz)return true;
      const oldTilt=w.motion?0:cabinetApproach(c,roomFloor(c.x,c.z));
@@ -34058,7 +34113,11 @@ async function houseBoot(){
      c.pitch=Dr(c.pitch+tilt-oldTilt,-1.32,1.32);
      c.followTilt=tilt;
      occupyWest(small&&dormerPose(c).x>=homePlan.envelope[0]);
-     stage.dataset.zone=zoneAt(c);
+     const zone=zoneAt(c);if(stage.dataset.zone!==zone)stage.dataset.zone=zone;
+     if(zone==='Kitchen'){
+       const q=inWest()?dormerPose(c):c,flag=inWest()?2:1;
+       if(!(w.tea&flag)&&Math.hypot(q.x-1.38,q.z-7.39)<1.54){w.tea=(w.tea||0)|flag;persist()}
+     }
      if(inWest()&&available()){
        const local=dormerPose(c);
        const t=threshold(local.x,local.z);
@@ -34067,6 +34126,7 @@ async function houseBoot(){
         if(local.z<2.101&&Math.abs(local.x)<.17&&live&&!inactive())void go(true)
        }
      }
+     checkpoint(c);
      const scale=q.scale.toFixed(4);
      if(stage.dataset.scale!==scale)stage.dataset.scale=scale;
      return true
@@ -34125,6 +34185,12 @@ async function houseBoot(){
  }
  function project(g){
    if(!g?.pose||!room)return;
+   if(suite){
+    const zone=zoneAt(g.pose);
+    if(stage.dataset.zone!==zone)stage.dataset.zone=zone;
+    const size=roomFloor(g.pose.x,g.pose.z).scale;
+    if(!inWest()&&stage.dataset.scale!==size.toFixed(4))stage.dataset.scale=size.toFixed(4)
+   }
    for(const button of $('targets').children){
     let [x,y]=g.project(inWest()?smallPoint(button.site):button.site);
     const show=Number.isFinite(x+y)&&x>20&&x<1580&&y>60&&y<825&&houseVisible(room,storyCamera(g.pose),button.site);
@@ -34239,6 +34305,7 @@ async function houseBoot(){
    const paired=!w.returned&&(id===0||id===1);
    const target=paired?await makeInterior():room;
    display=await renderer.load(target);
+   if(suite)delete target.landing;
    $('name').textContent=room.title;
    $('lens').style.opacity=1;
    sound.room(room);paint();
@@ -34353,7 +34420,7 @@ async function houseBoot(){
     sound.event('pass',[0,eye(),2.1]);
     w.memo=[...w.memo,room.title+' · '+current().exit].slice(-8);
     if(w.depth%500===499)w.returned=true;
-    w.depth++;w.state=null;
+    w.pose=null;w.depth++;w.state=null;
     await load();
     if(!display)throw Error('restore');
    }catch(err){console.error(err);w=old;cache=null;await load()}
@@ -34391,7 +34458,7 @@ async function houseBoot(){
   if(sound.on)sound.event('inspect',room.items[0].at);else caption.textContent=''
  };
  const nextMap=document.createElement('button');nextMap.id='nextMap';$('history').after(nextMap);
- nextMap.onclick=()=>{notes.close();w.west=null;w.returned=false;w.facts={};w.state=null;cache=null;load()};
+ nextMap.onclick=()=>{notes.close();w.west=null;w.tea=0;w.pose=null;w.returned=false;w.facts={};w.state=null;cache=null;load()};
  $('book').onclick=()=>{
    if(busy||crossing||!room)return;
    const clues=Oa('the-unmapped-house.stage-prototype.v1')?.clues?.length||0;
@@ -34405,6 +34472,10 @@ async function houseBoot(){
    $('map').textContent=returned?fragments[4]:(cycle?'Map '+(cycle+1)+'  ·  ':'')+nth+' of 5 fragments · '+(w.facts.last||'The map begins with a blank square.');
    $('history').after($('map'));
    function list(id,lines){$(id).replaceChildren();for(const msg of lines)add($(id),'li').textContent=msg}
+   if(w.tea){
+    const clue=w.tea===3?'Two cups at home. In the smaller kitchen there was only one. The ring beside it was still wet.':w.tea===1?'Mum left both cups on the table. Mine still had the spoon in it.':'Someone picked up a cup just before I arrived.';
+    $('map').textContent+='  ·  '+clue
+   }
    $('fragments').hidden=w.depth<100;
    list('leaves',fragments.slice(0,returned?5:nth));
    let memory=$('memory')||document.createElement('p');memory.id='memory';$('map').after(memory);
@@ -34425,7 +34496,7 @@ async function houseBoot(){
  $('volume').oninput=()=>{w.volume=Number($('volume').value)/100;sound.level(w.volume);persist()};
  $('keys').onchange=()=>{moveSet=w.keys=$('keys').value;document.querySelector('.walk span').textContent=w.keys.toUpperCase()+(suite?' to walk · T to turn around':' to walk · Drag to look');persist()};
  for(const [id,k] of [['assisted','assisted'],['motion','motion'],['captionToggle','captions'],['markers','markers']])$(id).onchange=()=>{w[k]=$(id).checked;caption.textContent='';paint()};
- $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,returned:false,depth:0,state:null,facts:{},memo:[]};cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
+ $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,tea:0,pose:null,returned:false,depth:0,state:null,facts:{},memo:[]};cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
  window.addEventListener('keydown',ev=>{
   if(ev.repeat||ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.matches('input,select'))return;
   if(ev.code==='KeyG'&&w.assisted&&!notes.open){assist();return}
@@ -34773,6 +34844,9 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  }
  function sash(x,z,w,sign=1){
    const y=1.776,h=1.807;
+   W(x,1.78,z+sign*.089,.105,.112,.075,wood);
+   A(x,1.781,z+sign*.132,.112,.093,.018,gold);
+   P(x+.021,1.812,z+sign*.159,.016,.019,.137,gold,pi/2);
    P(x,2.838,z+.172*sign,.022,.022,w+.376,gold,pi/2);
    for(let i of both){
      N(x+i*(w/2+.188),2.838,z+.172*sign,.044,.053,.054,gold);
@@ -34821,6 +34895,13 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
   horizontal(.57,.988,F);sash(2.017,F,2.058);horizontal(3.046,4.225,F);sash(4.753,F,1.056);
   horizontal(5.281,7.054,F);sash(8.093,F,2.078);horizontal(9.132,U,F);
   horizontal(L,-.11,Z);sash(.916,Z,2.052,-1);horizontal(1.942,5.88,Z);sash(7.429,Z,3.098,-1);horizontal(8.978,U,Z);
+  for(const [wall,x,width] of homePlan.doors){
+    for(const i of both){
+      W(x+width*.5*i,1.134,wall,.114,2.297,.188,dark);
+      W(x+width*.5*i,.166,wall,.146,.331,.216,wood)
+    }
+    for(let y of [.242,1.14,2.087])P(x-width*.5+.061,y,wall,.013,.015,.084,gold)
+  }
   for(let k=0;k<3;k++)hanging(.62+k*3.68,4.95);
   for(let x of [4.72,7.59,1.18,7.02])hanging(x,x===4.72||x===7.59?3.06:7.318);
   B(4.38,.011,4.95,9.42,.016,.904,'#bc7753@cloth',palette.rug);
@@ -34832,7 +34913,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  });
  model('rain bed',()=>{
    const x=2.51;
-   plant(2.659,.879,.913,.527);
+   plant(1.618,.888,.926,.484);
    for(let i=0;i<5;i++){
     W(x-.6+.3*i,1.354,1.062,.024,.499,.024,wood);
    }
@@ -34841,6 +34922,17 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    W(x,.404,2.05,1.706,.284,2.204,dark);
    W(x,.924,1.01,1.74,1.43,.101);
    W(x,.595,3.123,1.759,.691,.105,wood);
+   W(x,.956,3.123,1.755,.061,.143,dark);
+   W(x,.98,3.123,1.731,.031,.122,wood);
+   for(let k=-1;k<=1;k++){
+    W(x+.494*k,.63,3.188,.456,.405,.035,dark);
+    W(x+.494*k,.63,3.215,.415,.362,.031,wood);
+    A(x+.494*k,.63,3.237,.061,.061,.008,gold,0,0,.785)
+   }
+   for(let j of both)for(let a of both){
+     W(x+j*.59,.255,2.04+a*.723,.129,.125,.134,dark);
+     P(x+j*.59,.103,2.04+a*.723,.047,.064,.204,gold)
+   }
    for(let i of both)for(let j of both){
     let h=j===1?1.136:1.83,X=x+i*.827,D=2.062+j*1.081;
     P(X,h*.5,D,.058,.061,h,dark);N(X,h,D,.09,.103,.09,gold);
@@ -34875,7 +34967,14 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    W(-.614,.45,7.36,.636,.908,2.994,green);W(.831,.45,8.771,3.185,.908,.601,green);
    W(-.614,.934,7.36,.704,.067,3.069);W(.789,.934,8.791,3.411,.068,.684);
    table(1.08,7.38,1.464,.881);cup(.746,.8,7.41);
-   if(!mini)cup(1.406,.8,7.39);else hoop(1.406,.807,7.39,.116,.005,'#643225@wood');
+   if(!mini){
+     cup(1.406,.8,7.39);P(1.447,1.009,7.39,.009,.008,.236,gold,-.263);
+     N(1.479,1.126,7.39,.014,.023,.012,gold)
+   }else{
+     hoop(1.406,.807,7.39,.116,.005,'#643225@wood');
+     hoop(1.406,.809,7.39,.108,.003,'#d38e64@glass');
+     for(let i=0;i<3;i++)N(1.531+.047*i,.808,7.437+.042*i,.015-.003*i,.005,.021,'#cf9965@glass')
+   }
    table(2.92,7.19,.486,1.534,.467);
    W(3.671,1.197,9.065,1.148,2.398,.105,dark);
    for(let h of [.58,1.759])W(3.67,h,8.993,.894,.96,.045);
@@ -34884,6 +34983,10 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  model('fireside',()=>{
    W(9,.297,7.58,1,.438,2.388,dark);
    A(9.342,.782,7.58,.307,1.014,2.324,blue);
+   for(let i of [-1,0,1]){
+    N(9.161,.964,7.58+i*.682,.133,.51,.453,blue,-.114);
+    for(let j of both)N(9.033,1.127,7.58+i*.687+.162*j,.02,.04,.04,gold)
+   }
    for(let k of [-1,0,1])N(8.859,.544,7.58+.691*k,.486,.146,.437,blue);
    for(let k of both)N(8.952,.633,7.58+1.136*k,.531,.314,.16,red);
    table(6.99,7.62,.978,1.338,.57);books(6.93,.571,7.327,3);plant(5.34,0,8.75,1.46)
@@ -34910,6 +35013,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
   table(2.828,3.933,.64,.416,.745);
   paper(2.908,.748,3.904);plant(2.656,.749,3.937,.616);chair(2.814,3.579);
   W(2.828,.585,3.711,.537,.129,.042,dark);N(2.828,.586,3.678,.027,.025,.024,gold);
+  P(2.741,1.131,3.939,.006,.008,.201,green);
   for(let i=0;i<7;i++){const a=pi*i*2/7;N(2.741+.042*Math.cos(a),1.228+.042*Math.sin(a),3.94,.03,.031,.014,'#f5b090@cloth')}
   N(2.741,1.221,3.912,.036,.036,.026,gold)
  });
@@ -35012,6 +35116,8 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
  for(let k=0;k<11;k++){
    let v=z+1.42+k*2.36;
    W(x,h-.132,v,width,.214,.142,dark);
+   W(x,h-.239,v,width-.064,.019,.102,wood);
+   for(let i of [-1,1])A(x+i*.721,h-.319,v,.117,.318,.116,wood,0,0,-i*.724);
    for(const i of [-1,1]){
      W(x+i*.789,1.302,v,.122,2.604,.124,wood);
      W(x+i*.789,2.36,v,.19,.117,.232,gold);
@@ -35032,6 +35138,14 @@ function buildHall({B,W,A,N,P,R,shade,glow,palette,wood,gold,red,green,dark,pi,p
    W(l-.094,1.228,z+s*.821,.145,2.455,.082,dark);
    W(l-.125,.274,z+s*.821,.162,.547,.119,wood);
    W(l-.142,2.364,z+s*.821,.147,.136,.164,gold)
+ }
+ for(const q of [6.53,19.9]){
+   A(x+.786,.481,q,.078,.598,1.189,green);
+   for(let i=-6;i<=6;i++)A(x+.721,.48,q+.089*i,.082,.544,.053,'#bc8460@iron');
+   for(let i of [-1,1]){
+    P(x+.75,.43,q+.624*i,.019,.019,.824,gold);
+    N(x+.75,.837,q+.624*i,.047,.028,.047,'#924439@paint')
+   }
  }
  W(l-.079,2.498,z,.179,.126,1.837,dark);
  W(l-.083,.018,z,.173,.036,1.645,gold);
@@ -35433,6 +35547,18 @@ function fitCollection(q){
  const style=(depth+r.plan+Math.floor(rand()*4))%4;
  const y=.747+style*.072+.051*rand();
  decor.bay=[x,z,y,style];decor.type=type;
+ // Three inlay families share a footprint, so they can never displace the puzzle.
+ const inlay=(Math.floor(depth/20)+style)%3;
+ for(let j of [-1,1]){
+  const v=x+j*(half-.069);
+  for(let k of [-1,1]){
+    W(v,.052,z+k*.23,.113,.027,.109,oak);
+    P(v,.059,z+k*.23,.042,.054,.039,brass);
+  }
+  W(v,y-.023,z+.347,.116,.049,.026,edge);
+  for(let h of [-1,1])B(v+.036*h,y-.023,z+.364,.008,.014,.006,brass);
+  for(let k=0;k<3;k++)B(v-j*(.102+k*.039),y-.03,z+.356,.018,.019,.006,k===inlay?brass:maple,null,0,0,.785)
+ }
  const wood=style===2?green:style===1?maple:walnut;
  // Drawers, stretcher rails, side panels, bobbin legs, and a raised edge.
  if(style===0||style===2){
@@ -35484,6 +35610,14 @@ function fitCollection(q){
  hoop(second,y+.001,z-.097,.089,.0034,'#764934@wood',true);
  B(second,y+.004,z+.144,.31,.208,.003,'#f2e6c3',noteCard(r,profile),-pi/2,0,.07);
  P(second+.091,y+.011,z+.181,.021,.022,.01,'#942b28@wax');
+ for(let i=0;i<5;i++){
+    const theta=i*1.25664;
+    T(second+.091+Math.cos(theta)*.01,y+.017,z+.181+Math.sin(theta)*.01,.004,.003,.004,brass);
+ }
+ // Folded corners cast a shadow even in an oblique, nearly level view.
+ surf(second-.151,y+.006,z+.066,6,4,(u,v)=>[.058*u,.011*(1-u)*(1-v),.058*(1-.988*u)*(1-v)],cream);
+ B(second-.056,y+.015,z+.246,.129,.011,.012,edge,null,0,.092);
+ B(second+.017,y+.015,z+.24,.019,.011,.012,brass,null,0,.092);
  const addLight=(x,y,z,level)=>lights.push({point:[x,y,z],size:level,color:'#f6bd80'});
  function candle(xx,zz,h){
     P(xx,base+.023,zz,.08,.094,.045,brass);

@@ -1,0 +1,66 @@
+{
+  "source": "f05dce2fbce6e2590aaad3d9cd41958b8d5068d432cae277c8d100650e9c91c7",
+  "samples": [
+    {
+      "depth": 2,
+      "room": "June at Midnight",
+      "triangles": 68654,
+      "layer": "Bedroom",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 29,
+      "mean": 89,
+      "prompts": 0,
+      "firstPaintMs": 3700
+    },
+    {
+      "depth": 124,
+      "room": "The Reef",
+      "triangles": 86488,
+      "layer": "Aquarium",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 30,
+      "mean": 82,
+      "prompts": 0,
+      "firstPaintMs": 2746
+    },
+    {
+      "depth": 284,
+      "room": "The Painter\u2019s Hand",
+      "triangles": 50096,
+      "layer": "Studio",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 29,
+      "mean": 75,
+      "prompts": 0,
+      "firstPaintMs": 2009
+    },
+    {
+      "depth": 404,
+      "room": "The Blind Moon",
+      "triangles": 81284,
+      "layer": "Starlight",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 30,
+      "mean": 78,
+      "prompts": 0,
+      "firstPaintMs": 2232
+    },
+    {
+      "depth": 499,
+      "room": "The Way Home",
+      "triangles": 57700,
+      "layer": "Attic",
+      "draw": "NexusGL",
+      "gl": 0,
+      "bins": 29,
+      "mean": 75,
+      "prompts": 0,
+      "firstPaintMs": 2802
+    }
+  ],
+  "errors": []
+}

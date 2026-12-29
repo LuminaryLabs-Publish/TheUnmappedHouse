@@ -1,0 +1,23 @@
+{
+  "source": "be217e9f285ed0fab02e865dac6403ea9574de6ffed28e9aae2fa53f0c6292c4",
+  "external": [],
+  "errors": [],
+  "firstHint": "Something low in the room has a different light.",
+  "requestedDirection": "Walk close to the gap between the lower dresser doors.",
+  "opening": {
+    "buttons": [
+      "sound",
+      "book"
+    ],
+    "entryUI": "",
+    "assisted": false,
+    "choices": 0,
+    "targets": 0,
+    "layer": "Bedroom",
+    "renderer": "NexusGL",
+    "gl": 0,
+    "frame": "1"
+  },
+  "reloaded": true,
+  "offline": true
+}

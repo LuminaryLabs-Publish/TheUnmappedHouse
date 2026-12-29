@@ -39,7 +39,12 @@ window.geometry=async({d,seed})=>{
  }
  if(blocked)err.push("centre line "+blocked);
  if(d<2)window.parts={name:obj.title,assembly:obj.buildRecord};
- let result=[d,id,g.decor.edition,g.decor.type||'home',g.decor.bay||[],g.decor.instances,s.draws.length,s.triangles,Math.round(performance.now()-start),err];
+ if(d>1&&g.decor.type!==interiors.sections[Math.floor(d/20)][5])err.push('mismatched collection');
+ const totals={};for(const draw of s.draws){
+    const k=draw.geometryId.split('-')[0].replace(/cloth[0-9]+/,'surface');
+    totals[k]=(totals[k]||0)+1
+ }
+ let result=[d,id,g.decor.edition,g.decor.type||'home',g.decor.bay||[],g.decor.instances,s.draws.length,s.triangles,Math.round(performance.now()-start),totals,obj.items.map(o=>o.kind),err];
  for(const pane of g.panes){pane.width=1;pane.height=1}
  return result
 }
@@ -59,7 +64,7 @@ with sync_playwright() as p:
      g.reload();g.wait_for_function('!!window.geometry')
  b.close()
 errors=[row for row in rows if row[-1]]
-out={'source':source_hash,'assemblies':parts,'seed':seed,'count':count,'errors':errors,'columns':['depth','roomId','edition','collection','table','detailInstances','draws','triangles','factoryMs','findings'],'rows':rows}
+out={'source':source_hash,'assemblies':parts,'seed':seed,'count':count,'errors':errors,'columns':['depth','roomId','edition','collection','table','detailInstances','draws','triangles','factoryMs','primitives','interactiveItems','findings'],'rows':rows}
 (base/'evidence'/('geometry-'+seed+'.json')).write_text(json.dumps(out))
 print(len(errors),'flagged',max(row[7] for row in rows),'max triangles per independent room')
 assert not errors

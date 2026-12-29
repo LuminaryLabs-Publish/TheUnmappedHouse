@@ -24,10 +24,10 @@ with sync_playwright() as p:
  assert g.locator('#house').get_attribute('data-travel')!='true'
  g.keyboard.press('h');g.wait_for_function("document.querySelector('#line').textContent.length>0")
  report['firstHint']=g.locator('#line').text_content()
- assert 'cabinet' not in report['firstHint'].lower()
+ assert 'dresser' not in report['firstHint'].lower()
  g.keyboard.press('h')
  report['requestedDirection']=g.locator('#line').text_content()
- assert 'cabinet' in report['requestedDirection'].lower()
+ assert 'dresser' in report['requestedDirection'].lower()
  g.keyboard.press('n');g.wait_for_selector('#notes[open]')
  assert g.locator('#assisted').is_visible()
  assert g.locator('#hint').is_visible()
