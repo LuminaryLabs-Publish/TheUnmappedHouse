@@ -70,7 +70,10 @@ for(let j=0;j<n;j++){
  let key=[j%2,p.done[6],p.done[15],p.done[19],Number(p.pip==='with')].join('');
  outcomes.add(key);result.outcomes[key]=(result.outcomes[key]||0)+1;
  for(let d=0;d<20;d++){
-  b.visit(p,d);assert(b.canRecall(p,d),region.places[d].name);assert(b.learn(p,d,2));result.discoveries++
+  b.visit(p,d);
+  if(d===5){p.time|=1;assert(!b.canRecall(p,d));p.time++}
+  if(d===18){assert(!b.canRecall(p,d));assert(b.place(p,'cup','shelf'))}
+  assert(b.canRecall(p,d),region.places[d].name);assert(b.learn(p,d,2));result.discoveries++
  }
  assert.equal(Object.keys(p.found).length,60);
  assert(b.place(p,'lamp','table'));assert(!b.place(p,'bird','table'));assert(!b.place(p,'lamp','door'));b.undo(p);assert.equal(p.decor.lamp,'store');result.placements++;

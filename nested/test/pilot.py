@@ -5,7 +5,19 @@ label=sys.argv[1];reverse='reverse' in sys.argv;w,h=(412,835) if 'small' in sys.
 book=json.loads((base/'factories/region.nexus').read_text())['places']
 trace=dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),order='ACBDE' if reverse else 'ABCDE',browser='Chromium / ANGLE SwiftShader',viewport=[w,h],rooms=[],errors=[],assisted=True)
 with sync_playwright() as pp:
- b=launch(pp);page=get(b,'game.html',None,w,h,True)
+ b=launch(pp)
+ if 'pages' in sys.argv:
+  opts=dict(viewport=dict(width=w,height=h),reduced_motion='reduce')
+  if os.getenv('HTTPS_PROXY'):opts.update(proxy={'server':os.getenv('HTTPS_PROXY')},ignore_https_errors=True)
+  page=b.new_page(**opts)
+  url='https://luminarylabs-publish.github.io/TheUnmappedHouse/?story='+trace['source'][:16]
+  data=page.goto(url,timeout=90000)
+  trace['served']=hashlib.sha256(data.body()).hexdigest();trace['url']=url
+  assert data.status==200 and trace['source']==trace['served']
+  page.wait_for_selector('#house[data-room]',timeout=90000)
+ else:
+  copy=base/'qa'/(label+'-copy.html');copy.write_bytes((base/'game.html').read_bytes())
+  page=get(b,copy,None,w,h,True)
  page.on('pageerror',lambda e:trace['errors'].append(str(e)))
  page.on('console',lambda m:trace['errors'].append(m.text) if m.type=='error' else None)
  def run(js,*a):return page.evaluate(js,*a)
@@ -60,4 +72,5 @@ with sync_playwright() as pp:
  finally:
   print('end',run('[house.dataset.depth,line.textContent,verbs.innerText]'),trace['errors'])
   (base/'evidence'/('bedside-'+label+'.json')).write_text(json.dumps(trace,indent=1));b.close()
+if 'pages' not in sys.argv:copy.unlink()
 assert not trace['errors']

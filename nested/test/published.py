@@ -28,5 +28,5 @@ with sync_playwright() as p:
   report['observations'].append(s);print(s,flush=True)
   if i<2:report[str(i)]=g.evaluate(solve,i)
  assert not report['errors']
- (base/'evidence/live.json').write_text(json.dumps(report,indent=2))
+ (base/'evidence/bedside-live.json').write_text(json.dumps(report,indent=2))
  b.close()

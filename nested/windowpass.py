@@ -15,14 +15,14 @@ def install(s,read):
  once('const roomCoatings={','const roomCoatings={rainWindow:[.28,.02,.02,4],')
  once('...bespoke.display,','...bespoke.display,panes:t.sky.planes,')
  once('nest:g.nest,portalIndex: g.portalIndex','panes:g.panes,nest:g.nest,portalIndex: g.portalIndex')
- once('silver nestFrame westLights westFeet','silver nestFrame westLights westFeet outside')
+ once('silver nestFrame westLights westFeet','silver nestFrame westLights westFeet outside bedWeather')
  once('function wr(A) {','function wr(A) {\n  let exterior;')
  once('(A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, null));','''exterior=outsideTexture(A,n.nest&&n.panes!==n.nest.panes?[n.panes,n.nest.panes]:[n.panes]);
     const oldSky=exterior;
     h.push(()=>A.deleteTexture(oldSky));
     (A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, null));''')
  once('A.uniform4fv(w.feet, n.feet),','''A.uniform4fv(w.feet, n.feet),
-        A.activeTexture(A.TEXTURE3),A.bindTexture(A.TEXTURE_2D_ARRAY,exterior),A.uniform1i(w.outside,3),''')
+        A.activeTexture(A.TEXTURE3),A.bindTexture(A.TEXTURE_2D_ARRAY,exterior),A.uniform1i(w.outside,3),A.uniform1f(w.bedWeather,n.journal?n.journal.time%4:0),''')
  once('flat out vec4 layer;', 'flat out vec4 layer;\nflat out vec3 paneU,paneV;')
  once('st=uv;tint=finish;layer=coating;', '''st=uv;tint=finish;layer=coating;
  paneU=vec3(0.);paneV=vec3(0.);
@@ -54,5 +54,5 @@ uniform sampler2D image;
     A.uniform3f(reflected.eye,ex,ey,rz);
     A.uniform3f(reflected.nestFrame,n.nest?nestScale:0,nestY,nestZ);
     A.activeTexture(A.TEXTURE3);A.bindTexture(A.TEXTURE_2D_ARRAY,exterior);
-    A.uniform1i(reflected.outside,3);''')
+    A.uniform1i(reflected.outside,3);A.uniform1f(reflected.bedWeather,n.journal?n.journal.time%4:0);''')
  return s

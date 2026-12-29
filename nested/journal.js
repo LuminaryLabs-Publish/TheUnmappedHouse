@@ -1,5 +1,12 @@
  // Shared field controls. A pin can only be used in reach. Seated mode
  // offers the same operations from the notebook, through the same reducer.
+ let downAt;
+ stage.addEventListener('pointerdown',event=>{downAt=[event.clientX,event.clientY]},{capture:true});
+ stage.addEventListener('click',event=>{
+  if(event.detail&&event.target.closest('.pin,#touchField')&&downAt&&Math.hypot(event.clientX-downAt[0],event.clientY-downAt[1])>9){
+   event.preventDefault();event.stopImmediatePropagation()
+  }
+ },{capture:true});
  const region=()=>!!w.country&&!w.returned&&w.depth<20;
  let fieldMessage='',focusedField=null,reportTimeout=0,lastField=0;
  const notice=(msg,hold=9800)=>{
@@ -73,7 +80,8 @@
    put('other',p.done[d]!==undefined?'Look again':p.actions[d]?'Finish the crossing':'Look across',g.points[3],completeScene);
    if([4,5,8,16].includes(d))put('friend',d===4?'Pip':d===5?'Mina':d===8?'Senn':'Ione',g.points[5],talk);
   }
-  for(let k=0;k<2;k++)put('side'+k,t.stations[k+1],d<2?(d?[[1.39,.94,10.15],[11.57,1,1.65]]:[[1.14,.91,10.13],[1.41,.94,10.18]])[k]:g.points[k+1],()=>aside(k));
+  for(let k=0;k<2;k++)put('side'+k,t.stations[k+1],d<2?(d?[[1.39,.94,10.15],[11.57,1,1.65]]:[[-.47,1.14,10.21],[1.41,.94,10.18]])[k]:g.points[k+1],()=>aside(k));
+  if(d===5&&p.visits[5]>1&&p.time%2&&p.done[5]!==undefined)put('weather','Listen for rain',g.points[2],()=>notice('The garden is dry. Rest until rain at dusk in the notebook.'));
   if(Bedside.canRecall(p,d))put('echo','Listen again',d<2?[2.54,.6,2.94]:g.points[2].map((x,i)=>i===0?x-.58:x),recall);
   return items
  }
@@ -95,6 +103,7 @@
  pointer.hidden=true;pointer.onclick=()=>focusedField?.click();
  function fieldFrame(g){
   const c=storyCamera(g.pose);
+  if(notes.open||crossing||busy){pointer.hidden=true;return}
   if(room.countrySite&&!inactive()&&Date.now()-lastField>1400){
    lastField=Date.now();
    if(w.fieldPose?.x!==c.x||w.fieldPose?.z!==c.z||w.fieldPose?.yaw!==c.yaw){w.fieldPose={depth:w.depth,x:c.x,z:c.z,pitch:c.pitch,yaw:c.yaw,fov:c.fov};persist()}
@@ -115,11 +124,13 @@
  }
  function investigate(){
   const p=w.country,d=w.depth,t=bedside.places[d],k=Bedside.craft[d];
-  if(p.done[d]!==undefined)return notice(t.reward);
+  if(p.done[d]!==undefined)return notice(t.reward+(d===6?(p.done[6]?' The new felt has stopped the draught.':' I recognise my blanket.'):d===10?(p.done[10]?' The baby is still asleep.':' Senn has left a ticket for me.'):d===13?(p.done[13]?' The awake prints are lit.':' The sleeping trail is warm.'):''));
+
   if(p.actions[d])return notice('The way holds. Cross to the other table.');
   p.actions['seen'+d]=1;paint();
   if(k&&!Bedside.ready(p,k)){
    const [a,b,c]=bedside.tools[k];
+   if(!Bedside.ready(p,k+'-a')||!Bedside.ready(p,k+'-b'))return notice('A piece is missing. Recover it in the pencil case.');
    promptField(a+' and '+b.toLowerCase()+'. They look as if they might fit.',[
     ['Make '+c.toLowerCase(),()=>{if(Bedside.combine(p,k)){persist();investigate()}else notice('Check Lost and found in the notebook.')},'craft']]);return
   }
@@ -134,11 +145,13 @@
  }
  function completeScene(){
   const p=w.country,d=w.depth,t=bedside.places[d];
-  if(p.done[d]!==undefined)return notice(t.reward);
+  if(p.done[d]!==undefined)return notice(t.reward+(d===6?(p.done[6]?' The new felt has stopped the draught.':' I recognise my blanket.'):d===10?(p.done[10]?' The baby is still asleep.':' Senn has left a ticket for me.'):d===13?(p.done[13]?' The awake prints are lit.':' The sleeping trail is warm.'):''));
+
   if(!p.actions[d])return notice('I need to look at the '+t.stations[0]+' first.');
   const decide=i=>{
    if(!Bedside.seal(p,d,i))return;
-   if(d===4&&p.pip==='wild'&&i)p.pip='with';
+   if(d===4&&p.pip==='wild')p.pip=i?'with':'perch';
+   if(d===19)w.facts.thread=i?'right':'left';
    changed(t.reward+' Look for the little light in the middle of the room.')
   };
   if(d===10)return promptField('The last tram is coming. Upstairs a sleeper stirs.',[['Leave light for the tram',()=>decide(0),'tram'],['Draw the shade',()=>decide(1),'sleeper']]);
@@ -159,7 +172,9 @@
   let i=(room.grid?.pattern||0)+d+k;
   const answer=()=>{
    if(!Bedside.learn(p,d,k))return;
-   if(d===0&&k===0){Bedside.visit(p,2);p.visits[2]--}
+   if(k===1&&d===10)p.favors.tramTicket='answered';
+   if(k===0&&d===17)p.favors.garden='repaired';
+   if(d===0&&k===0){for(let part of ['rain-a','rain-b'])if(!p.pack[part])p.pack[part]='case'}
    changed(q[3])
   };
   let opts=[[q[1],answer,'match'],[q[2],()=>notice('Try the other way. '+q[0],0),'miss']];
@@ -168,8 +183,18 @@
  }
  function recall(){
   const p=w.country,d=w.depth;if(!Bedside.canRecall(p,d))return;
+  if(!Bedside.side(p,d,2)){
+   if(d===8||d===1||d===17){
+    const tool=p.pip==='with'?'Send Pip':d===17?'Hook the rain chain':d===8?'Tilt a mirror':'Tap the cup';
+    return promptField(bedside.places[d].echo,[[tool,()=>finishRecall(p,d),'listen']])
+   }
+  }
+  finishRecall(p,d)
+ }
+ function finishRecall(p,d){
   Bedside.learn(p,d,2);
-  changed(Bedside.memories[d]+(d===6?(p.done[6]?' A drawing on the felt shows the boat.':' A sleeper whispers the story to me.'):d===16?(p.done[15]?' Ione reads the next line.':' The seal is still unbroken.'):''))
+  const detail=d===13?(p.done[13]?' In the dream I heard her singing.':' The watcher saw who left the lamp.'):d===10?(p.done[10]?' The last tram waited.':' One window is still lit.'):'';
+  changed(Bedside.memories[d]+detail+(d===6?(p.done[6]?' A drawing on the felt shows the boat.':' A sleeper whispers the story to me.'):d===16?(p.done[15]?' Ione reads the next line.':' The seal is still unbroken.'):''))
  }
 
  function notebook(){
@@ -209,6 +234,9 @@
      const place=bedside.places[j];sentence(mapBox,(p.done[j]!==undefined?'✓ ':'○ ')+place.name+'   ·   '+[0,1,2].filter(k=>Bedside.side(p,j,k)).length+'/3');
      if(j===d||p.done[j]!==undefined)for(let k=0;k<2;k++)sentence(mapBox,(Bedside.side(p,j,k)?'✓ ':'· ')+place.side[k]);
      if(p.done[j]!==undefined&&p.pack[Bedside.needs[j]])sentence(mapBox,Bedside.side(p,j,2)?Bedside.memories[j]:place.echo);
+     if(j===6&&p.done[6]!==undefined)sentence(mapBox,p.done[6]?'Mina lined the cot with felt.':'My blanket is with the sleepers. A spare waits at the fort.');
+     if(j===15&&p.done[15]!==undefined)sentence(mapBox,p.done[15]?'Ione read the letter aloud.':'I left Ione’s letter sealed.');
+     if(j===19&&p.done[19]!==undefined)sentence(mapBox,p.done[19]?'I took the light to school.':'A place is set for Ione.');
      if(p.notes[j])sentence(mapBox,'“'+p.notes[j]+'”')
     }
    }

@@ -18,5 +18,5 @@ with sync_playwright() as p:
  g.wait_for_function('Math.cos(Number(document.querySelector("#world").dataset.yaw))<-.98')
  bedroom=snap("portrait_reverse")
  assert west[0]==bedroom[0] and west[2]==bedroom[2]=='webgl2' and west[3]==bedroom[3]==0 and not errors
- (base/'evidence/touch.json').write_text(json.dumps(dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),touch=True,viewport=[390,844],columns=['eye','yaw','delivery','glError'],inward=west,outward=bedroom,errors=errors),indent=2))
+ (base/'evidence/bedside-touch.json').write_text(json.dumps(dict(source=hashlib.sha256((base/'game.html').read_bytes()).hexdigest(),touch=True,viewport=[390,844],columns=['eye','yaw','delivery','glError'],inward=west,outward=bedroom,errors=errors),indent=2))
  b.close()

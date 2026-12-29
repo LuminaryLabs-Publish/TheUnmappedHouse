@@ -85,11 +85,18 @@ async function houseBoot(){
  }
  $('world').addEventListener('webglcontextrestored',()=>pass=null);
  const eye=()=>seamSpec.eye;
+ function through(c){
+  const a=portalMap(c,eye());
+  if(!region()||Bedside.next(w.depth)!==0)return a;
+  const dest=housePose(homePlan.spawn),u=a.z-seamSpec.arrivalZ;
+  return {...a,x:dest.x+a.x*Math.cos(dest.yaw)-u*Math.sin(dest.yaw),
+   z:dest.z+a.x*Math.sin(dest.yaw)+u*Math.cos(dest.yaw),yaw:a.yaw+dest.yaw,pitch:a.pitch+dest.pitch}
+ }
  function showPortal(gl,cam,projection,time){
   if(first())return;
   if(inWest()){cam=dormerPose(cam);projection=smallProjection(projection)}
   if(!gl||!live||!available()||cam.z<=2.1)return;
-  const dest=portalMap(cam,eye());
+  const dest=through(cam);
   const near=cam.z-2.1;
   const width=near>.45?Math.min(960,$('world').width):$('world').width;
   if(nextCanvas.width!==width){nextCanvas.width=width;nextCanvas.height=width*9/16}
@@ -119,6 +126,7 @@ async function houseBoot(){
  };
  let lastSpot=0;
  function checkpoint(c,force=false){
+   if(force&&room?.countrySite&&c&&!busy&&!crossing){w.fieldPose={depth:w.depth,x:c.x,z:c.z,yaw:c.yaw,pitch:c.pitch,fov:c.fov};persist();return}
    if(!suite||!c||busy||crossing||w.returned)return;
    if(!force&&performance.now()-lastSpot<660)return;
    lastSpot=performance.now();
@@ -168,7 +176,7 @@ async function houseBoot(){
    w.state=enter?suite.westState:suite.outerState;
    Object.assign(suite.controller.home,enter?smallPose(room.home):room.home);
    updateLabel();hints=0;caption.textContent='';
-   if(!enter&&region())Bedside.visit(w.country,0);
+   if(!enter&&region())Bedside.visit(w.country,0);fieldMessage='';
    sound.room(room);paint();
    sound.event('pass',enter?[0,.8,7.6]:[0,.24,2.1]);
  }
@@ -191,7 +199,7 @@ async function houseBoot(){
    suite={base:baseDepth,parent,child,controller,outerState,westState,visited:room===child||!!savedWest};
    stage.dataset.layout='shared';stage.dataset.zone='Bedroom';stage.dataset.scale=room===child?nestScale.toFixed(3):'1.000';
    stage.dataset.travel='false';
-   const resumed=recoverSpot(w.pose);
+   const resumed=room.landing||recoverSpot(w.pose);delete room.landing;
    if(resumed){
     controller.landing=resumed;stage.dataset.zone=zoneAt(resumed);
     stage.dataset.scale=roomFloor(resumed.x,resumed.z).scale.toFixed(4)
@@ -446,7 +454,8 @@ async function houseBoot(){
    stage.dataset.depth=w.depth;
    if(!room.countrySite&&w.state.phase===0&&!first()&&id!==1){
      const d=w.depth%500;
-     line((d%100===0?fragments[Math.floor(d/100)-1]+' ':d%20===0?current().section+' · ':'')+w.state.line)
+     if(d===20&&w.country?.done?.[19]!==undefined)line(w.country.done[19]?'My lamp casts two shadows in the school corridor.':'The smell of Ione’s tea follows me to school.');
+     else line((d%100===0?fragments[Math.floor(d/100)-1]+' ':d%20===0?current().section+' · ':'')+w.state.line)
    }
    if(suite)updateLabel();else document.querySelector('.walk span').textContent=w.keys.toUpperCase()+' to walk · Drag to look';
   }catch(err){console.error(err);line('The room could not load. Reload to recover the last checkpoint.');$('lens').style.opacity=1}
@@ -503,7 +512,7 @@ async function houseBoot(){
   Object.defineProperties(room,{
    track:{value:(cam,dx,dz)=>{
     if(!available())return false;
-    if(Math.abs(cam.x)<.7&&cam.z>=2.09&&cam.z<3.11){
+    if(Math.abs(cam.x)<.7&&cam.z>=2.09&&cam.z<3.11&&(cam.z<2.32||dz<0||Math.abs(dx)<.0001)){
       const q=threshold(cam.x,cam.z,eye()),limit=.32-seamSpec.collisionRadius*q.scale;
       const clearance=.69;
       cam.x=Dr(cam.x+dx,-Math.max(clearance,Math.abs(cam.x)),Math.max(clearance,Math.abs(cam.x)));
@@ -514,7 +523,7 @@ async function houseBoot(){
     return false
    }},
    approach:{value:cam=>{
-    if(room.countrySite&&cam.z<1.9)cam.y=1+Bedside.height(w.country,w.depth,cam.x,cam.z);
+    if(room.countrySite&&(!available()||cam.z<1.9))cam.y=1+Bedside.height(w.country,w.depth,cam.x,cam.z);
     if(!available()||inactive()||crossing)return;
     const q=threshold(cam.x,cam.z,eye());
     if(q.t>0||room.speed<1){
@@ -560,7 +569,7 @@ async function houseBoot(){
      })
     }
     const c=walked?storyCamera(renderer.pose()):{x:0,y:eye(),z:2.1,yaw:0,pitch:0,fov:55};
-    landing=portalMap({...c,z:2.1},eye());
+    landing=through({...c,z:2.1});
     sound.event('pass',[0,eye(),2.1]);
     w.memo=[...w.memo,room.title+' · '+current().exit].slice(-8);
     if(w.depth%500===499)w.returned=true;
@@ -568,7 +577,7 @@ async function houseBoot(){
     let message='';
     if(region()){
       if(target===0){
-       message=Bedside.returning(w.country,w.depth);cache=null;landing=null;
+       message=Bedside.returning(w.country,w.depth);cache=null;
        w.country.resume=0
       }
       Bedside.visit(w.country,target)
@@ -655,7 +664,7 @@ async function houseBoot(){
  $('travel').onsubmit=async ev=>{ev.preventDefault();const name=$('seed').value.trim();if(!name||!confirm('Replace the current map and start at the bedroom?'))return;w={...w,seed:name,west:null,tea:0,pose:null,returned:false,depth:0,state:null,facts:{},memo:[]};if(w.country){w.country=Bedside.stock();Bedside.visit(w.country,0);lookPrefs=w.country.look;w.fieldPose=null}cycle=-1;cache=null;notes.close();$('staff').hidden=true;await load()};
  window.addEventListener('keydown',ev=>{
   if(ev.repeat||ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.matches('input,select,textarea'))return;
-  if(ev.code==='KeyF'&&focusedField&&!inactive()&&moveSet!=='esdf'){focusedField.click();return}
+  if((ev.code==='KeyF'&&moveSet!=='esdf'||ev.code==='Enter'&&ev.target===document.body)&&focusedField&&!inactive()){focusedField.click();return}
   if(ev.code==='KeyG'&&w.assisted&&!notes.open){assist();return}
   if(ev.code==='KeyT'&&suite&&!inactive()){turnButton.click();return}
   if(ev.code==='KeyN')notes.open?notes.close():$('book').click();

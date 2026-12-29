@@ -76,7 +76,11 @@ const Bedside=(()=>{
   p.done[d]=i;
   if(!craft[d])take(p,places[d].gift);
   else if(!p.pack[craft[d]]){visit(p,d);combine(p,craft[d])}
-  if(d===6&&!i)p.favors.Mina='lent';
+  if(d===6)p.favors.Mina=i?'felt':'lent';
+  if(d===6&&!i)p.favors.blanket='cot';
+  if(d===12&&p.favors.blanket==='cot')p.favors.blanket='spare';
+  if(d===13)p.favors.trail=i?'watcher':'sleeper';
+  if(d===19)p.favors.light=i?'school':'tea';
   if(d===15)p.favors.Ione=i?'read':'sealed';
   if(d===10)p.favors.Senn=i?'sleep':'tram';
   p.time++;return true
@@ -100,7 +104,11 @@ const Bedside=(()=>{
   if(k===2)p.time++;
   return true
  }
- function canRecall(p,d){return p.visits[d]>1&&p.done[d]!==undefined&&ready(p,needs[d])}
+ function canRecall(p,d){
+  const prior=p.visits[d]>1&&p.done[d]!==undefined;
+  return prior&&ready(p,needs[d])&&
+   (d!==5||p.time%2===0)&&(d!==17||side(p,d,0))&&(d!==18||p.decor.cup&&p.decor.cup!=='store')
+ }
  function place(p,k,where){
   if(!['cup','lamp','boat','bird'].includes(k)||!['table','alcove','shelf','store'].includes(where))return false;
   if(where!=='store'&&Object.values(p.decor).includes(where))return false;
@@ -110,11 +118,13 @@ const Bedside=(()=>{
  function layout(d,seed){
   let h=103+d;for(let s of seed)h=Math.imul(h^s.charCodeAt(),16777619)>>>0;
   let sign=(h&1)?1:-1,span=5.4+d%3*.68,back=-3.96-(d%4)*.72;
-  return {span,back,sign,high:3.8+d%4*.59,pattern:h%3,points:[[sign*2.65,.93,3.82],[-sign*(span-1.5),.92,5.35],[sign*(span-1.5),.92,back+1.6],[-sign*2.54,.94,back+1.5],[0,.91,2.1],[-sign*2.62,1.2,3.6]]}
+  return {span,back,sign,high:3.8+d%4*.59,pattern:h%3,points:[[sign*(2.38+.19*(d%4)),.93,3.54+(d%3)*.31],[-sign*(span-1.5),.92,5.35],[sign*(span-1.5),.92,back+1.6],[-sign*2.54,.94,back+1.5],[0,.91,2.1],[-sign*2.62,1.2,3.6]]}
  }
  function walk(g,x,z,p,d){
-  if(Math.abs(x)>g.span-.34||z>7.09||z<g.back+.42)return false;
-  if(Math.abs(x)<.78&&z<2.27&&z>.94)return false;
+  if(Math.abs(x)>g.span-1.151||z>7.09||z<g.back+.42)return false;
+  if(Math.abs(x)<.792&&z<2.27&&z>1.292)return false;
+  if(Math.abs(x)>1.071&&Math.abs(z+.16)<.278)return false;
+  if([4,5,8,16].includes(d)&&Math.hypot(x-g.points[5][0],z-g.points[5][2])<.543)return false;
   if(g.points.slice(0,4).some(([a,,b])=>Math.abs(x-a)<.99&&Math.abs(z-b)<.61))return false;
   if([4,5,10,12,17].includes(d)&&z>-.72&&z<.39){
     if(!p.actions[d]&&p.done[d]===undefined)return false;

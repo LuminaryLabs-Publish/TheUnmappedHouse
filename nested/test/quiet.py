@@ -15,7 +15,7 @@ with sync_playwright() as p:
  g.wait_for_selector('#world[data-decor][data-frame]')
  assert not g.locator('#pass').count()
  initial=g.evaluate("""()=>{const c=document.querySelector('#world'),gl=c.getContext('webgl2');gl.finish();
- return {buttons:[...document.querySelectorAll('header button')].map(b=>b.id),entryUI:document.querySelector('#line').textContent,assisted:document.querySelector('#assisted').checked,choices:document.querySelectorAll('#verbs button').length,targets:document.querySelector('#targets').childElementCount,layer:c.dataset.decor,renderer:c.dataset.renderer,gl:gl.getError(),frame:c.dataset.frame}}""")
+ return {buttons:[...document.querySelectorAll('header button')].map(b=>b.id),entryUI:document.querySelector('#line').textContent,assisted:document.querySelector('#assisted').checked,choices:document.querySelectorAll('#verbs button').length,targets:document.querySelectorAll('#targets button:not([hidden])').length,layer:c.dataset.decor,renderer:c.dataset.renderer,gl:gl.getError(),frame:c.dataset.frame}}""")
  assert not any(initial[k] for k in ['entryUI','assisted','choices','targets','gl'])
  assert initial['renderer']=='NexusGL' and set(initial['buttons'])=={'book','sound'}
  assert not g.locator('#hint').is_visible() and not g.locator('#number').is_visible()
@@ -37,5 +37,5 @@ with sync_playwright() as p:
  assert not report['errors'] and not report['external']
  report.update(opening=initial,reloaded=True,offline=True)
  print(report)
- (base/'evidence/quiet.json').write_text(json.dumps(report,indent=2))
+ (base/'evidence/bedside-quiet.json').write_text(json.dumps(report,indent=2))
  b.close()

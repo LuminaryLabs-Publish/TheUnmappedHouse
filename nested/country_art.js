@@ -40,6 +40,10 @@ function buildKeepsakes(r,m,palette,group,display){
     for(let i=0;i<8;i++)N(2.62+.017*i,.874,2.852+i*.018,.044,.022,.089,I,.25);
     R(2.958,1.006,1.444,.064,.008,G,pi/2)
   });
+  for(let state of [0,1])show(()=>p.done[6]===state,()=>{
+   for(let k=0;k<14;k++)B(1.85+.101*k,.866,2.665,.074,.019,.074,state?J:I,null,0,.785);
+   if(!state)B(2.445,.867,2.417,.338,.017,.29,T,palette.rug)
+  });
   show(()=>p.home.includes(1),()=>{P(11.98,.917,1.83,.084,.084,.222,T);for(let i of [.82,1.03])P(11.98,i,1.83,.106,.106,.032,W)});
   show(()=>p.home.includes(2),()=>R(11.61,.819,1.859,.11,.007,J,pi/2));
   show(()=>p.home.includes(3),()=>{B(7.17,.044,6.497,1.26,.033,.74,T,palette.rug);lamp(12.58,.643,11.49)});
@@ -106,12 +110,12 @@ function buildCountry(r,m,palette,group,surface,lights,display){
    beam(x+j*w,.5*h,z,.184,h,.244,walnut);
    for(let y of [.12,h-.09])beam(x+j*w,y,z,.257,.146,.316);
   }
-  for(let j=0;j<16;j++){
-    let a=(j+.5)*pi/16;
-    beam(x+w*Math.cos(a),h+w*Math.sin(a),z,.201*w,.117,.242,j%4===1?gold:oak,a-pi/2)
+  for(let j=0;j<craftPlan.spokes;j++){
+    let a=(j+.5)*pi/craftPlan.spokes;
+    beam(x+w*Math.cos(a),h+w*Math.sin(a),z,3.2*w/craftPlan.spokes,.117,.242,j%4===1?gold:oak,a-pi/2)
   }
  }
- display.models=[];display.decor={instances:0};display.sites={probe:g.points[0],answers:g.points.slice(0,3),compare:g.points[1],final:g.points[4]};
+ display.models=[];display.decor={section:0,edition:'Bedside',type:t.shape,instances:0};display.sites={probe:g.points[0],answers:g.points.slice(0,3),compare:g.points[1],final:g.points[4]};
  model('room • '+t.name,()=>{
   const len=7.44-F,cz=F+len/2;
   B(0,-.08,cz,L*2,.16,len,'#8d5441@floorboard',palette.wood);
@@ -133,15 +137,21 @@ function buildCountry(r,m,palette,group,surface,lights,display){
   }
   for(let i=0;i<4;i++)beam(0,H-.17,F+1.12+i*3.14,2*L,.25,.24,walnut);
   for(let i=0;i<33;i++)beam(-L+i*(2*L/33),.002,cz,.008,.005,len,walnut);
-  B(0,.015,4.28,4.163,.027,5.317,'#b38564@cloth',palette.rug);
-  for(let j of both)B(j*2.06,.032,4.28,.023,.006,5.22,gold);
+  const pathWidth=[3.04,4.64,2.37,3.87,4.146][d%5];
+  B(0,.015,4.28,pathWidth,.027,5.317,d%3===1?linen:d%3===2?tint:'#b38564@cloth',palette.rug);
+  for(let j of both)B(j*(pathWidth/2-.03),.032,4.28,.023,.006,5.22,gold);
   for(let i of both)windowBay(i*L*.48,F+.144,L*.58,Math.min(H-1.14,3.29));
-  arch(0,F+.26,1.06,1.92);arch(0,-.19,1.37,2.1);
+  if(d%3===0)arch(0,F+.26,1.06,1.92);
+  if([4,5,10,12,17].includes(d))arch(0,-.19,1.37,2.1);
+  else if(d%2){
+   for(let j of both){beam(j*1.41,H/2,-.2,.22,H,.221,walnut);beam(j*1.914,H-.767,-.2,1.597,.19,.223,oak,j*.72)}
+   beam(0,H-.42,-.2,4.54,.248,.21,oak)
+  }
   for(let j of both){
     const x=j*(L*.52);
     beam(x,.058,-.16,L*.48,.094,.582);
     for(let i=0;i<9;i++)P(x+(i-4)*.29,.49,-.16,.036,.021,.83,oak);
-    beam(x,.936,-.16,2.79,.1,.128,walnut)
+    beam(x,.936,-.16,2.79,.1,.128,walnut);beam(x,.992,-.16,2.807,.014,craftPlan.rail,gold)
   }
   for(let j of both){
    const x=j*1.7;
@@ -152,19 +162,57 @@ function buildCountry(r,m,palette,group,surface,lights,display){
   for(let j of [0,1,3]){const [x,,z]=g.points[j];lights.push({point:[x-.39,1.49,z],size:67,color:'#ffd497'})}
  });
  model('seam • '+atlas[d].exit,()=>{
-  beam(0,.385,1.8,1.38,.77,.556,walnut);
-  for(let j of both){
-   beam(j*.545,.97,1.788,.279,.51,.614);
-   beam(j*.422,1,2.096,.042,.51,.047,gold)
+  const form=atlas[d].exit;
+  const w=craftPlan.trim;
+  const cloth=form==='folded cuff'||form==='quilt valley'||form==='pillow seam';
+  if(cloth){
+   // Recess the linen return behind the live aperture. Let each cushion
+   // overlap the next at the actual contact, including its rear face.
+   for(let j of both)B(j*.497,.875,1.749,.263,.605,.386,form==='folded cuff'?linen:tint,palette.rug);
+   B(0,.647,1.773,1.168,.166,.443,tint,palette.rug)
   }
-  beam(0,1.284,1.8,1.42,.131,.61,walnut);
-  for(let y of [.76,1.214])beam(0,y,2.089,1.343,.038,.061,gold);
-  for(let k of [-1,1])lamp(k*.528,1.35,1.87,.67);
+  if(form==='brass keyhole'){
+   P(0,.319,1.784,.42,.228,.627,walnut);P(0,.053,1.784,.558,.52,.09,gold);
+   for(let k=0;k<3;k++)R(0,.998,2.021-.11*k,.482,.091,k===1?oak:gold);
+   for(let i=0;i<16;i++){const a=pi*i/8;N(.483*Math.cos(a),.998+.483*Math.sin(a),2.113,.017,.017,.016,walnut)}
+   for(let i of both)beam(.162*i,.596,2.04,.077,.412,.09,gold,i*.288)
+  }else if(form==='open drawer'){
+   for(let k=0;k<2;k++){
+    beam(0,.173+.333*k,1.787,1.4,.322,.57,walnut);
+    beam(0,.186+.333*k,2.074,1.28,.252,.032,oak);
+    for(let j of both)N(j*.39,.18+k*.333,2.126,.053,.05,.049,gold)
+   }
+   for(let j of both)beam(.601*j,.982,1.82,.196,.638,.54,walnut);
+   beam(0,1.341,1.805,1.446,.103,.612,oak);
+   for(let k=0;k<3;k++)book(.13*k-.264,1.402+k*.124,1.829,k%2?teal:tint,.189*k)
+  }else if(form==='folded cuff'){
+   for(let i=0;i<4;i++){
+    const y=.101+i*.184;
+    N(0,y,1.801,.709,.176,.321,i%2?tint:linen);
+    R(0,y,1.801,.222,.009,gold,pi/2)
+   }
+   for(let j of both){
+    N(.579*j,.928,1.822,.167,.324,.278,linen);
+    for(let k=0;k<4;k++)N(.583*j,.781+k*.096,2.083,.023,.024,.021,rose)
+   }
+   N(0,1.298,1.8,.654,.127,.277,tint);
+   for(let j of both){P(j*.394,1.286,2.064,.081,.081,.044,cream,0,pi/2);
+    for(let l of both)N(j*.394+.03*l,1.286,2.087,.01,.01,.007,walnut)}
+  }else{
+   const pillow=form==='pillow seam';
+   for(let i=0;i<3;i++)N(0,.126+.241*i,1.784,.791-i*.037,.201,.349,pillow?linen:i%2?rose:tint);
+   for(let j of both)N(j*.562,.991,1.793,.201,.391,.318,pillow?linen:tint,j*.13);
+   surface(0,1.236,1.794,36,18,(u,v)=>[(u-.5)*1.443,.171*Math.sin(u*pi)+.028*Math.sin(14*v),(.5-v)*.686],pillow?linen:rose,palette.rug);
+   for(let i=0;i<17;i++)N((i-8)*.076,1.27+.151*Math.sin(pi*i/16),2.126,.022,.012,.012,pillow?rose:linen)
+  }
   show(()=>p.done[d]===undefined,()=>{
-   B(0,.989,2.073,.818,.433,.041,tint,palette.rug);
-   for(let j of both)N(j*.076,.978,2.124,.046,.049,.05,gold)
+    B(0,.993,1.932,.758,.493,.029,form==='brass keyhole'?ink:tint,palette.rug);
+    for(let j of both)N(j*.058,1,1.969,w,w,w,gold);
+    for(let k=0;k<=6;k++)B(0,.804+k*.052,1.952,.014,.031,.012,cream)
   });
-  show(()=>p.done[d]!==undefined,()=>{R(0,.98,2.104,.324,.019,wax);glow(0,1.42,1.96,.072)})
+  show(()=>p.done[d]!==undefined,()=>{
+   for(let j of both)glow(j*.367,.967,2.082,.041)
+  })
  });
  if(raised)model('bridge • '+t.shape,()=>{
   const rise=d===4||d===17?.62:d===12?.085:.14;
@@ -274,9 +322,93 @@ function buildCountry(r,m,palette,group,surface,lights,display){
    group(()=>{bench(x,z,k);if(!k)exhibit(x,z)},(mat,b,v)=>{if(z<0&&raised)mat[13]+=height(z)})
   })
  }
+ model('landmark • '+t.name,()=>{
+  // A different ceiling line and focus for each room. High parts sit
+  // above every walking envelope, including the raised rear deck.
+  const h=H-.31,z=F+.557;
+  const cable=(x,base,Z)=>P(x,(base+h)/2,Z,.011,.012,Math.max(.01,h-base),gold);
+  if([2,9,18].includes(d)){
+   for(let i=0;i<23;i++){
+    const x=Math.sin(2.03*i)*(L-1.13),zz=F+1.5+(i*2.723)%(5.6-F),y=H-.54-.83*(i%7)/7;
+    cable(x,y,zz);
+    if(d===2){R(x,y,zz,.124,.014,gold,pi/2);N(x,y-.121,zz,.063,.127,.063,sky)}
+    if(d===9){for(let j of both)N(x+j*.085,y,zz,.109,.06,.05,linen,j*.48);P(x,y,zz,.014,.014,.199,walnut)}
+    if(d===18)P(x,y-.218,zz,.003,.105,.552,'#b5d8e1@glass',0,0,false,6)
+   }
+  }
+  if(d===4||d===5||d===13){
+   for(let j of both)for(let k=0;k<4;k++){
+    const x=j*(1.92+.51*k),zz=1.121+k*1.61;
+    cable(x,2.701,zz);
+    if(d===4)for(let u=0;u<7;u++)R(x,2.463+u*.058,zz,.164+.056*u,.049,u%2?oak:gold,pi/2+Math.cos(u)*.04);
+    if(d===5){
+      P(x,2.732,zz,.076,.076,1.16,j>0?rose:teal,pi/2,0,false,6);
+      P(x-.511,2.732,zz,.083,.083,.17,gold,pi/2);P(x+.671,2.732,zz,0,.071,.19,cream,pi/2)
+    }
+    if(d===13){N(x,2.432,zz,.181,.136,.428,teal);N(x,2.516,zz-.11,.112,.083,.2,ink);N(x,2.543,zz+.22,.167,.105,.196,teal)}
+   }
+  }
+  if(d===3||d===6||d===11||d===12||d===17){
+   for(let j of both)for(let k=0;k<5;k++){
+    const zz=F+1.4+k*2.24;
+    if(d===17||d===12)beam(j*L*.476,H-.842,zz,L*1.019,.168,.241,walnut,-j*.315);
+    else surface(j*L*.52,H-.65,zz,34,23,(u,v)=>[L*.93*(u-.5),-.573*Math.sin(pi*u)+.081*Math.sin(18*v)+.11*Math.sin(k*3+u*5),(.5-v)*2.16],k%2||d===11?linen:tint,d===3?palette.rug:null)
+   }
+  }
+  if(d===7){
+   N(0,2.774,z,.918,.918,.147,'#fff1bb',0,true);
+   N(.32,2.937,z+.115,.758,.754,.166,tint);
+   for(let i=0;i<19;i++){const x=Math.sin(2.43*i)*(L-.72),y=H-1.21+.67*Math.cos(3*i),zz=.74+i*.218;
+    cable(x,y,zz);B(x,y,zz,.109,.109,.043,wax,null,0,0,pi/4,true)}
+  }
+  if(d===8){clock(0,2.116,z,2.4);P(0,1.15,z+.42,.019,.02,1.86,gold);N(0,.486,z+.424,.211,.242,.104,gold)}
+  if(d===10)for(let k=0;k<19;k++){
+   let x=(k-9)*.46,top=.96+.493*Math.sin(k*13)+.821;
+   beam(x,top*.5,F+.339,.405,top,.214,k%2?teal:walnut);
+   for(let i=1;i<4;i++)for(let j of both)B(x+j*.091,top*(.12+i*.21),F+.46,.07,.117,.016,(i+k)%3?wax:sky,null,0,0,0,true)
+  }
+  if(d===14||d===15||d===16||d===19)for(let k=0;k<5;k++){
+   const zz=F+1.018+2.012*k,at=H-.904-.104*(k%3);
+   cable(0,at,zz);
+   if(d===14){for(let i of both){beam(.65*i,at,zz,.067,1,.099,gold);beam(0,at+i*.49,zz,1.31,.059,.095,gold)}}
+   if(d===15){for(let i of both)B(.29*i,at,zz,.61,.081,.583,paper,null,0,0,i*.4)}
+   if(d===16){P(0,at,zz,.217,.089,.232,gold);glow(0,at-.14,zz,.06)}
+   if(d===19){R(0,at,zz,.202,.041,gold);P(0,at-.325,zz,.037,.037,.413,gold);B(.063,at-.481,zz,.164,.088,.052,gold)}
+  }
+ });
+
+ model('consequences',()=>{
+  if(d===10){
+   const z=F+.59;
+   beam(0,.931,z,2.86,.084,.244,walnut);
+   group(()=>{
+    beam(0,1.119,z,.759,.277,.169,rose);
+    for(let i=-2;i<=2;i++)B(i*.139,1.15,z+.098,.093,.121,.014,wax,null,0,0,0,true);
+    for(let i of both)N(.219*i,.989,z+.078,.07,.071,.035,ink)
+   },(a,b,v)=>{a[12]+=p.done[d]===1?-.985:v.still?0:Math.sin(v.time*.84)*.921});
+   show(()=>p.done[d]===1,()=>B(0,1.73,z-.13,2.47,1.18,.064,tint,palette.rug))
+  }
+  if(d===13)for(let j of both)for(let k=0;k<8;k++){
+   const x=j*(1.39+.089*k+.217*(k%2)),z=4.37-.834*k;
+   show(()=>p.done[d]===undefined||p.done[d]===(j>0?1:0),()=>N(x,.045,z,.092,.014,.169,j<0?gold:linen))
+  }
+  if(d===6)for(let j of both)show(()=>p.done[6]===(j>0?1:0),()=>{
+    const [x,,z]=g.points[0];B(x,1.134,z+.137,.68,.019,.184,j>0?teal:rose,palette.rug)
+  });
+  if(d===15||d===16)show(()=>p.done[15]!==undefined,()=>{
+   const [x,,z]=g.points[0];B(x+.42,.84,z+.139,.24,.016,.176,cream,null,0,.274);
+   if(!p.done[15])P(x+.42,.859,z+.139,.033,.033,.021,rose)
+  });
+  if(d===5||d===17)for(let k=-2;k<=2;k++){
+   const x=k*.32,z=F+.534;
+   P(x,.204,z,.081,.134,.32,oak);
+   show(()=>Bedside.side(p,5,2)||Bedside.side(p,17,2),()=>{P(x,.531,z,.008,.008,.39,teal);N(x,.743,z,.062,.067,.063,rose)})
+  }
+  show(()=>Bedside.side(p,d,2),()=>{let [x,,z]=g.points[2];R(x+.417,1.302,z,.083,.019,gold);glow(x+.417,1.308,z,.051)})
+ });
  model('inhabitant',()=>{
   const [x,,z]=g.points[5];
-  if(d===4||p.pip==='with'){
+  if(d===4||p.pip!=='wild'){
    beam(x,.852,z,.48,.049,.33);
    P(x,.43,z,.04,.038,.84,walnut);
    show(()=>d===4||p.pip==='with',()=>bedBird(m,x,.88,z))
@@ -288,6 +420,8 @@ function buildCountry(r,m,palette,group,surface,lights,display){
      N(x+.152*j,.102,z+.082,.122,.09,.23,walnut);
      P(x+.15*j,.254,z,.081,.11,.32,ink);
      P(x+.335*j,.808,z,.108,.135,.453,shift,.389*j);
+     for(let k=0;k<4;k++)N(x+j*(.37+k*.031),.487+Math.abs(k-1.6)*.01,z+.07,.022,.056,.032,'#bb825e@cloth',j*.12);
+     N(x+j*.343,.567,z+.103,.041,.061,.045,'#d9996b@cloth',-j*.26);
      N(x+.421*j,.586,z+.043,.097,.113,.11,'#c68968@cloth')
     }
     P(x,.696,z,.344,.261,.811,shift);
@@ -297,6 +431,14 @@ function buildCountry(r,m,palette,group,surface,lights,display){
     for(let j of both){R(x+.104*j,1.373,z+.282,.087,.011,gold);N(x+.104*j,1.379,z+.263,.025,.031,.024,ink)}
     N(x,1.312,z+.277,.051,.041,.042,'#b96e54@wood');
     N(x,1.203,z+.243,.059,.012,.02,rose);
+    for(let j of both){
+     N(x+j*.174,1.298,z+.207,.063,.026,.021,'#bb6856@cloth');
+     N(x+j*.302,1.335,z,.046,.083,.067,'#b77854@cloth');
+     for(let k=0;k<4;k++)N(x+j*(.051+.068*k),1.546+.041*Math.sin(k*2),z+.195,.074,.082,.081,d===16?linen:walnut)
+    }
+    if(d===8)P(x,1.784,z,.328,.216,.224,teal);
+    if(d===16)B(x,1.732,z,.432,.189,.324,linen);
+    if(d===5)R(x,1.644,z,.237,.044,rose,pi/2);
     R(x,1.064,z,.242,.052,tint,pi/2)
    });
    show(()=>!residentHere(d,p),()=>{beam(x,.45,z,.071,.9,.053);B(x,1,z,.383,.276,.042,paper);R(x,1.07,z+.03,.037,.013,rose)})
@@ -309,7 +451,7 @@ function buildCountry(r,m,palette,group,surface,lights,display){
     case 2:case 9:case 10:case 18:
      for(let k=0;k<5;k++){
       const z=F+1+k*1.81;
-      B(x,H*.51,z,.087,H*.678,1.594,d===18?'#9dbacb':d===9?'#c07f61':'#6a99af',null,0,0,0,true);
+      B(x,H*.51,z,.087,H*.678,1.594,'#dfedff',palette.sky,0,0,0,true);
       for(let m of both)beam(x,H*.52,z+.79*m,.205,H*.81,.107,oak);
       for(let y of [.85,1.98,H-.61])beam(x,y,z,.164,.112,1.68,walnut)
      }break

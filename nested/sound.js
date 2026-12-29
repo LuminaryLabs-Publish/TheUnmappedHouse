@@ -276,11 +276,16 @@ class HouseSound {
       const hall=this.current.id===0&&insideDoor(x,z);
       const fade=hall?.25+.53*ease(1-(nest.lip-z)/2.43):1;
       this.weather.lp.frequency.setTargetAtTime(720+8250*fade,t,.23);
-      this.weather.gain.gain.setTargetAtTime(this.weather.level*fade,t,.23)
+      this.weather.gain.gain.setTargetAtTime(this.weather.level*fade*(this.current.country?.time%2===1?.15:1),t,.23)
     }
     if(this.current.depth%500<interiors.scope){
       if(this.current.id===0&&!this.current.kitchen){
         const dist=Math.hypot(Math.max(0,Math.abs(x)-.41),Math.max(0,z-nest.lip));
+        if(this.current.country&&dist<3.4&&dist>.63&&t>(this.nextCup||0)){
+          this.nextCup=t+19;
+          for(let dt of [0,.32,1.17])this._play('glass',[0,.31,2.03],.082,dt,false,.82);
+          this.caption('A cup taps twice, then once, low by the wall.')
+        }
         if(old&&dist<1.51&&!this.movedDoor&&delta<.73){
           this.movedDoor=true;this._play('hinge',[.55,.42,2.1],.156,0,false,.77);
           this._play('cloth',[-.5,.34,2.1],.24,.24,false,.82);

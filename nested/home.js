@@ -138,6 +138,12 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  });
  model('dresser and joinery',()=>{
     crossingArt(room,mesh,palette,group,surface,lights);
+    if(!mini)for(let j of both){
+      W(.504*j,.427,2.051,.054,.803,.049,dark);
+      group(()=>{glow(.504*j,.33,2.091,craftPlan.wick);hoop(.504*j,.306,2.091,.041,.006,gold)},(m,b,v)=>{
+       if(!v.still)m[13]+=.004*Math.sin(2.35*v.time+j*.4)
+      })
+    }
     fitRoom(room,mesh,palette,group,surface,lights,display);
  });
  model('rain bed',()=>{
@@ -207,6 +213,10 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
  model('kitchen and entry',()=>{az=2.8;
    W(-.614,.45,7.36,.636,.908,2.994,green);W(.831,.45,8.771,3.185,.908,.601,green);
    W(-.614,.934,7.36,.704,.067,3.069);W(.789,.934,8.791,3.411,.068,.684);
+   if(!mini){
+    P(-.475,1.085,7.421,.101,.087,.228,'#76adb4@glass');
+    P(-.475,1.205,7.421,.091,.091,.029,gold)
+   }
    table(1.08,7.38,1.464,.881);cup(.746,.8,7.41);
    if(!mini){
      cup(1.406,.8,7.39);P(1.447,1.009,7.39,.009,.008,.236,gold,-.263);
@@ -325,7 +335,7 @@ function buildHome(room,mesh,palette,group,surface,lights,display){
    }
    cup(7.07,.574,7.951);portrait(8.541,1.739,5.747,.972,.743,3)
  });
- light(1.23,1.33,1.28,62);light(-.398,1.47,3.01,29);lights.push({point:[2.1,2.18,1.038],size:69,color:'#84c7ff'});light(6.95,2.38,7.34);light(4.74,2.36,4.94);light(8.18,1.72,1.38);
+ light(1.23,1.33,1.28,62);light(-.298,.44,2.28,38);lights.push({point:[2.1,2.18,1.038],size:69,color:'#84c7ff'});light(6.95,2.38,7.34);light(4.74,2.36,4.94);light(8.18,1.72,1.38);
  if(mini){
   display.sites={probe:[2.46,.924,2.27],alt:[1.22,1.3,1.23],compare:[2.49,1.08,1.396],answers:[[2.12,1.142,1.419],[2.89,1.142,1.419]],final:[0,1.02,2.188]};
   model('keyhole',()=>group(()=>{

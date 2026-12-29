@@ -38,5 +38,5 @@ for(let j=from;j<from+count;j++){
 }
 assert.equal(keys.size,count);budget.distinctRoomKeys=keys.size;budget.ledger=sha(Array.from(keys).join('\n'));
 if(count===10000)assert(budget.visits.every(n=>n===20));
-write('evidence/'+(count===10000?'seeds':'sample-'+from)+'.json',JSON.stringify(budget,null,2))
+write('evidence/'+(count===10000?'bedside-seeds':'sample-'+from)+'.json',JSON.stringify(budget,null,2))
 

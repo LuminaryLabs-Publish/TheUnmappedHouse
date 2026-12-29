@@ -1,14 +1,14 @@
 {
-  "source": "43c3512146d3cabd81de8140d62e4e2efb13e84590eab073639ce21f5465d70f",
+  "source": "a2eb45633c53bf33e166f43eaaa0247d77a15f860e01638d0009c55c75eb5d49",
   "engine": "0.0.7",
-  "seed": "bedside-1",
+  "seed": "bedside-7",
   "count": 1,
   "rooms": 500,
   "complete": 499,
   "exitPairs": 499,
   "wrong": 143,
-  "restored": 990,
-  "attempts": 3771,
+  "restored": 998,
+  "attempts": 3779,
   "distinctKeys": 500,
   "sections": {
     "The bedside country": 20,
@@ -81,6 +81,6 @@
     ]
   ],
   "coverage": [
-    "e5adf7170aff1dc5c1903dd6933de5956dc8b152a4c1b6647c9899fdefa18211"
+    "50733ac6a4e9c15d5fd64cb36162d1b5bf46bba995a3f426e85e02fcdb28299c"
   ]
 }

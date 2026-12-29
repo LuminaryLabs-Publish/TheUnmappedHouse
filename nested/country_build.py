@@ -14,5 +14,7 @@ def install(s,read):
   }else{''')
  edit(' const inactive=()=>busy',read('journal.js')+'\n const inactive=()=>busy')
  edit('m && (m.nest||C.prepared?.display?.nest) && d.reset()', 'm && (m.nest||C.prepared?.display?.nest||m.field||C.countrySite||e.preview) && d.reset()')
- edit('panes:g.panes,nest:g.nest,portalIndex:', 'panes:g.panes,nest:g.nest,field:!!C.countrySite,portalIndex:')
+ edit('panes:g.panes,nest:g.nest,portalIndex:', 'panes:g.panes,nest:g.nest,field:!!C.countrySite,journal:C.country,portalIndex:')
+ edit('(p("ArrowRight") - p("ArrowLeft")) * m * 1.58','(p("ArrowRight") - p("ArrowLeft")) * m * 1.58 * lookPrefs.gain * (lookPrefs.x?-1:1)')
+ edit('(p("KeyE") - p("KeyQ")) * m','(p("KeyE") - p("KeyQ")) * m * lookPrefs.gain * (lookPrefs.y?-1:1)')
  return s

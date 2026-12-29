@@ -1,0 +1,260 @@
+{
+ "candidate": "a2eb45633c53bf33e166f43eaaa0247d77a15f860e01638d0009c55c75eb5d49",
+ "passNumber": 7,
+ "atlas": "f1404bac5a0f25394094117a7fdbdcfd82cf1f3539843e4c5d3a2b827fe99cbc",
+ "rooms": 500,
+ "unlocked": 499,
+ "wrongRecovered": 143,
+ "stateRoundTrips": 998,
+ "seed": "bedside-7",
+ "regional": {
+  "source": "a2eb45633c53bf33e166f43eaaa0247d77a15f860e01638d0009c55c75eb5d49",
+  "distinctSeeds": 64,
+  "scope": "Regional state machine and geometry, deterministic route checks independent of WebGL",
+  "routes": 64,
+  "returns": 320,
+  "discoveries": 3840,
+  "restores": 896,
+  "failuresRecovered": 896,
+  "layouts": 1152,
+  "portals": 1152,
+  "placements": 64,
+  "orders": [
+   32,
+   32
+  ],
+  "outcomes": {
+   "10000": 2,
+   "10001": 2,
+   "10010": 2,
+   "10011": 2,
+   "10100": 2,
+   "10101": 2,
+   "10110": 2,
+   "10111": 2,
+   "11000": 2,
+   "11001": 2,
+   "11010": 2,
+   "11011": 2,
+   "11100": 2,
+   "11101": 2,
+   "11110": 2,
+   "11111": 2,
+   "00000": 2,
+   "01000": 2,
+   "00100": 2,
+   "01100": 2,
+   "00010": 2,
+   "01010": 2,
+   "00110": 2,
+   "01110": 2,
+   "00001": 2,
+   "01001": 2,
+   "00101": 2,
+   "01101": 2,
+   "00011": 2,
+   "01011": 2,
+   "00111": 2,
+   "01111": 2
+  },
+  "crossings": 320
+ },
+ "scaleSamples": 10001,
+ "reversals": 480,
+ "restoredPoses": 7,
+ "homes": 14,
+ "walkable": 632,
+ "modelDigest": "3d086669d02e84218a80352fa2214d7f65844a63433ded4a704eda0a98a47d58",
+ "components": {
+  "country.js": "08da1087d6e820c7ebe7a39d4db3d6b422e872d209a91910aa82900b71be7c5c",
+  "country_art.js": "7a44b422077249e9b5dbda53994631af8b28cde0a33b0fa6f946ab9c4f414b5b",
+  "dormer.js": "7cbcf74c70678030f3881dfb4e9aa058c1ca09c6fdd002b84f774600f162f8ea",
+  "factories/bedside.nexus": "4edb22408e6f8fd6fd550c16b6c5f286fb79ea4e74fc688743b82b175f959025",
+  "factories/dormer.nexus": "cc7e522540d440e48e151e3543c30cbc1105ad053d849c011b613748e041c201",
+  "factories/dresser.nexus": "b052f91dbc04a0b2c5dabfcce393d3dc1b9f65ba3b01e82465d766af0aaaa19e",
+  "factories/hallway.nexus": "666a458240db0eb344d4075697cd936550edae4b1438a6099fd091d34c22bb97",
+  "factories/home.nexus": "1ef59580f1285ad002de114890e94e38bd673dd1776e48b47103a4a37f570e57",
+  "factories/inspect.nexus": "b335fc679cd15e8925fcf51edb1e4ceb27ba0685dedd2e912de7f1c02a41fd89",
+  "factories/interior.nexus": "417ee1369515192ab917a422369294805c263cfa8803fa9862580dca65c17b3d",
+  "factories/player.nexus": "ee95d1acd21553f1d7622e82d0073e42499cd5b4229466efa968edc819a9b338",
+  "factories/portal.nexus": "7f0c25c5f2e207d1412453b07d5e5e350e4aff3c42d28f56fbc017dc86b17a78",
+  "factories/rainwindow.nexus": "b1abcd9f218b1962eb3bd1e787f0b44436c4ec3472a92a6389546ef63dcf7d85",
+  "factories/region.nexus": "97942f920901262597dfc0302d4fc3739edf4e80d526fa12e691db85da6063ee",
+  "factories/room.nexus": "1a958256298883107fd76ed5ad1187d10bbb1025333d2a9e83d5776e9218450b",
+  "home.js": "60958c45ebff52760cdd84ac379607db1ea7adbef02939abef86a6f0404d6acf",
+  "objects.js": "615b541c822b47545095b79754fdddc4e44077159e90f4c763b381bdd2376e45",
+  "path.js": "a6d39f9c6acb125845cd13c414e893242afdc345d3cfafa209ecda058b2e4fc6"
+ },
+ "geometry": {
+  "rows": [
+   {
+    "id": 2,
+    "name": "June at Midnight",
+    "parts": 505,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 29,
+    "signature": "81cefeb826c3dbe49745321c5b0530864e261aff056c1625985fb5e5060d7fd5"
+   },
+   {
+    "id": 3,
+    "name": "The Second Pillow",
+    "parts": 428,
+    "lights": 6,
+    "surfaces": 26,
+    "motions": 13,
+    "signature": "66049989fef2d0a35bd7caef054ac4f4077582aaf253c7a71fa330f8fd725b2d"
+   },
+   {
+    "id": 4,
+    "name": "Sparrow Nest",
+    "parts": 570,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 15,
+    "signature": "fabf72fa3fb0a41ae30fd8c9026b5b9b38a4a8e757bc7d6cc32532e7c44ec79e"
+   },
+   {
+    "id": 5,
+    "name": "Red Eiderdown",
+    "parts": 1040,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 21,
+    "signature": "1a5db0d7bf3a3aabb0342811dc9f7f64bc3c98a8ee4024d089ac5d94d19b2f30"
+   },
+   {
+    "id": 6,
+    "name": "The Borrowed Bed",
+    "parts": 417,
+    "lights": 6,
+    "surfaces": 26,
+    "motions": 15,
+    "signature": "0897948d4611fe7bc2563129eb0eb2653d488a178930097f577ba6a958c0dfb8"
+   },
+   {
+    "id": 7,
+    "name": "Moon Quilt",
+    "parts": 415,
+    "lights": 6,
+    "surfaces": 15,
+    "motions": 13,
+    "signature": "fa19352c8eb52709963c3a1cf194b2e381d8ced98e40fb7711aec87a87c5d58d"
+   },
+   {
+    "id": 8,
+    "name": "Eight O\u2019Clock",
+    "parts": 859,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 15,
+    "signature": "0d2f467e17289e7bee33f13a1675284451a35f22862c50191ea830e83f5fadf5"
+   },
+   {
+    "id": 9,
+    "name": "The Fever Room",
+    "parts": 544,
+    "lights": 6,
+    "surfaces": 5,
+    "motions": 13,
+    "signature": "4bef8dfebe95ad7e70cac5f938b8691f84afa31700e3266a1192a34e66389f45"
+   },
+   {
+    "id": 10,
+    "name": "Window Seat",
+    "parts": 639,
+    "lights": 6,
+    "surfaces": 5,
+    "motions": 16,
+    "signature": "bbb9e9b544d3bbedf0839d694cf97b236c640169b258c7f046c7a5d7cfb232b4"
+   },
+   {
+    "id": 11,
+    "name": "The Linen Sky",
+    "parts": 383,
+    "lights": 6,
+    "surfaces": 25,
+    "motions": 13,
+    "signature": "33ee75f0721ed072aa63c008b1c57a968a9553373e8a55d9c1286410c6915892"
+   },
+   {
+    "id": 12,
+    "name": "Last Sleepover",
+    "parts": 484,
+    "lights": 6,
+    "surfaces": 17,
+    "motions": 14,
+    "signature": "f58c3f443b0c7228fa1eed757b018efbbba1fbf5bbb329e7ebb1e544ed2e8d6c"
+   },
+   {
+    "id": 13,
+    "name": "Green Slippers",
+    "parts": 902,
+    "lights": 6,
+    "surfaces": 5,
+    "motions": 29,
+    "signature": "20cd0d5d6bd8ee3a540aae5eff536afe33c15ccbced2cb38eae598429447ba9c"
+   },
+   {
+    "id": 14,
+    "name": "The Narrow Landing",
+    "parts": 637,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 13,
+    "signature": "7830def891bc46ed54ed1a8bf44db3811dd2ed048b331b5ff4420aad38af2ff2"
+   },
+   {
+    "id": 15,
+    "name": "A Stranger\u2019s Diary",
+    "parts": 661,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 14,
+    "signature": "736857ca2385574e7b2e62194c7aa40999896f05f3e895ee5711fd79b1aa2988"
+   },
+   {
+    "id": 16,
+    "name": "Night Nurse",
+    "parts": 706,
+    "lights": 6,
+    "surfaces": 6,
+    "motions": 16,
+    "signature": "8e11c57c299c286867514152780ad9c6e31837ffd4ed4d871ac448e842f6f305"
+   },
+   {
+    "id": 17,
+    "name": "Under the Eaves",
+    "parts": 504,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 19,
+    "signature": "2019389d3f696782adf30441d54ec4ca94c6ee050cee1234d45a109c7bceea98"
+   },
+   {
+    "id": 18,
+    "name": "Two Winters",
+    "parts": 500,
+    "lights": 6,
+    "surfaces": 4,
+    "motions": 29,
+    "signature": "a7672d6e7b1c923b932a0ee8097275a31a92fd8d05395b7c24e1e88087be7b57"
+   },
+   {
+    "id": 19,
+    "name": "The Spare Key",
+    "parts": 655,
+    "lights": 6,
+    "surfaces": 5,
+    "motions": 13,
+    "signature": "dc78cad35ed86f6d7e245d07b8bac35223b0b6f8b7ba3910a5aebad6e4583002"
+   }
+  ],
+  "hingeSamples": 362,
+  "minimumLeafHalfGap": 0.07992705352538956,
+  "injectedOffset": 0.003,
+  "seat": 0.042,
+  "protectedRejections": 4,
+  "unchangedClean": true
+ }
+}

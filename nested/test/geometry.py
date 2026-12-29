@@ -6,14 +6,21 @@ seed=sys.argv[1] if len(sys.argv)>1 else 'inspection'
 count=int(sys.argv[2]) if len(sys.argv)>2 else 500
 source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
 program=source.read_text().split('var Xa = location.hash')[0]
-harness=base/'qa'/('geometry-'+seed+'.html')
+harness=base/'qa'/('bedside-geometry-'+seed+'.html')
 harness.write_text(program+"""
 await Fa();Jr();ji();Zr();
 window.geometry=async({d,seed})=>{
  const id=atlas[d].id,data=await Ga(id,seed+'/'+d,{intro:d===0,depth:d,memories:{}});
  const obj={...data,live:{...Na(data)}},cam=obj.home||_E(obj);
+ if(d<20){
+   obj.country=Bedside.restore(null,20);
+   if(d>=2){
+     obj.countrySite=true;obj.grid=Bedside.layout(d,seed);
+     obj.limit=(x,z)=>Bedside.walk(obj.grid,x,z,obj.country,d)
+   }
+ }
  const start=performance.now(),p=pa(obj,xt(cam).project,960),s=p.scene,g=p.display;
- const err=[],a=obj.landingDesk;
+ const err=[],a=d<20?null:obj.landingDesk;
  if(!g.decor||g.decor.section!==Math.floor(d/20))err.push("section");
  if(!g.panes||g.panes.length!==7)err.push("glass");
  if(a){
@@ -32,14 +39,18 @@ window.geometry=async({d,seed})=>{
  }
  if(d>0&&g.decor.instances<10)err.push("undressed");
  let blocked=0;
- if(d>1)for(let i=0;i<49;i++)if(!Ls(obj,0,2.13+i*.09))blocked++;
+ if(d>=20)for(let i=0;i<49;i++)if(!Ls(obj,0,2.13+i*.09))blocked++;
+ if(d>=2&&d<20){
+   for(let i=0;i<49;i++)if(!Ls(obj,0,2.28+i*.086))blocked++;
+   if(g.decor.type!==bedside.places[d].shape)err.push('wrong landmark');
+ }
  if(a){
    const table=s.draws.some(t=>Math.abs(t.transform[12]-a.x)<.0001&&Math.abs(t.transform[14]-a.z)<.0001&&Math.abs(t.transform[13]-(g.decor.bay[2]-.033))<.0001);
    if(!table)err.push('mismatched collision body');
  }
  if(blocked)err.push("centre line "+blocked);
  if(d<2)window.parts={name:obj.title,assembly:obj.buildRecord};
- if(d>1&&g.decor.type!==interiors.sections[Math.floor(d/20)][5])err.push('mismatched collection');
+ if(d>=20&&g.decor.type!==interiors.sections[Math.floor(d/20)][5])err.push('mismatched collection');
  const totals={};for(const draw of s.draws){
     const k=draw.geometryId.split('-')[0].replace(/cloth[0-9]+/,'surface');
     totals[k]=(totals[k]||0)+1
@@ -65,7 +76,7 @@ with sync_playwright() as p:
  b.close()
 errors=[row for row in rows if row[-1]]
 out={'source':source_hash,'assemblies':parts,'seed':seed,'count':count,'errors':errors,'columns':['depth','roomId','edition','collection','table','detailInstances','draws','triangles','factoryMs','primitives','interactiveItems','findings'],'rows':rows}
-(base/'evidence'/('geometry-'+seed+'.json')).write_text(json.dumps(out))
+(base/'evidence'/('bedside-geometry-'+seed+'.json')).write_text(json.dumps(out))
 print(len(errors),'flagged',max(row[7] for row in rows),'max triangles per independent room')
 assert not errors
 

@@ -232,6 +232,12 @@ function fitRoom(r,mesh,palette,group,surface,lights,display){
        m[14]=z-s*(b[12]-pivot)+c*(b[14]-z);
        for(const u of [0,4,8]){m[u]=b[u]*c+b[u+2]*s;m[u+2]=b[u+2]*c-b[u]*s}
      });
+     const pin=craftPlan.pin;
+     for(const q of [.127,.478]){
+       const yy=q-pin.length*.5+pin.seat;
+       for(let i of [-1,0,1])mesh.pole(pivot,yy+i*pin.length/3,z,pin.radius+.005,pin.radius+.005,pin.length/3-pin.gap,brass);
+       for(let i of both)T(pivot,yy+i*pin.length*.51,z,.013,.006,.013,brass)
+     }
      for(let i=0;i<3;i++){
        W(j*(.672+i*.016),.843,2.098,.014,1.391,.033,i%2?edge:maple)
      }

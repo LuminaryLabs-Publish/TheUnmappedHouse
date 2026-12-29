@@ -18,3 +18,15 @@ The target duration is a design budget. No measured twenty-hour playthrough or h
 
 
 1. **Complete game**  Built all five outings and reached the school through a changed home. The regional simulation exercised 10,000 seeds. [Receipt](evidence/bedside-pass-01.json)
+
+2. **First discovery**  Opened the dresser sightline and checked six camera views through the same two-way crossing. [Receipt](evidence/bedside-pass-02.json)
+
+3. **Choices and consequences**  Added lasting blanket, letter, light and tram consequences. Replayed both orders and 32 combinations in the regional simulator. [Receipt](evidence/bedside-pass-03.json)
+
+4. **Model craft and atmosphere**  Inspected eight rendered rooms. Added hanging nests, moon cloth, an oversized clock, the street behind the tram and distinct silhouettes for the residents. [Receipt](evidence/bedside-pass-04.json)
+
+5. **Movement, access and resilience**  Restored Nara to the same hallway position at 9.6% scale after reload. Touch turned the camera 180 degrees without moving her. [Receipt](evidence/bedside-pass-05.json)
+
+6. **Complete campaign**  Replaced the repeated cabinet with shaped cuffs, quilt valleys, keyholes, pillow seams and drawers. Cleared the full legacy journey again. [Receipt](evidence/bedside-pass-06.json)
+
+7. **Release rehearsal and deployment**  Rebuilt the offline game, replayed every campaign link and verified a silent opening, two-level hints and an empty external request log. [Receipt](evidence/bedside-pass-07.json)

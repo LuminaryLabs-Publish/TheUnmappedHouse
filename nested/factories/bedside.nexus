@@ -1,6 +1,6 @@
 {
   "id": "bedside.workshop",
-  "revision": 1,
+  "revision": 7,
   "pin": {
     "length": 0.084,
     "seat": 0.042,
@@ -9,14 +9,14 @@
     "tolerance": 0.0002,
     "maxRepair": 0.0031
   },
-  "rail": 0.044,
-  "hem": 0.024,
-  "wick": 0.033,
+  "rail": 0.048,
+  "hem": 0.019,
+  "wick": 0.038,
   "edge": 0.052,
-  "spokes": 12,
-  "wing": 0.126,
-  "trim": 0.022,
-  "cap": 0.074,
+  "spokes": 16,
+  "wing": 0.139,
+  "trim": 0.031,
+  "cap": 0.081,
   "finds": [
     [
       [
