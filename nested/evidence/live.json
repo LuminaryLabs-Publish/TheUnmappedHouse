@@ -1,0 +1,52 @@
+{
+  "source": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "live": "https://luminarylabs-publish.github.io/TheUnmappedHouse/",
+  "errors": [],
+  "responses": [
+    [
+      200,
+      "https://luminarylabs-publish.github.io/TheUnmappedHouse/?check=ec9d5b266243c92c"
+    ]
+  ],
+  "observations": [
+    [
+      "0",
+      "NexusGL",
+      "1",
+      0,
+      "The Rain Bedroom"
+    ],
+    [
+      "1",
+      "NexusGL",
+      "1",
+      0,
+      "West Dormer"
+    ],
+    [
+      "2",
+      "NexusGL",
+      "3",
+      0,
+      "June at Midnight"
+    ]
+  ],
+  "status": 200,
+  "served": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "0": {
+    "pos": 0,
+    "id": 0,
+    "name": "The Rain Bedroom"
+  },
+  "1": {
+    "pos": 1,
+    "id": 1,
+    "name": "West Dormer",
+    "line": "The right pillow stays pressed down. Something catches the light in its seam.",
+    "seq": [
+      1
+    ],
+    "delivery": "webgl2",
+    "triangles": 51676
+  }
+}

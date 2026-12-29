@@ -1,6 +1,6 @@
 # The Unmapped House
 
-[Play the nested house](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Source and controls](nested/README.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
+[Play the nested house](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Source and controls](nested/README.md) · [Pass reports and audits](nested/REVIEW.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
 
 Nara wakes to rain against the window. Inside a dresser in the corner, a row of lamps stretches farther than the house is wide. Walk closer. You can turn around at any time.
 

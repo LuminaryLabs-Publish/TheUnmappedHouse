@@ -1,0 +1,210 @@
+{
+  "id": "A3",
+  "source": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+  "focus": "Reproducible delivery and live parity",
+  "prior": 2,
+  "cleanRebuild": true,
+  "decisions": [
+    {
+      "step": 1,
+      "topic": "Framework",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/baseline.json"
+      ],
+      "observation": "Checked the studio route, game intent and authorization on main. Workflow changes are excluded.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 2,
+      "topic": "Kit inventory",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "partial external inventory",
+      "evidence": [
+        "evidence/baseline.json"
+      ],
+      "observation": "All 14 manifests verified. 511 of 519 entries match the catalog by blob, mode and size. Eight entries in the unused inference package differ.",
+      "correction": "Recorded the variance. Rebuilt from the verified embedded runtime without installing studio kits.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 3,
+      "topic": "Engine and factories",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "factories/home.nexus",
+        "home.js",
+        "evidence/geometry-release.json",
+        "evidence/sections.json"
+      ],
+      "observation": "Nine authored recipes drive the embedded Monarch 0.0.7 build. Matched rendered rooms to the geometry inventory.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 4,
+      "topic": "Production record",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "spine.jsonl"
+      ],
+      "observation": "Recovered the protected baseline and ten successive decisions, model edits, results and follow-ups.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 5,
+      "topic": "World rules",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/floor-A3.json",
+        "evidence/release.json",
+        "evidence/controls.json"
+      ],
+      "observation": "Both houses expose the same seven chambers. Reversed the passage and reached all 31 West approaches.",
+      "correction": "Moved the boundary check into the hall and rechecked the smaller house through the world transform.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 6,
+      "topic": "Repository preservation",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/publication.json",
+        "evidence/atlas.json"
+      ],
+      "observation": "Earlier entry retained as classic.html. The original campaign signature comparison only found revised West Dormer wording.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 7,
+      "topic": "Campaign",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/A3.json",
+        "evidence/package.json",
+        "evidence/checkpoints.json"
+      ],
+      "observation": "Completed 499 puzzle state machines and all story connections on a fresh seed. Verified the final return, notebook and replay in Chromium.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 8,
+      "topic": "3D and systems",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/models.json",
+        "evidence/geometry-release.json",
+        "models/Nested-House.glb"
+      ],
+      "observation": "Rechecked material and geometry references across 500 scenes, all interactive item IDs and the static inspection model. Synthetic rain and environmental sounds ship in source.",
+      "correction": "Fixed the folded paper normal and verified transformed meshes at three puzzle phases.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 9,
+      "topic": "Plan acceptance",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/seeds.json",
+        "evidence/navigation.json"
+      ],
+      "observation": "20 distinct world seeds per sampled room. Each case checks full route ordering and the physical passage. This is a stratified 10,000-case run.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 10,
+      "topic": "Execution",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/publication.json",
+        "spine.jsonl"
+      ],
+      "observation": "Compared the entry point and model Git blobs with the clean build. Main contains editable sources, original entry, model and tests.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 11,
+      "topic": "Interaction and recovery",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/controls.json",
+        "evidence/quiet.json",
+        "evidence/package.json",
+        "evidence/checkpoints.json"
+      ],
+      "observation": "Unmodified browser checks cover height reversal, same GL context, position reload, touch, wrong answers and old checkpoints.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 12,
+      "topic": "Rendering and performance",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "rendering checked, hardware performance open",
+      "evidence": [
+        "evidence/sections.json",
+        "evidence/release.json",
+        "captures/shrink.jpg",
+        "captures/brass.jpg"
+      ],
+      "observation": "Reviewed specific close-ups and checked 26 campaign renders. First-paint times reflect software WebGL under shared load. Target-device FPS is unverified.",
+      "correction": "Pitched the soffit and isolated door animation. Retested the manual crossing through the revealed keyhole.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 13,
+      "topic": "Five production reviews",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "spine.jsonl",
+        "evidence/p10.json"
+      ],
+      "observation": "Matched each whole-game review to its own candidate digest and 500-room replay. Corrections remain under P5.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 14,
+      "topic": "Publication",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/publication.json",
+        "evidence/live.json"
+      ],
+      "observation": "The hosted entry matches the rebuilt bytes. A fresh browser context reached West Dormer and June at Midnight on Pages. Full campaign progression ran separately in the sandbox.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    },
+    {
+      "step": 15,
+      "topic": "Audit coverage",
+      "candidate": "ec9d5b266243c92c58c715c7e9e38110b115d74741d9c27e9d83a1fb9ad56c52",
+      "disposition": "verified",
+      "evidence": [
+        "evidence/A3.json",
+        "test/audit.py"
+      ],
+      "observation": "Rechecked all 15 decisions and 2 earlier registers on this exact revision. No review counter was restarted.",
+      "correction": "Retain the verified implementation.",
+      "recheck": "A3 against the clean rebuild and referenced checks"
+    }
+  ]
+}
