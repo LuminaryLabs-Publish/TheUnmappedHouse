@@ -7,7 +7,7 @@
      base=mix(base,base*vec3(1.21,1.14,1.09)+vec3(.012,.007,.005),nap);
    }
    vec3 wind=vec3(noise(floor(coord.zyx*228.)),noise(floor(coord.yxz*131.)),grain)-.5;
-   if(finishId==1.){
+   if(finishId==1.||finishId==6.){
      vec3 axis=abs(n.y)>.65?coord.zyx:coord.yxz;
      if(textured==1)axis=vec3(st.y*.32,st.x*1.28,0.);
      float band=axis.x*98.+1.35*sin(axis.y*5.+axis.z*2.)+.63*sin(axis.y*13.+axis.x*8.);
@@ -57,7 +57,7 @@
        ao*=mix(1.,soft,ground);
      }
    }
-   vec3 indirect=ambient*(.65+.35*floorY);
+   #include "bounce"
    if(nestFrame.x>0.){
      if(west){
        indirect+=vec3(.185,.095,.054)*smoothstep(2.,7.6,coord.z)*(.5+.5*n.z);

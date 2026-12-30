@@ -1,4 +1,10 @@
-# START HERE: The Unmapped House render-loop frame allocation and scratch ownership
+# The Unmapped House
+
+Start with [the current project spine](the-unmapped-house-spine-v0.0.1.jsonl), then follow its reference to the current production record. The live entry is `index.html`, assembled from `nested/`. [Rendering code and validation](../nested/SHARPNESS.md) cover the fixed-resolution build.
+
+## Historical notes
+
+### START HERE: The Unmapped House render-loop frame allocation and scratch ownership
 
 **Last updated:** `2026-07-18T09-40-39-04-00`  
 **Repository:** `LuminaryLabs-Publish/TheUnmappedHouse`  

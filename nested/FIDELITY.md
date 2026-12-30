@@ -1,5 +1,7 @@
 # The Unmapped House | Light and scale
 
+This record describes the earlier visual release. See [fixed resolution](SHARPNESS.md) for the current renderer and checks. Run the historical audit commands at [the original revision](https://github.com/LuminaryLabs-Publish/TheUnmappedHouse/tree/2ed7d19d10bc244212da7bd06772b57faf1b25b3/nested).
+
 [Play the game](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Production spine](spine.jsonl) · [Model changes](models/visual-ledger.jsonl) · [Review and audit register](evidence/visual-audits.json) · [Publication record](evidence/visual-release.json)
 
 ![Rain Bedroom with the cabinet door open](captures/visual-10/out.jpg)

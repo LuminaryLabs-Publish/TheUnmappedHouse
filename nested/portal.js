@@ -2,6 +2,26 @@ function portalMap(c,eye=seamSpec.eye){
  const s=seamSpec,scale=s.scale;
  return {...c,x:c.x/scale,y:s.arrivalY+(c.y-eye)/scale,z:s.arrivalZ+(c.z-s.plane)/scale}
 }
+// Conservatively project the opening onto the fixed pixel grid. The five-pixel
+// gutter covers AA, bilinear taps and rounding at the edges of the portal.
+// If the opening straddles the eye plane, let WebGL clip it at full extent.
+function portalScissor(mat,[radius,low,high],width,height){
+ let left=width,right=0,bottom=height,top=0;
+ for(const x of [-radius,radius])for(const y of [low,high]){
+  const clip=i=>x*mat[i]+y*mat[4+i]+seamSpec.plane*mat[8+i]+mat[12+i];
+  const w=clip(3);
+  if(w<=.0001)return [0,0,width,height];
+  const px=(1+clip(0)/w)*width*.5,py=(1+clip(1)/w)*height*.5;
+  left=Math.min(left,Math.floor(px)-5);
+  right=Math.max(right,Math.ceil(px)+5);
+  bottom=Math.min(bottom,Math.floor(py)-5);
+  top=Math.max(top,Math.ceil(py)+5);
+ }
+ left=Math.max(0,left);bottom=Math.max(0,bottom);
+ right=Math.min(width,right);top=Math.min(height,top);
+ return right>left&&top>bottom?[left,bottom,right-left,top-bottom]:null;
+}
+
 function spatialPass(gl){
  const prog=gl.createProgram(),tex=gl.createTexture();
  function shader(type,src){
@@ -25,19 +45,23 @@ function spatialPass(gl){
  outColor=texture(view,vec2(gl_FragCoord.x/size.x,1.-gl_FragCoord.y/size.y));
  }`);
  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
- const u=n=>gl.getUniformLocation(prog,n);
+ const loc=Object.fromEntries(['view','roundGate','size','box','projection'].map(n=>[n,gl.getUniformLocation(prog,n)]));
+ const width=gl.drawingBufferWidth,height=gl.drawingBufferHeight;
+ gl.useProgram(prog);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,width,height);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
+ gl.uniform1i(loc.view,0);
+ gl.uniform2f(loc.size,width,height);
  return (target,mat,bounds,circle)=>{
   gl.bindVertexArray(null);gl.useProgram(prog);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  const flip=gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,target);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flip);
-  gl.uniform1i(u('view'),0);gl.uniform1i(u('roundGate'),+circle);
-  gl.uniform2f(u('size'),gl.drawingBufferWidth,gl.drawingBufferHeight);
-  gl.uniform4f(u('box'),...bounds,seamSpec.plane);gl.uniformMatrix4fv(u('projection'),false,mat);
+  // Room texture uploads always restore the default unpack orientation.
+  gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,target);
+  gl.uniform1i(loc.roundGate,+circle);
+  gl.uniform4f(loc.box,...bounds,seamSpec.plane);
+  gl.uniformMatrix4fv(loc.projection,false,mat);
   gl.disable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.CULL_FACE);
   gl.bindTexture(gl.TEXTURE_2D,null)
  }

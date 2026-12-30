@@ -1,0 +1,289 @@
+{
+  "source": "b6371dd4d5503aba480a7a8c6ae092bbc68c84867aeb0ea1c7ae83db0a1c2b46",
+  "baseline": "720af8f122560791f6652885e1ef449101e580ab41b1c90812215ce610890c66",
+  "views": {
+    "out": {
+      "baseline": "689d6833e89894ee4d0bbd52ed642f106ff13c8a7e85c9e88310f9af08722534",
+      "candidate": "689d6833e89894ee4d0bbd52ed642f106ff13c8a7e85c9e88310f9af08722534",
+      "error": 0.0
+    },
+    "shrink": {
+      "baseline": "458146d667ecdd2ff1c0634e4c0efb261382cc4e5a6790805b5f16766c8aeba0",
+      "candidate": "458146d667ecdd2ff1c0634e4c0efb261382cc4e5a6790805b5f16766c8aeba0",
+      "error": 0.0
+    },
+    "hall": {
+      "baseline": "d5c382d1aba109064056e0846660b88143ed9a24a02927280f3256818ee744e6",
+      "candidate": "d5c382d1aba109064056e0846660b88143ed9a24a02927280f3256818ee744e6",
+      "error": 0.0
+    },
+    "turn": {
+      "baseline": "2f03553663be7da844f7e136581f128aa73cdcde56549aed4996889e417ff469",
+      "candidate": "2f03553663be7da844f7e136581f128aa73cdcde56549aed4996889e417ff469",
+      "error": 0.0
+    },
+    "back": {
+      "baseline": "4301bb08bafe89808061ee0c267a5d5b3213196bb9195cdc2c3aa2dc40b25859",
+      "candidate": "4301bb08bafe89808061ee0c267a5d5b3213196bb9195cdc2c3aa2dc40b25859",
+      "error": 0.0
+    },
+    "little": {
+      "baseline": "36cfedc51ca2313c25f8d1528be2562a2273a33493a1c05762b21e87f36d41dd",
+      "candidate": "36cfedc51ca2313c25f8d1528be2562a2273a33493a1c05762b21e87f36d41dd",
+      "error": 0.0
+    },
+    "kitchen": {
+      "baseline": "a7ab685d5166cc8136140e1de1e4cf314147523feba63babd6ebcc621d8a413c",
+      "candidate": "a7ab685d5166cc8136140e1de1e4cf314147523feba63babd6ebcc621d8a413c",
+      "error": 0.0
+    },
+    "bed": {
+      "baseline": "a55e0b1f2f0b136dc743112906fb24134aa33d8c34c7c7fa93d20c9f4ad86b56",
+      "candidate": "a55e0b1f2f0b136dc743112906fb24134aa33d8c34c7c7fa93d20c9f4ad86b56",
+      "error": 0.0
+    },
+    "bath": {
+      "baseline": "79835e4b3779fb370ee1c5492da741aeaad445b853269e0994a51297cef8d640",
+      "candidate": "79835e4b3779fb370ee1c5492da741aeaad445b853269e0994a51297cef8d640",
+      "error": 0.0
+    },
+    "entry": {
+      "baseline": "b27fd4df96e4e810043306cdc71bae61a27efe60ad9a6b6483a67d16c5381a50",
+      "candidate": "b27fd4df96e4e810043306cdc71bae61a27efe60ad9a6b6483a67d16c5381a50",
+      "error": 0.0
+    },
+    "sitting": {
+      "baseline": "c87da0ec1668306870356e24ba19b7e07ff5d0f98f9acb5d927ed99a5f9a21c1",
+      "candidate": "c87da0ec1668306870356e24ba19b7e07ff5d0f98f9acb5d927ed99a5f9a21c1",
+      "error": 0.0
+    },
+    "study": {
+      "baseline": "6edb54bf468ab37f90c1d771d6c645da4df0562e1704b9b621539221a6fe7c5a",
+      "candidate": "6edb54bf468ab37f90c1d771d6c645da4df0562e1704b9b621539221a6fe7c5a",
+      "error": 0.0
+    }
+  },
+  "timing": [
+    {
+      "roomIndex": 0,
+      "resolution": [
+        960,
+        540
+      ],
+      "method": "Two 14-frame trials per build. Exclude the first two frames of each and pool the remaining 24 synchronized intervals.",
+      "beforeMedianMs": 652.0,
+      "afterMedianMs": 531.5,
+      "medianReductionPercent": 18.48,
+      "beforeP95ms": 1062,
+      "afterP95ms": 701
+    },
+    {
+      "roomIndex": 10,
+      "resolution": [
+        960,
+        540
+      ],
+      "method": "Two 14-frame trials per build. Exclude the first two frames of each and pool the remaining 24 synchronized intervals.",
+      "beforeMedianMs": 464.5,
+      "afterMedianMs": 372.5,
+      "medianReductionPercent": 19.81,
+      "beforeP95ms": 907,
+      "afterP95ms": 479
+    }
+  ],
+  "limits": [
+    "Software WebGL in sandbox Chromium. Physical desktop and mobile frame rates remain unmeasured.",
+    "The room atlas uses a separate 224 by 126 QA camera. It checks renders and scene structure at one viewpoint per entry.",
+    "Full resolution during motion draws four times as many pixels as the earlier software movement mode."
+  ],
+  "keyboard": [
+    {
+      "roomIndex": "0",
+      "oldMotion": "480x270",
+      "fixedMotion": "960x540",
+      "oldMedianMs": 300,
+      "fixedMedianMs": 636,
+      "method": "ArrowRight through eight submitted frames, first excluded. Different pixel counts."
+    },
+    {
+      "roomIndex": "10",
+      "oldMotion": "480x270",
+      "fixedMotion": "960x540",
+      "oldMedianMs": 98,
+      "fixedMedianMs": 315,
+      "method": "ArrowRight through eight submitted frames, first excluded. Different pixel counts."
+    }
+  ],
+  "atlas": {
+    "seed": "release10",
+    "reference": "evidence/visual-rooms.json",
+    "count": 500,
+    "distinct": 500,
+    "unchanged": 500,
+    "differences": [],
+    "errors": 0
+  },
+  "checks": {
+    "entries": 500,
+    "connections": 499,
+    "regionalStateJourneys": 1000,
+    "assistedOpening": 20,
+    "seeds": 10000,
+    "oldCheckpoints": 3488,
+    "keyboardReversal": true,
+    "reload": true,
+    "resizeAndRestore": [
+      {
+        "measurements": 26,
+        "resizes": [],
+        "sizes": [
+          "960/540/960/540"
+        ],
+        "yaws": 21,
+        "profile": [
+          "dual-scale/proof"
+        ],
+        "slots": 1583,
+        "meshUploads": 613,
+        "visible": 1415,
+        "culled": 2696,
+        "error": 0,
+        "renderer": "NexusGL",
+        "depth": 0,
+        "viewport": [
+          1280,
+          720
+        ]
+      },
+      {
+        "measurements": 26,
+        "resizes": [],
+        "sizes": [
+          "960/540/960/540"
+        ],
+        "yaws": 21,
+        "profile": [
+          "room/proof"
+        ],
+        "slots": 165,
+        "meshUploads": 88,
+        "visible": 615,
+        "culled": 50,
+        "error": 0,
+        "renderer": "NexusGL",
+        "depth": 10,
+        "viewport": [
+          412,
+          835
+        ],
+        "restored": true
+      }
+    ],
+    "portals": [
+      {
+        "size": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "scissor": [
+          442,
+          249,
+          76,
+          33
+        ],
+        "error": [
+          0,
+          0
+        ],
+        "pose": [
+          0,
+          6.1,
+          0,
+          0
+        ],
+        "meanError": 0.0,
+        "maxError": 0
+      },
+      {
+        "size": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "scissor": [
+          391,
+          233,
+          168,
+          67
+        ],
+        "error": [
+          0,
+          0
+        ],
+        "pose": [
+          0.22,
+          3.7,
+          -0.12,
+          -0.02
+        ],
+        "meanError": 0.0,
+        "maxError": 0
+      },
+      {
+        "size": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "scissor": [
+          144,
+          153,
+          588,
+          206
+        ],
+        "error": [
+          0,
+          0
+        ],
+        "pose": [
+          0.04,
+          2.55,
+          0.01,
+          -0.06
+        ],
+        "meanError": 0.0,
+        "maxError": 0
+      },
+      {
+        "size": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "scissor": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "error": [
+          0,
+          0
+        ],
+        "pose": [
+          0,
+          2.16,
+          0,
+          0
+        ],
+        "meanError": 0.0,
+        "maxError": 0
+      }
+    ]
+  }
+}

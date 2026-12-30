@@ -11,6 +11,7 @@ void main(){
  c=L(textureOffset(source,uv,ivec2(-1,-1)).rgb),
  d=L(textureOffset(source,uv,ivec2(1,-1)).rgb);
  float hi=max(max(max(a,b),max(c,d)),middle),lo=min(min(min(a,b),min(c,d)),middle);
+ if(hi-lo<=.036){color=vec4(cur,1.);return;}
  vec2 axis=vec2((c+d)-(a+b),(a+c)-(b+d));
  axis*=px/(.0001+max(abs(axis.x),abs(axis.y)));
  vec3 pair=(texture(source,uv-.5*axis).rgb+texture(source,uv+.5*axis).rgb)*.5;

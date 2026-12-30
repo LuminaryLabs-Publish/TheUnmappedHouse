@@ -1,8 +1,10 @@
 # The Unmapped House
 
-[Play The Bedside Country](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Visual passes and 500 room views](nested/FIDELITY.md) · [Bedside source and reviews](nested/BEDSIDE.md) · [Source and controls](nested/README.md) · [Pass reports and audits](nested/REVIEW.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
+[Play The Bedside Country](https://luminarylabs-publish.github.io/TheUnmappedHouse/) · [Fixed resolution and timings](nested/SHARPNESS.md) · [Visual passes and 500 room views](nested/FIDELITY.md) · [Bedside source and reviews](nested/BEDSIDE.md) · [Source and controls](nested/README.md) · [Pass reports and audits](nested/REVIEW.md) · [Production record](nested/spine.jsonl) · [Earlier edition](classic.html)
 
 Nara wakes to rain against the window. Inside a dresser in the corner, a row of lamps stretches farther than the house is wide. Walk closer. You can turn around at any time.
+
+The active project spine is [.agent/the-unmapped-house-spine-v0.0.1.jsonl](.agent/the-unmapped-house-spine-v0.0.1.jsonl). The [production record](nested/spine.jsonl) keeps the detailed decisions and evidence for the current game.
 
 The current standalone game uses Nexus (Monarch) Engine branch 0.0.9 at c4820cd95900 with NexusGL. Upstream package metadata still reads 0.0.8. See [the engine source lock](nested/engine.lock.json). To rebuild the standalone entry point, run `python nested/build.py` and copy `nested/game.html` to `index.html`. The following notes cover the previous edition.
 
@@ -29,4 +31,3 @@ Run `npm run serve` and open http://localhost:8080/ in a browser with WebAssembl
 - For the two pilots, run `python test/spatial.py` with CAPTURES set to an existing directory. Run `python test/bedroom.py` for movement, reprojection, WebGL loss and recovery. Use `node test/course.mjs P1` and `python test/review.py P1` for a full logic route and browser checkpoints on its matching seed. The labels P1–P5 and A1–A3 identify the review profiles.
 - With esbuild 0.25.12 installed, run `node tools/offline.mjs The-Unmapped-House.html` to embed the same campaign, school prologue, procedural art, license and factories in one file. Choose an unused output path. Open that file directly in a modern browser. Local save availability can vary by browser when opened as a file.
 - See [production records](docs/production/realtime.jsonl) for checks, outcomes and publication status. A push to main triggers the existing Pages workflow. A successful deployment requires a configured Pages site.
-

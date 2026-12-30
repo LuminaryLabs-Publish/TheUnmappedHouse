@@ -57,8 +57,6 @@ change("const scene=mesh.scene();","crossingArt(room,mesh,palette,group,surface,
 change("let I = a;\n        return ((a = !1), { p: i", "if(t?.approach)t.approach(i);let I = a;\n        return ((a = !1), { p: i")
 change("D = (2.65 * m)", "D = (childSpecs.speed * m * (t.speed||1))")
 change("function n(m, p) {\n    (Ls(t,", "function n(m, p) {\n    if(t.track?.(i,m,p)){a=true;return} (Ls(t,")
-change("m.gate = e.open() ? 2 : h.id===0 || h.sign === 0 && h.source === 0 ? 1 : 0;", "m.gate=0;")
-change("let y = (e.build ?? pa)(C, p.project, b);","let y = C.prepared??(e.build ?? pa)(C,p.project,b);delete C.prepared;")
 change('var Xa = location.hash',read('sound.js','class HouseSound {on=false;level(){} room(){} toggle(){} tick(){} event(){} unlock(){}}')+'\n'+read('hud.js')+'\n'+read('main.js','')+'\nvar Xa = location.hash')
 import patch
 s=patch.patch(s,read)
@@ -72,7 +70,7 @@ import hearth
 s=hearth.install(s,read)
 cfg=json.loads(read('factories/hallway.nexus'))
 offset=(cfg['leg']-json.loads(read('factories/home.nexus'))['envelope'][0])*json.loads(read('factories/dormer.nexus'))['scale']
-s=s.replace('vec3(houseX,','vec3('+str(offset)+',')
+
 
 s=s.replace('const homePlan=', 'const childSpecs='+read("factories/player.nexus")+';const homePlan=')
 s=s.replace('o.yaw - (p * 2.35)', 'o.yaw + (p * 2.35 * lookPrefs.gain * (lookPrefs.x?-1:1))').replace('o.pitch + (I * 1.34)', 'o.pitch - (I * 1.34 * lookPrefs.gain * (lookPrefs.y?-1:1))')
@@ -82,6 +80,8 @@ import country_build
 s=country_build.install(s,read)
 import fidelity
 s=fidelity.install(s,read)
+change('// HOUSE_RASTER',fidelity.raster(read, offset))
+change('// HOUSE_DISPLAY',read('display.js'))
 Path('test/logic.mjs').write_text(s.split('var Xa = location.hash')[0]+'''\nawait Fa(); Jr(); export {visibleBound,viewPlanes,drawExtent,finishBox,formSpec,fidelity,atlas,threshold,HM,qualifyDressing,Ga,Ma,Ya,Da,me,Na,pa,xt,ht,kr,Ls,ui,ca,va,ct,homePlan,hallPlan,nest,housePose,insideDoor,smallPose,dormerPose,homeWalk,hallWalk,roomFloor,allowedFloor,zoneAt,cabinetApproach,routeTo,clearLine,Bedside,bedside,craftPlan,childSpecs,buildCountry};\n''')
 change('Xa ? await wa().then(() => Yy) : await Va().then(() => Wy);','Xa ? await wa() : await houseBoot();')
 change('Wa.textContent = qa.css;', 'Wa.textContent = qa.css + (Xa ? "" : '+json.dumps(read('game.css',''))+');')

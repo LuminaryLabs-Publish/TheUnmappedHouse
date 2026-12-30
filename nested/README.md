@@ -4,6 +4,8 @@ Run `python build.py` with Python 3. Open `game.html` in a WebGL 2 browser. The 
 
 WASD walks. Drag or use the arrows to look. T turns around. Use the notebook to enable hints, sound captions, object markers, alternate keys or assisted walking. With assistance on, G or a double tap follows the accessible route once available. The physical crossing remains walkable in either direction. The puzzle in West Dormer leads to the rest of the 500-room story. The school prologue is also available via #school.
 
+[Fixed rendering, timings and checks](SHARPNESS.md) · [Display code](display.js) · [WebGL code](raster.js)
+
 ## Authoring
 
 The nine editable recipes live under `factories/`. The pinned Monarch 0.0.9 branch runtime in `engine.js` is the Hearth source foundation. `build.py` assembles the game, shader stages, interaction logic and object factories. Source models are authored in metres in `home.js`, `objects.js`, `path.js`, `art.py` and the campaign builders. They become indexed NexusGL meshes at runtime. Both homes share geometry, one continuous camera and separate story states.

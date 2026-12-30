@@ -1,0 +1,51 @@
+{
+  "source": "b6371dd4d5503aba480a7a8c6ae092bbc68c84867aeb0ea1c7ae83db0a1c2b46",
+  "traces": [
+    {
+      "measurements": 26,
+      "resizes": [],
+      "sizes": [
+        "960/540/960/540"
+      ],
+      "yaws": 21,
+      "profile": [
+        "dual-scale/proof"
+      ],
+      "slots": 1583,
+      "meshUploads": 613,
+      "visible": 1415,
+      "culled": 2696,
+      "error": 0,
+      "renderer": "NexusGL",
+      "depth": 0,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "measurements": 26,
+      "resizes": [],
+      "sizes": [
+        "960/540/960/540"
+      ],
+      "yaws": 21,
+      "profile": [
+        "room/proof"
+      ],
+      "slots": 165,
+      "meshUploads": 88,
+      "visible": 615,
+      "culled": 50,
+      "error": 0,
+      "renderer": "NexusGL",
+      "depth": 10,
+      "viewport": [
+        412,
+        835
+      ],
+      "restored": true
+    }
+  ],
+  "errors": []
+}

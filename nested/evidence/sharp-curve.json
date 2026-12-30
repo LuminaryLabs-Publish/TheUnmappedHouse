@@ -1,0 +1,109 @@
+{
+  "source": "b6371dd4d5503aba480a7a8c6ae092bbc68c84867aeb0ea1c7ae83db0a1c2b46",
+  "samples": 10001,
+  "turns": [
+    {
+      "stepSeconds": 0.006944444444444444,
+      "cases": 96,
+      "minZ": 2.023451933582079,
+      "maxDistanceError": 8.038014698286133e-14
+    },
+    {
+      "stepSeconds": 0.011111111111111112,
+      "cases": 96,
+      "minZ": 2.023211585627139,
+      "maxDistanceError": 7.855938122247608e-13
+    },
+    {
+      "stepSeconds": 0.016666666666666666,
+      "cases": 96,
+      "minZ": 2.023211585627139,
+      "maxDistanceError": 7.855938122247608e-13
+    },
+    {
+      "stepSeconds": 0.03333333333333333,
+      "cases": 96,
+      "minZ": 2.0232113361227135,
+      "maxDistanceError": 1.9246826354901714e-12
+    },
+    {
+      "stepSeconds": 0.046,
+      "cases": 96,
+      "minZ": 2.0191793615573204,
+      "maxDistanceError": 1.8109957977685553e-12
+    }
+  ],
+  "checkpoints": [
+    {
+      "point": "room",
+      "depth": 0,
+      "zone": "Bedroom",
+      "position": [
+        0,
+        1,
+        3.1
+      ]
+    },
+    {
+      "point": "sill",
+      "depth": 0,
+      "zone": "Bedroom",
+      "position": [
+        0,
+        0.14400000000000002,
+        2.1
+      ]
+    },
+    {
+      "point": "hall",
+      "depth": 0,
+      "zone": "Long Hall",
+      "position": [
+        0,
+        0.14400000000000002,
+        1.5854400000000002
+      ]
+    },
+    {
+      "point": "before bend",
+      "depth": 0,
+      "zone": "Long Hall",
+      "position": [
+        0,
+        0.14400000000000002,
+        -0.45935999999999977
+      ]
+    },
+    {
+      "point": "after bend",
+      "depth": 0,
+      "zone": "Turn",
+      "position": [
+        0.14400000000000002,
+        0.14400000000000002,
+        -0.5879999999999999
+      ]
+    },
+    {
+      "point": "west",
+      "depth": 1,
+      "zone": "Bedroom",
+      "position": [
+        0.67392,
+        0.14400000000000002,
+        -0.5419199999999998
+      ]
+    },
+    {
+      "point": "solved",
+      "depth": 1,
+      "zone": "Bedroom",
+      "position": [
+        0.67392,
+        0.137198149828608,
+        -0.6839999999999998
+      ]
+    }
+  ],
+  "cases": 480
+}

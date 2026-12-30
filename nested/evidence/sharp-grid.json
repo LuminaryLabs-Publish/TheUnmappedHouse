@@ -1,0 +1,70 @@
+{
+  "source": "b6371dd4d5503aba480a7a8c6ae092bbc68c84867aeb0ea1c7ae83db0a1c2b46",
+  "scope": "Policy and opening projection only",
+  "rows": [
+    {
+      "cssWidth": 390,
+      "density": 3,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 960
+    },
+    {
+      "cssWidth": 849,
+      "density": 2,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 960
+    },
+    {
+      "cssWidth": 850,
+      "density": 1,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 1280
+    },
+    {
+      "cssWidth": 1366,
+      "density": 1,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 1376
+    },
+    {
+      "cssWidth": 1280,
+      "density": 1.25,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 1600
+    },
+    {
+      "cssWidth": 1920,
+      "density": 2,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 1920
+    },
+    {
+      "cssWidth": 3440,
+      "density": 1,
+      "webgl": true,
+      "software": false,
+      "expectedWidth": 1920
+    },
+    {
+      "cssWidth": 1440,
+      "density": 2,
+      "webgl": true,
+      "software": true,
+      "expectedWidth": 960
+    },
+    {
+      "cssWidth": 1440,
+      "density": 2,
+      "webgl": false,
+      "software": true,
+      "expectedWidth": 640
+    }
+  ],
+  "clipCases": 6
+}

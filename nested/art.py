@@ -9,7 +9,7 @@ def patch(s):
     s=s.replace('let z = E + Z * 0.56;', 'let z = E + Z * 0.56; if (Z===0 && b<3) continue;')
     s=s.replace('function pa(A, e, i = 1280, t = ca(A))',ART+'\nfunction pa(A, e, i = 1280, t = ca(A))')
     k=s.index('function pa(A, e, i = 1280, t = ca(A))')
-    j=s.index('function zt(',k)
+    j=s.index('// HOUSE_DISPLAY',k)
     part=s[k:j]
     part=part.replace('function z(C) {\n    return {\n      scene: M.scene(),','function z(C) {\n    const bespoke=buildBespokeInterior(A,M,t,E,u);\n    return {\n      scene: bespoke.scene,').replace('display: {\n        moving: D,','display: {\n        ...bespoke.display,\n        moving: D,')
     assert 'bespoke.display' in part

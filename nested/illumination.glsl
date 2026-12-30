@@ -25,11 +25,13 @@ float fibre(vec3 p){
                  mix(noise(a+vec3(0,1,1)),noise(a+vec3(1)),f.x),f.y),f.z);
 }
 void main(){
+ #ifdef CLIP_ENTRANCE
  if(P.z>portalLimit)discard;
+ #endif
  bool west=layer.w>7.5;
  float finishId=west?layer.w-8.:layer.w;
  float objectScale=west?nestFrame.x:1.;
- vec3 origin=west?vec3(houseX,nestFrame.y,nestFrame.z):vec3(0.);
+ vec3 origin=west?vec3(@houseX@,nestFrame.y,nestFrame.z):vec3(0.);
  vec3 coord=(P-origin)/objectScale;
  vec3 ex=(eye-origin)/objectScale;
  vec3 v=ex-coord;

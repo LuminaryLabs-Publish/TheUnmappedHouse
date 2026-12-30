@@ -79,7 +79,7 @@ async function houseBoot(){
   if(!other){
    nextCanvas=document.createElement('canvas');
    nextCanvas.limitZ=seamSpec.arrivalZ+.005;
-   other=zt(nextCanvas,{preview:true,paused:()=>true,reduced:()=>w.motion,open:()=>false})
+   other=zt(nextCanvas,{preview:true,previewWidth:$('world').width,paused:()=>true,reduced:()=>w.motion,open:()=>false})
   }
   return other
  }
@@ -96,14 +96,13 @@ async function houseBoot(){
   if(first())return;
   if(inWest()){cam=dormerPose(cam);projection=smallProjection(projection)}
   if(!gl||!live||!available()||cam.z<=2.1)return;
-  const dest=through(cam);
-  const near=cam.z-2.1;
-  const width=near>.45?Math.min(960,$('world').width):$('world').width;
-  if(nextCanvas.width!==width){nextCanvas.width=width;nextCanvas.height=width*9/16}
-  other.drawPortal(dest,time);live.portalTime=time;
-  pass??=spatialPass(gl);
   const round=/ring|keyhole|eye|loop|hinge|clock|coil|bubble|dial|knob|lens|gear|pipe|rim|cup|mouth|core|shell|bell/.test(current().exit);
-  pass(nextCanvas,projection,round?[.272,.75,1.29]:seamSpec.bounds,round);
+  const bounds=round?[.272,.75,1.29]:seamSpec.bounds;
+  nextCanvas.portalRect=portalScissor(projection,bounds,nextCanvas.width,nextCanvas.height);
+  if(!nextCanvas.portalRect)return;
+  other.drawPortal(through(cam),time);live.portalTime=time;
+  pass??=spatialPass(gl);
+  pass(nextCanvas,projection,bounds,round);
   stage.dataset.portal=String(live.id)
  }
  let renderer=zt($('world'),{portal:showPortal,projected:g=>project(g),inactive,paused:()=>notes.open||blocked,reduced:()=>w.motion,open:()=>w.state?.open});
@@ -112,7 +111,7 @@ async function houseBoot(){
  let suite=null;
  const inWest=()=>!!suite&&room===suite.child;
  function storyCamera(c){return inWest()?dormerPose(c):c}
- function setView(c){renderer.view(inWest()?smallPose(c):c,crossing&&!w.motion)}
+ function setView(c){renderer.view(inWest()?smallPose(c):c)}
  const turnButton=add(document.querySelector('.walk'),'button','turnAround');
  turnButton.type='button';turnButton.title='Turn around (T)';turnButton.setAttribute('aria-label','Turn around');
  turnButton.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 10l5 5M3 10h12a5 5 0 1 1 0 10h-2"/></svg>';
@@ -267,7 +266,7 @@ async function houseBoot(){
      await tween(Math.max(320,span*556,Math.abs(yawDiff)*295),t=>{
        const c={...prev,x:prev.x+dx*t,z:prev.z+dz*t,yaw:prev.yaw+yawDiff*ease(t*Math.max(1,span*1.5)),pitch:prev.pitch+(-.136-prev.pitch)*ease(t*3)};
        c.y=mini?nest.height:roomFloor(c.x,c.z).y;
-       renderer.view(mini?smallPose(c):c,!w.motion);
+       renderer.view(mini?smallPose(c):c);
      })
    }
  }
@@ -284,7 +283,7 @@ async function houseBoot(){
        const z=from.z-span*u,x=from.x*(1-ease(u*2)),q=roomFloor(x,z);
        const yaw=Math.atan2(Math.sin(from.yaw),Math.cos(from.yaw))*(1-ease(t*3));
        const pitch=-.072+cabinetApproach({x,z,yaw:0},q)+(from.pitch+.072-cabinetApproach(from,roomFloor(from.x,from.z)))*(1-ease(t*3));
-       renderer.view({x,y:q.y,z,yaw,pitch,fov:from.fov},!w.motion);stage.dataset.scale=q.scale.toFixed(4)
+       renderer.view({x,y:q.y,z,yaw,pitch,fov:from.fov});stage.dataset.scale=q.scale.toFixed(4)
      })
    }
    let c=dormerPose(renderer.pose());
